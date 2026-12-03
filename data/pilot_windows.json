@@ -1,0 +1,30 @@
+{
+  "train": {
+    "scene_token": "cc8c0bf57f984915a77078b10eb33198",
+    "token": "7626dde27d604ac28a0240bdd54eba7a",
+    "history_frame_idx": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "max_exposure_minus_reference_us": -374,
+    "image_count": 24,
+    "missing_from_bundle": 24,
+    "missing_list": "first_causal_train_missing_images.txt"
+  },
+  "val": {
+    "scene_token": "01452fbfbf4543af8acdfd3e8a1ee806",
+    "token": "dce33c96ffdb4802a69f6d7d530a4f09",
+    "history_frame_idx": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "max_exposure_minus_reference_us": -173,
+    "image_count": 24,
+    "missing_from_bundle": 24,
+    "missing_list": "first_causal_val_missing_images.txt"
+  }
+}

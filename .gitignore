@@ -1,0 +1,28 @@
+# Local environments and caches
+.venvs/
+__pycache__/
+*.py[cod]
+.DS_Store
+.codex/
+.agents/
+.pytest_cache/
+.cache/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Training outputs, cached features, and model weights
+/runs/
+/weights/
+/Depth Pro 2/models/
+/references/DiffusionDriveV2/ckpts/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+
+# Independently cloned upstream repositories (see README.md)
+/source/

@@ -1,0 +1,182 @@
+<svg id="depth-network-overview" xmlns="http://www.w3.org/2000/svg" viewBox="16 18 1146 547" role="img" lang="zh-CN" aria-labelledby="depthnet-archify-diagram-title depthnet-archify-diagram-description" data-preset="classic" data-quality-profile="showcase">
+        <title id="depthnet-archify-diagram-title">从相机图像到车辆轨迹</title>
+        <desc id="depthnet-archify-diagram-description">运行时，共享图像编码器从相机图像提取特征。深度估计与空间投影将特征写入俯视网格。历史网格与当前网格融合，分别供轨迹预测层和场景显示层使用。虚线表示训练时使用的参考深度。</desc>
+        <!-- Definitions -->
+        
+<style>
+#depth-network-overview{font-family:'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;background:#f8faf9}
+#depth-network-overview .c-grid{fill:none;stroke:#dde5e1}
+#depth-network-overview .c-mask{fill:#f8faf9}
+#depth-network-overview .c-external{fill:#fcfdfc;stroke:#98aba3}
+#depth-network-overview .c-backend{fill:#e4f2eb;stroke:#71a68a}
+#depth-network-overview .c-cloud{fill:#faedda;stroke:#c59752}
+#depth-network-overview .c-frontend{fill:#e8edf8;stroke:#91a8cf}
+#depth-network-overview .a-default{fill:none;stroke:#507361}
+#depth-network-overview .m-default{fill:#507361}
+#depth-network-overview .a-dashed{fill:none;stroke:#a26925;stroke-dasharray:6 5}
+#depth-network-overview .m-dashed,#depth-network-overview .t-messagebus{fill:#85581e}
+#depth-network-overview .t-primary{fill:#173b2e}
+#depth-network-overview .t-muted{fill:#3d5147}
+#depth-network-overview .semantic-sigil{fill:none;stroke:#708279;stroke-width:1.3}
+#depth-network-overview .sigil-fill{fill:#708279;stroke:none}
+</style>
+<defs>
+          <marker id="depthnet-arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-default" />
+          </marker>
+          <marker id="depthnet-arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-emphasis" />
+          </marker>
+          <marker id="depthnet-arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-security" />
+          </marker>
+          <marker id="depthnet-arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-dashed" />
+          </marker>
+          <pattern id="depthnet-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.6"/>
+          </pattern>
+        </defs>
+
+        <!-- Background Grid --><rect x="16" y="18" width="1146" height="547" fill="#f8faf9" />
+        <rect width="100%" height="100%" fill="url(#depthnet-grid)" />
+
+        <!-- Boundaries (behind everything) -->
+
+
+        <!-- Connection paths (before components for correct z-order) -->
+        <path data-edge-from="images" data-edge-to="encoder" data-edge-key="0" data-composition-points="130,120;130,245" d="M 130 120 L 130 245" class="a-default" stroke-width="1.5" marker-end="url(#depthnet-arrowhead)"/>
+        <path data-edge-from="encoder" data-edge-to="projection" data-edge-label="图像特征" data-edge-key="1" data-composition-points="222,285;325,285" d="M 222 285 L 325 285" class="a-default" stroke-width="1.5" marker-end="url(#depthnet-arrowhead)"/>
+        <path data-edge-from="teacher" data-edge-to="projection" data-edge-label="参考深度" data-edge-key="2" data-composition-points="420,120;420,245" d="M 420 120 L 420 245" class="a-dashed" stroke-width="1.5" marker-end="url(#depthnet-arrowhead-dashed)"/>
+        <path data-edge-from="projection" data-edge-to="history" data-edge-label="俯视网格" data-edge-key="3" data-composition-points="515,285;630,285" d="M 515 285 L 630 285" class="a-default" stroke-width="1.5" marker-end="url(#depthnet-arrowhead)"/>
+        <path data-edge-from="history" data-edge-to="trajectory" data-edge-label="融合特征" data-edge-key="4" data-composition-points="836,285;949,285" d="M 836 285 L 949 285" class="a-default" stroke-width="1.5" marker-end="url(#depthnet-arrowhead)"/>
+        <path data-edge-from="drivingInput" data-edge-to="trajectory" data-edge-key="5" data-composition-points="1044,120;1044,245" d="M 1044 120 L 1044 245" class="a-default" stroke-width="1.5" marker-end="url(#depthnet-arrowhead)"/>
+        <path data-edge-from="history" data-edge-to="display" data-edge-label="融合特征" data-edge-key="6" data-composition-points="733,325;733,465" d="M 733 325 L 733 465" class="a-default" stroke-width="1.5" marker-end="url(#depthnet-arrowhead)"/>
+
+        <!-- Components -->
+        <g id="depthnet-node-images" data-node-id="images" data-node-label="相机图像" aria-label="聚焦相机图像，同一时刻的多个视角, 架构组件" data-node-kind="external" data-node-sublabel="同一时刻的多个视角" data-node-context="架构组件">
+          <title>相机图像 · 同一时刻的多个视角 · 架构组件</title>
+          <rect x="38" y="40" width="184" height="80" rx="6" class="c-mask"/>
+          <rect x="38" y="40" width="184" height="80" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(44 46) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="130" y="78" class="t-primary" font-size="16" font-weight="600" text-anchor="middle">相机图像</text>
+        <text data-detail="context" x="130" y="94" class="t-muted" font-size="12" text-anchor="middle">同一时刻的多个视角</text>
+        </g>
+
+        <g id="depthnet-node-encoder" data-node-id="encoder" data-node-label="共享图像编码器" aria-label="聚焦共享图像编码器，各相机使用相同的权重, 架构组件" data-node-kind="backend" data-node-sublabel="各相机使用相同的权重" data-node-context="架构组件">
+          <title>共享图像编码器 · 各相机使用相同的权重 · 架构组件</title>
+          <rect x="38" y="245" width="184" height="80" rx="6" class="c-mask"/>
+          <rect x="38" y="245" width="184" height="80" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(44 251) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="130" y="283" class="t-primary" font-size="16" font-weight="600" text-anchor="middle">共享图像编码器</text>
+        <text data-detail="context" x="130" y="299" class="t-muted" font-size="12" text-anchor="middle">各相机使用相同的权重</text>
+        </g>
+
+        <g id="depthnet-node-teacher" data-node-id="teacher" data-node-label="Depth Pro 2" aria-label="聚焦Depth Pro 2，训练前计算参考深度, 架构组件" data-node-kind="cloud" data-node-sublabel="训练前计算参考深度" data-node-context="架构组件">
+          <title>Depth Pro 2 · 训练前计算参考深度 · 架构组件</title>
+          <rect x="325" y="40" width="190" height="80" rx="6" class="c-mask"/>
+          <rect x="325" y="40" width="190" height="80" rx="6" class="c-cloud" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(331 46) scale(0.6875)">
+            <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="420" y="78" class="t-primary" font-size="16" font-weight="600" text-anchor="middle">Depth Pro 2</text>
+        <text data-detail="context" x="420" y="94" class="t-muted" font-size="12" text-anchor="middle">训练前计算参考深度</text>
+        </g>
+
+        <g id="depthnet-node-projection" data-node-id="projection" data-node-label="深度估计与空间投影" aria-label="聚焦深度估计与空间投影，将图像特征放入俯视网格, 架构组件" data-node-kind="backend" data-node-sublabel="将图像特征放入俯视网格" data-node-context="架构组件">
+          <title>深度估计与空间投影 · 将图像特征放入俯视网格 · 架构组件</title>
+          <rect x="325" y="245" width="190" height="80" rx="6" class="c-mask"/>
+          <rect x="325" y="245" width="190" height="80" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(331 251) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="420" y="283" class="t-primary" font-size="16" font-weight="600" text-anchor="middle">深度估计与空间投影</text>
+        <text data-detail="context" x="420" y="299" class="t-muted" font-size="12" text-anchor="middle">将图像特征放入俯视网格</text>
+        </g>
+
+        <g id="depthnet-node-history" data-node-id="history" data-node-label="跨帧对齐与融合" aria-label="聚焦跨帧对齐与融合，把历史网格对齐到当前车身, 架构组件" data-node-kind="backend" data-node-sublabel="把历史网格对齐到当前车身" data-node-context="架构组件">
+          <title>跨帧对齐与融合 · 把历史网格对齐到当前车身 · 架构组件</title>
+          <rect x="630" y="245" width="206" height="80" rx="6" class="c-mask"/>
+          <rect x="630" y="245" width="206" height="80" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(636 251) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="733" y="283" class="t-primary" font-size="16" font-weight="600" text-anchor="middle">跨帧对齐与融合</text>
+        <text data-detail="context" x="733" y="299" class="t-muted" font-size="12" text-anchor="middle">把历史网格对齐到当前车身</text>
+        </g>
+
+        <g id="depthnet-node-drivingInput" data-node-id="drivingInput" data-node-label="导航与车速" aria-label="聚焦导航与车速，给出路线意图和当前速度, 架构组件" data-node-kind="external" data-node-sublabel="给出路线意图和当前速度" data-node-context="架构组件">
+          <title>导航与车速 · 给出路线意图和当前速度 · 架构组件</title>
+          <rect x="949" y="40" width="190" height="80" rx="6" class="c-mask"/>
+          <rect x="949" y="40" width="190" height="80" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(955 46) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1044" y="78" class="t-primary" font-size="16" font-weight="600" text-anchor="middle">导航与车速</text>
+        <text data-detail="context" x="1044" y="94" class="t-muted" font-size="12" text-anchor="middle">给出路线意图和当前速度</text>
+        </g>
+
+        <g id="depthnet-node-trajectory" data-node-id="trajectory" data-node-label="轨迹预测层" aria-label="聚焦轨迹预测层，预测一组未来轨迹, 架构组件" data-node-kind="frontend" data-node-sublabel="预测一组未来轨迹" data-node-context="架构组件">
+          <title>轨迹预测层 · 预测一组未来轨迹 · 架构组件</title>
+          <rect x="949" y="245" width="190" height="80" rx="6" class="c-mask"/>
+          <rect x="949" y="245" width="190" height="80" rx="6" class="c-frontend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(955 251) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="1044" y="283" class="t-primary" font-size="16" font-weight="600" text-anchor="middle">轨迹预测层</text>
+        <text data-detail="context" x="1044" y="299" class="t-muted" font-size="12" text-anchor="middle">预测一组未来轨迹</text>
+        </g>
+
+        <g id="depthnet-node-display" data-node-id="display" data-node-label="场景显示层" aria-label="聚焦场景显示层，绘制当前道路场景, 架构组件" data-node-kind="frontend" data-node-sublabel="绘制当前道路场景" data-node-context="架构组件">
+          <title>场景显示层 · 绘制当前道路场景 · 架构组件</title>
+          <rect x="630" y="465" width="206" height="80" rx="6" class="c-mask"/>
+          <rect x="630" y="465" width="206" height="80" rx="6" class="c-frontend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(636 471) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="733" y="503" class="t-primary" font-size="16" font-weight="600" text-anchor="middle">场景显示层</text>
+        <text data-detail="context" x="733" y="519" class="t-muted" font-size="12" text-anchor="middle">绘制当前道路场景</text>
+        </g>
+
+        <!-- Connection labels -->
+
+        <g data-detail="context" data-edge-from="encoder" data-edge-to="projection" data-edge-label="图像特征" data-edge-key="1">
+          <rect x="249.3" y="265" width="48.4" height="16" rx="3" class="c-mask"/>
+          <text x="273.5" y="275" class="t-muted" font-size="12" text-anchor="middle">图像特征</text>
+        </g>
+        <g data-detail="context" data-edge-from="teacher" data-edge-to="projection" data-edge-label="参考深度" data-edge-key="2">
+          <rect x="395.8" y="170" width="48.4" height="16" rx="3" class="c-mask"/>
+          <text x="420" y="180" class="t-messagebus" font-size="12" text-anchor="middle">参考深度</text>
+        </g>
+        <g data-detail="context" data-edge-from="projection" data-edge-to="history" data-edge-label="俯视网格" data-edge-key="3">
+          <rect x="548.3" y="265" width="48.4" height="16" rx="3" class="c-mask"/>
+          <text x="572.5" y="275" class="t-muted" font-size="12" text-anchor="middle">俯视网格</text>
+        </g>
+        <g data-detail="context" data-edge-from="history" data-edge-to="trajectory" data-edge-label="融合特征" data-edge-key="4">
+          <rect x="868.3" y="265" width="48.4" height="16" rx="3" class="c-mask"/>
+          <text x="892.5" y="275" class="t-muted" font-size="12" text-anchor="middle">融合特征</text>
+        </g>
+
+        <g data-detail="context" data-edge-from="history" data-edge-to="display" data-edge-label="融合特征" data-edge-key="6">
+          <rect x="708.8" y="390" width="48.4" height="16" rx="3" class="c-mask"/>
+          <text x="733" y="400" class="t-muted" font-size="12" text-anchor="middle">融合特征</text>
+        </g>
+
+        <!-- Boundary labels (foreground masks keep routes out of titles) -->
+
+
+        <!-- Legend -->
+
+      </svg>

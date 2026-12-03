@@ -1,0 +1,14 @@
+{
+  "train": {
+    "scenes": 700,
+    "frames": 28130,
+    "windows": 20341,
+    "causal_windows": 13611
+  },
+  "val": {
+    "scenes": 150,
+    "frames": 6019,
+    "windows": 4363,
+    "causal_windows": 2897
+  }
+}
