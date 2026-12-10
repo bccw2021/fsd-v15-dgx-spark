@@ -11,6 +11,23 @@ from scripts.reality_model import VisualGenerator
 
 
 class GeometryTests(unittest.TestCase):
+    def test_depth_collision_keeps_nearest_surface(self):
+        image=np.zeros((3,5,3),np.float32);image[1,1]=[1,0,0];image[1,2]=[0,1,0]
+        depth=np.zeros((3,5));depth[1,1]=1;depth[1,2]=2
+        k=np.array([[2.,0,2],[0,2.,1],[0,0,1.]])
+        move=np.eye(4);move[0,3]=1
+        rendered,z,mask=reproject(image,depth,k,move)
+        np.testing.assert_array_equal(rendered[1,3],[1,0,0]);self.assertEqual(z[1,3],1);self.assertEqual(mask.sum(),1)
+
+    def test_history_stream_and_missing_observations(self):
+        from scripts.reality_history import GeneratedHistory
+        h=GeneratedHistory();key=('scene',0,0,1);value=object()
+        for next_key,frame,timestamp,valid in [(key,2,2/30,True),(('other',0,0,1),2,2/30,True),
+            (('scene',0,1,2),2,2/30,True),(key,3,3/30,True),(key,2,1.,True),(key,2,2/30,False)]:
+            h.put(key,1,1/30,value)
+            got=h.get(next_key,frame,timestamp,valid)
+            self.assertEqual(got is value,next_key==key and frame==2 and timestamp==2/30 and valid)
+
     def test_known_projection(self):
         k=np.array([[10.,0,4],[0,10.,3],[0,0,1.]])
         xy,valid=project(np.array([[2.,1.,5.],[0.,0.,-1.]]),k)

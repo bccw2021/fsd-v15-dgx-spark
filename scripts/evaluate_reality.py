@@ -60,6 +60,7 @@ def main():
     columns=['MSE_RGB_0_1','PSNR_dB','SSIM_7x7','observed_MSE_RGB_0_1','observed_PSNR_dB','observed_fraction']
     rows=[];baseline=[];tokens=[];groups=[];latencies=[];offset=0
     generator=torch.Generator(device=args.device).manual_seed(317)
+    history_generator=torch.Generator(device=args.device).manual_seed(419)
     loader=DataLoader(Subset(data,indices),batch_size=args.batch_size,num_workers=0,
                       generator=torch.Generator().manual_seed(317))
     start=time.monotonic()
@@ -77,7 +78,7 @@ def main():
                 if args.ablation=='zero_uve':prior['previous_features']=torch.zeros_like(prior['previous_features'])
                 if args.ablation=='shuffle_uve':prior['previous_features']=features
                 if args.ablation=='no_geometry':prior['previous_geometry']=torch.zeros_like(prior['previous_geometry'])
-                previous,mask=generated_history(model,prior,generator,data.k,args.steps)
+                previous,mask=generated_history(model,prior,history_generator,data.k,args.steps)
             if args.device=='cuda':torch.cuda.synchronize()
             tick=time.perf_counter()
             prediction=model.sample(features,geometry,b['view'],generator,args.steps,previous,mask)
@@ -106,6 +107,7 @@ def main():
     result={'status':'completed','checkpoint':str(args.checkpoint),'checkpoint_sha256':digest(args.checkpoint),
         'global_step':checkpoint['global_step'],'data_manifest_sha256':config['data_sha256'],'kind':config['kind'],
         'temporal':config['temporal'],'ablation':args.ablation,'sampling_steps':args.steps,'seed':317,'batch_size':args.batch_size,
+        'history_seed':419,'ablation_noise_contract':'current-frame noise uses an independent RNG; removing history does not change current noise',
         'pairs':n,'scenes':len(unique),'metrics':metrics,'geometry_baseline':dict(zip(columns,np.nanmean(geometry_values,axis=0).tolist())),
         'scene_bootstrap_PSNR_95pct_dB':ci,'p05_frame_PSNR_dB':float(np.quantile(values[:,1],.05)),
         'sampling_ms_per_frame_mean':float(np.mean(latencies)),'sampling_ms_per_frame_p95':float(np.quantile(latencies,.95)),

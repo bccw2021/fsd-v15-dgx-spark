@@ -1,6 +1,6 @@
 """Extract all cached InternData RGB-D camera pairs without running the GPU."""
 import argparse
-from collections import Counter
+from collections import Counter,OrderedDict
 import gzip
 import hashlib
 import io
@@ -39,6 +39,13 @@ def prepare(archive, root, split, features, height=48, width=64):
         shutil.rmtree(stage)  # incomplete output belonging only to this preparer
     stage.mkdir(parents=True)
     records, arrays, rejected = {}, {}, Counter()
+    opened=OrderedDict()
+    def mapped(path):
+        if path not in opened:opened[path]=np.lib.format.open_memmap(path,mode='r+')
+        opened.move_to_end(path)
+        while len(opened)>32:
+            _,old=opened.popitem(last=False);old.flush();old._mmap.close()
+        return opened[path]
     begin = time.monotonic()
     decoded_images = 0
     with open(archive, 'rb') as raw:
@@ -74,11 +81,11 @@ def prepare(archive, root, split, features, height=48, width=64):
                     np.save(folder/'times.npy', times)
                     for camera in CAMERAS:
                         key = (episode, camera)
-                        arrays[key] = {
-                            'rgb': np.lib.format.open_memmap(folder/f'{camera}-rgb.npy', mode='w+', dtype=np.uint8, shape=(n, height, width, 3)),
-                            'depth': np.lib.format.open_memmap(folder/f'{camera}-depth.npy', mode='w+', dtype=np.uint16, shape=(n, height, width)),
-                            'valid': np.zeros((n, 2), bool),
-                        }
+                        arrays[key]={'valid':np.zeros((n,2),bool)}
+                        for modality,dtype,shape in [('rgb',np.uint8,(n,height,width,3)),('depth',np.uint16,(n,height,width))]:
+                            path=folder/f'{camera}-{modality}.npy'
+                            created=np.lib.format.open_memmap(path,mode='w+',dtype=dtype,shape=shape)
+                            created.flush();created._mmap.close();arrays[key][modality]=path
                     records[episode] = {'episode': episode, 'frames': n, 'scene': scene, 'split': split,
                         'path': f'scenes/{scene}/{episode:06d}', 'rig_max_abs_error': rig_error}
                     continue
@@ -99,7 +106,7 @@ def prepare(archive, root, split, features, height=48, width=64):
                     depth = match[1] == 'depth'
                     image = image if depth else image.convert('RGB')
                     resized = np.asarray(image.resize((width, height), Image.Resampling.NEAREST if depth else Image.Resampling.BILINEAR))
-                    arrays[key][match[1]][frame] = resized
+                    mapped(arrays[key][match[1]])[frame] = resized
                     arrays[key]['valid'][frame, int(depth)] = True
                     decoded_images += 1
                 except (OSError, ValueError) as error:
@@ -112,6 +119,8 @@ def prepare(archive, root, split, features, height=48, width=64):
         while hashed.read(8 << 20):
             pass
         source_sha = hashed.hash.hexdigest()
+    for array in opened.values():array.flush();array._mmap.close()
+    opened.clear()
     parent = json.loads((features/'scene-records'/f'{scene}.json').read_text())
     if source_sha != parent['source_sha256']:
         raise ValueError('Raw archive differs from verified UVE archive')
@@ -122,7 +131,6 @@ def prepare(archive, root, split, features, height=48, width=64):
         record['features'] = {}
         for camera in CAMERAS:
             entry = arrays[(episode, camera)]
-            entry['rgb'].flush(); entry['depth'].flush()
             valids.append(entry['valid'])
             feature = feature_records[(episode, camera)]
             path = features/feature['path']/'rgb_features.npy'

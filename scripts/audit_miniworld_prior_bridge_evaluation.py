@@ -1,0 +1,196 @@
+"""CPU recomputation of the completed 1024-update A/B development comparison.
+
+This audit uses saved actual inputs. It does not regenerate CUDA conditions,
+run a video model, read sealed test images, or edit any experiment source.
+"""
+from __future__ import annotations
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import time
+import numpy as np
+import torch
+from audit_miniworld_lora_common import ROOT, Checks, digest, resolve, code_hashes
+from measure_miniworld_perceptual import load_metric, save_json
+from evaluate_miniworld_expanded import score_prediction, sample_seed
+
+NEW = ("low_t1024_rho0.5", "bridge1024_rho0.5")
+METRICS = ("lpips", "ssim", "psnr_db")
+MARKERS = {"measurement_origin", "generation_timing_is_current_run", "reference_provenance"}
+
+
+def arrsha(value):
+    return hashlib.sha256(np.ascontiguousarray(value).tobytes()).hexdigest()
+
+
+def read_npz(path):
+    with np.load(path, allow_pickle=False) as values:
+        return {key: values[key].copy() for key in values.files}
+
+
+def audit(out):
+    began = time.monotonic(); check = Checks(); out = resolve(out)
+    plan = json.loads((out / "plan.json").read_text())
+    result = json.loads((out / "results.json").read_text())
+    rows = [json.loads(line) for line in (out / "rows.jsonl").read_text().splitlines()]
+    check(result["plan"] == plan and result["rows"] == rows, "Plan/log/results mismatch")
+    check(plan["schema"] == "miniworld-prior-bridge-development-v1", "Wrong experiment")
+    check((plan["metric_frames"], plan["seed"], plan["rho"], plan["bootstrap_draws"], plan["bootstrap_seed"])
+          == (list(range(1, 9)), 17, .5, 10000, 17), "Changed metric/input/CI contract")
+    check(result["test_evaluated"] is False and result["selection_is_final_test_authorization"] is False,
+          "Development claimed as final test")
+    code_hashes(plan["code_sha256"], check)
+    data_run = out.parent; mp = data_run / "data/manifest.json"; ip = data_run / "cache/index.json"
+    check(digest(mp) == plan["manifest_sha256"] and digest(ip) == plan["cache_index_sha256"], "Source data changed")
+    data = {r["sample_id"]: r for r in json.loads(mp.read_text())["samples"]}
+    cached = {r["sample_id"]: r for r in json.loads(ip.read_text())["samples"]}
+    ids = sorted(sid for sid, row in data.items() if row["eval_partition"] == "dev")
+    check(len(ids) == 32 and [s["sample_id"] for s in plan["samples"]] == ids, "Not exact newdev32")
+    ref = resolve(plan["warm_reference"]["directory"])
+    for key, file in (("audit", "audit.json"), ("plan", "plan.json"), ("results", "results.json"), ("rows", "rows.jsonl")):
+        check(digest(ref / file) == plan["warm_reference"][key + "_sha256"], "Reference binding changed")
+    ref_audit = json.loads((ref / "audit.json").read_text()); ref_result = json.loads((ref / "results.json").read_text())
+    check(ref_audit["status"] == "passed" and ref_audit["all_mixed_initialization_hashes_recomputed"] is True,
+          "Reference lacks passing input audit")
+    check(all(ref_audit["source_sha256"][key] == value for key, value in plan["warm_reference_source_sha256"].items()),
+          "Warm audit source claims differ")
+    origins = {(r["sample_id"], r["mode"]): r for r in ref_result["rows"]}
+    lookup = {(r["sample_id"], r["mode"]): r for r in rows}
+    expected = set(origins) | {(sid, mode) for sid in ids for mode in NEW}
+    check(len(rows) == len(lookup) == 320 and set(lookup) == expected, "Wrong row inventory")
+    raw_hashes = {}; input_hashes = {}; prior_hashes = {}
+    for key, origin in origins.items():
+        row = lookup[key]
+        check({k: v for k, v in row.items() if k not in MARKERS} == {k: v for k, v in origin.items() if k not in MARKERS},
+              "Historical metric or metadata changed")
+        check(row["measurement_origin"] == "copied_from_audited_warm_reference"
+              and row["generation_timing_is_current_run"] is False and row["reference_provenance"] == plan["warm_reference"],
+              "Copied timing/source origin missing")
+    for sid in ids:
+        for mode in ["truth", *(key[1] for key in origins if key[0] == sid)]:
+            relative = f"raw/{sid}__{mode}.npz"
+            check(digest(out / relative) == digest(ref / relative) == ref_audit["raw_artifact_sha256"][relative], "Copied RGB/latent bytes differ")
+            raw_hashes[relative] = digest(out / relative)
+    encodings = json.loads((out / "prior-encodings.json").read_text()); inputs = json.loads((out / "input-files.json").read_text())
+    check(encodings == result["prior_encodings"] and inputs == result["input_files"], "Input logs/results mismatch")
+    enc = {r["sample_id"]: r for r in encodings}; inp = {r["sample_id"]: r for r in inputs}
+    check(len(encodings) == len(inputs) == 32 and set(enc) == set(inp) == set(ids), "Input inventory incomplete")
+    for arm, candidate in plan["candidates"].items():
+        check(digest(resolve(candidate["path"])) == candidate["sha256"], "Candidate changed")
+    torch.set_num_threads(4)
+    metric, identity = load_metric(ROOT / ".deps/miniworld")
+    check(identity == result["metric"] == ref_result["metric"], "Metric implementation/weights differ")
+    errors = {m: 0. for m in METRICS}; audited_rows = []
+    for number, sid in enumerate(ids, 1):
+        source = data[sid]; cache_row = cached[sid]; record = enc[sid]
+        check(source["eval_partition"] == cache_row["partition"] == "dev", "Non-dev payload requested")
+        check(digest(mp.parent / source["file"]) == source["sha256"]
+              and digest(ip.parent / cache_row["file"]) == cache_row["sha256"], "Original source/cache changed")
+        sample = torch.load(ip.parent / cache_row["file"], map_location="cpu", weights_only=True)
+        truth = read_npz(out / f"raw/{sid}__truth.npz")["truth"]
+        check(np.array_equal(truth, sample["rgb"].numpy()), "Truth differs from source cache")
+        input_path = out / inp[sid]["file"]
+        check(digest(input_path) == inp[sid]["sha256"], "Actual input file changed")
+        actual = read_npz(input_path)
+        check(set(actual) == {"condition", "gaussian_noise", "initial_latent", "observed_rgb"}, "Actual input allowlist differs")
+        cond, noise, seed, rgb = (actual[k] for k in ("condition", "gaussian_noise", "initial_latent", "observed_rgb"))
+        check(cond.dtype == noise.dtype == seed.dtype == np.float32 and cond.shape == (1, 3, 1105, 16, 28)
+              and noise.shape == (1, 48, 3, 16, 28) and seed.shape == (1, 48, 1, 16, 28), "Actual input dtype/shape differs")
+        check(all(np.isfinite(v).all() for v in (cond, noise, seed)), "Nonfinite actual input")
+        check(rgb.dtype == np.uint8 and np.array_equal(rgb, truth[0]) and np.array_equal(seed, sample["initial_latent"].numpy()),
+              "Observed RGB/seed not independent current observation")
+        hashes = {"condition_sha256": arrsha(cond), "pose_sha256": arrsha(cond[:, :, :720]),
+                  "uve_sha256": arrsha(cond[:, :, 720:1104]), "validity_sha256": arrsha(cond[:, :, 1104:]),
+                  "noise_sha256": arrsha(noise), "observed_seed_sha256": arrsha(seed), "observed_rgb_sha256": arrsha(rgb)}
+        check(record["noise_seed"] == sample_seed(sid, 17), "Common noise seed differs")
+        prior_path = out / record["prior_file"]; prior = read_npz(prior_path)["static_prior"]
+        check(digest(prior_path) == record["prior_file_sha256"] == digest(out / f"priors/{sid}.npz")
+              == ref_audit["prior_artifact_sha256"][f"priors/{sid}.npz"], "Prior bytes differ from audited reference")
+        check(prior.dtype == np.float32 and prior.shape == noise.shape and np.isfinite(prior).all(), "Prior shape/range differs")
+        error = float(np.max(np.abs(prior[:, :, :1] - seed)))
+        check(error <= .02 and error == record["prior_seed_max_abs_error"] and record["encode_count_for_window"] == 1,
+              "Prior seed or encode-count contract differs")
+        mixed = .5 * prior + .5 * noise
+        hashes.update(prior_sha256=arrsha(prior), mixed_initialization_sha256_before_seed_clamp=arrsha(mixed))
+        mixed[:, :, :1] = seed; hashes["mixed_initialization_sha256_after_seed_clamp"] = arrsha(mixed)
+        check(all(record[k] == value for k, value in hashes.items()), "Actual input tensor hash differs")
+        check(all(origins[sid, "t0_0.5"][k] == value for k, value in hashes.items()), "Inputs differ from paired warm baseline")
+        input_hashes[inp[sid]["file"]] = inp[sid]["sha256"]; prior_hashes[record["prior_file"]] = record["prior_file_sha256"]
+        for mode in NEW:
+            row = lookup[sid, mode]; arm = mode.split("1024")[0]
+            check(row["partition"] == "dev" and all(row[k] == source[k] for k in ("route", "recording_day")), "Row cohort differs")
+            check(all(row[k] == value for k, value in hashes.items()) and row["candidate_sha256"] == plan["candidates"][arm]["sha256"],
+                  "Arm input/checkpoint differs")
+            check(row["measurement_origin"] == "generated_in_this_prior_bridge_evaluation" and row["generation_timing_is_current_run"] is True,
+                  "New generation origin missing")
+            check(row["sampling_steps"] == 8 and row["cfg"] == 1. and row["start_noise_time"] == .5 and row["vae_dtype"] == "float32",
+                  "Sampler settings differ")
+            check(abs(sum(row[k] for k in ("generation_seconds", "condition_seconds", "prior_encode_seconds"))
+                      - row["standalone_inference_seconds_including_prior_encode"]) < 1e-9, "Prior cost not charged per arm")
+            raw = read_npz(out / row["raw_file"])
+            check(digest(out / row["raw_file"]) == row["raw_sha256"] and set(raw) == {"prediction", "latents"}, "New output bytes/keys differ")
+            check(raw["prediction"].dtype == np.uint8 and raw["prediction"].shape == truth.shape
+                  and raw["latents"].shape == prior.shape and np.isfinite(raw["latents"]).all(), "Output dtype/shape/finite error")
+            check(np.array_equal(raw["latents"][:, :, :1], seed), "Observed seed changed in generated latents")
+            scores = score_prediction(metric, raw["prediction"], truth)
+            check(scores["evaluated_frame_indices"] == row["evaluated_frame_indices"] == list(range(1, 9)), "Metric frames differ")
+            for name in METRICS:
+                err = float(np.max(np.abs(np.asarray(scores[name + "_per_frame"]) - row[name + "_per_frame"])))
+                errors[name] = max(errors[name], err, abs(scores[name] - row[name]))
+                check(err <= (2e-6 if name == "lpips" else 1e-10), "Recomputed metric differs: " + name)
+                check(abs(scores[name] - row[name]) <= (2e-6 if name == "lpips" else 1e-10), "Recomputed mean differs")
+            audited_rows.append({"sample_id": sid, "mode": mode, "route": row["route"], **scores})
+            raw_hashes[row["raw_file"]] = row["raw_sha256"]
+        if number % 4 == 0: print(json.dumps({"audited_windows": number, "new_rows": 2 * number, "max_metric_error": errors}), flush=True)
+    routes = sorted({r["route"] for r in rows}); modes = sorted({r["mode"] for r in rows})
+    recomputed = {(r["sample_id"], r["mode"]): r for r in audited_rows}
+    all_rows = [recomputed.get((r["sample_id"], r["mode"]), r) for r in rows]
+    means = {mode: {route: {name: float(np.mean([r[name] for r in all_rows if r["mode"] == mode and r["route"] == route]))
+              for name in METRICS} for route in routes} for mode in modes}
+    comparisons = {}
+    for mode in modes:
+        for route in routes:
+            for name in METRICS:
+                check(abs(means[mode][route][name] - result["per_route"][mode][route][name]) < 2e-6, "Route mean differs")
+        for name in METRICS:
+            check(abs(np.mean([means[mode][r][name] for r in routes]) - result["summary"][mode][name]) < 2e-6, "Equal-route mean differs")
+    for mode in NEW:
+        comparisons[mode] = {}
+        for other in modes:
+            if other == mode: continue
+            comparisons[mode][other] = {}
+            for name in METRICS:
+                delta = np.array([means[mode][r][name] - means[other][r][name] for r in routes])
+                draws = np.random.default_rng(17).integers(0, len(routes), (10000, len(routes)))
+                ci = np.quantile(delta[draws].mean(1), [.025, .975]).tolist()
+                saved = result["paired_differences"][mode][other][name]
+                check(saved["bootstrap_replicates"] == 10000 and saved["bootstrap_seed"] == 17
+                      and np.max(np.abs(np.array(ci) - saved["route_bootstrap_95pct"])) < 2e-6
+                      and abs(delta.mean() - saved["route_equal_mean"]) < 2e-6, "Route bootstrap differs")
+                comparisons[mode][other][name] = {"route_equal_mean": float(delta.mean()), "route_bootstrap_95pct": ci}
+    report = {"schema": "miniworld-prior-bridge-development-audit-v1", "status": "passed", "checks": check.count,
+        "completed_utc": datetime.now(timezone.utc).isoformat(), "elapsed_seconds": time.monotonic() - began,
+        "windows": 32, "rows": 320, "new_metric_rows_recomputed": 64, "future_frames_recomputed": 512,
+        "copied_rows_exact": 256, "byte_identical_copied_rgb_files": 288, "actual_input_files_verified": 32,
+        "metric_max_absolute_error": errors, "metric_recomputed_on": "cpu", "metric": identity,
+        "all_mixed_initialization_hashes_recomputed": True, "same_noise_condition_prior_and_seed_as_warm": True,
+        "source_sha256": {**{key: digest(out / name) for key, name in (("plan", "plan.json"), ("results", "results.json"),
+             ("rows", "rows.jsonl"), ("inputs", "input-files.json"), ("prior_encodings", "prior-encodings.json"))},
+             "manifest": digest(mp), "cache_index": digest(ip), "audit_code": digest(Path(__file__))},
+        "reference_binding": plan["warm_reference"], "raw_artifact_sha256": raw_hashes,
+        "input_artifact_sha256": input_hashes, "prior_artifact_sha256": prior_hashes,
+        "new_recomputed_rows": audited_rows, "paired_differences_recomputed": comparisons,
+        "quality_gate_passed": {mode: all(comparisons[mode]["repeat_current"][m]["route_bootstrap_95pct"][1 if m == "lpips" else 0]
+            < 0 if m == "lpips" else comparisons[mode]["repeat_current"][m]["route_bootstrap_95pct"][0] > 0 for m in ("lpips", "ssim")) for mode in NEW},
+        "test_images_or_predictions_read": False, "gpu_used": False,
+        "limitations": "64 new RGB outputs scored again by the same frozen CPU LPIPS/SSIM/PSNR implementation. 256 historical metric rows are reused only after exact audited provenance and bytes checks. Actual saved CUDA inputs are checked, not regenerated on CPU. Four-route development bootstrap is not final-test success. Separate training optimizer/RNG audit is not asserted by this report."}
+    save_json(out / "audit.json", report)
+    print(json.dumps({k: report[k] for k in ("status", "checks", "elapsed_seconds", "metric_max_absolute_error", "quality_gate_passed")}), flush=True)
+    return report
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__); p.add_argument("--out", required=True, type=Path)
+    audit(p.parse_args().out)

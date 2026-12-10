@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>V2 · 前视道路在线推理</title>
+<style>
+:root{color-scheme:dark;--bg:#111820;--panel:#19232c;--line:#33414b;--text:#f0f4f3;--muted:#bac6cc;--lime:#c9ee94;--teal:#83dcdb;--warm:#ffd092;font-family:"Barlow","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);line-height:1.5}main{width:min(1510px,100%);margin:auto;padding:28px clamp(14px,3vw,48px) 36px}h1,h2,h3,p,figure{margin:0}header,section .title,.controls,.group,.meta,.status-line{display:flex;align-items:center;gap:12px}header,.title{justify-content:space-between}header{gap:24px;padding-bottom:21px;border-bottom:1px solid var(--line)}h1{font-size:clamp(24px,3.4vw,43px);line-height:1.12;font-weight:660;letter-spacing:-.035em}h1 span{color:var(--lime)}.sub,.meta,.note,footer{color:var(--muted);font-size:13px}.sub{margin-top:7px}.controls,.group{flex-wrap:wrap;gap:6px}button{font-family:inherit;font-size:14px;background:#202c36;color:var(--text);border:1px solid #475863;border-radius:6px;padding:7px 13px;cursor:pointer}button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#1b2719;font-weight:650}button:hover:enabled{border-color:var(--text)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}button:disabled{opacity:.48;cursor:default}.status-line{padding:13px 0;min-height:47px;flex-wrap:wrap;gap:7px;font-size:14px;color:var(--muted)}.led{height:9px;width:9px;flex:none;background:var(--warm);border-radius:50%}.led.ok{background:var(--lime)}.led.err{background:#ff9a8e}.status-line strong{color:var(--text)}.notice{color:var(--warm);margin-left:auto}
+.stage{display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,2fr);gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}.panelBody{padding:14px 16px}.title{min-height:34px;margin-bottom:10px}.title h2{font-size:18px;font-weight:640}.title .meta{gap:5px;text-align:right}.view{position:relative;width:100%;aspect-ratio:7/4;background:#10161b;overflow:hidden;border:1px solid #34434c;border-radius:5px}.view canvas{display:block;width:100%;height:100%}.veil{position:absolute;inset:0;display:grid;place-items:center;color:#a3b3be;font-size:14px;background:#111920}.veil[hidden]{display:none}.source .meta{margin-top:9px;justify-content:space-between;gap:6px;flex-wrap:wrap}.source .title .meta{margin-top:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair figcaption{display:flex;align-items:center;gap:7px;font-size:14px;padding:7px 1px 0}.swatch{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--teal)}.swatch.pred{background:var(--lime)}.pairTools{display:flex;align-items:center;gap:9px;margin-top:12px;flex-wrap:wrap}.pairTools button{padding:4px 9px;font-size:13px}.pairTools label{font-size:13px;color:var(--muted)}.pairTools input{min-width:85px;width:100%;flex:1;accent-color:var(--lime);cursor:pointer}.offset{color:var(--lime);font-family:"IBM Plex Mono",monospace;font-size:15px;white-space:nowrap}.pairMeta{border-top:1px solid var(--line);margin-top:11px;padding-top:9px;font-size:12px;min-height:28px;line-height:1.7;overflow-wrap:anywhere}
+.below{display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,2fr);gap:12px;margin-top:12px}.facts{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.facts dt{font-size:12px;color:var(--muted)}.facts dd{margin:1px 0 0;font:600 clamp(18px,2.2vw,29px)/1.3 "Barlow","Noto Sans CJK SC",sans-serif;letter-spacing:-.03em}.facts dd small{color:var(--muted);font-size:12px;letter-spacing:0;font-weight:400}.factsNote{border-top:1px solid var(--line);padding-top:10px;margin-top:13px}.trajectory{background:#141e26;border:1px solid var(--line);border-radius:5px;display:block;width:100%;height:auto;min-height:100px;max-height:182px}.driveMeta{margin-top:7px;font-size:12px}.labelDot{background:var(--lime);height:4px;width:19px;border-radius:2px;display:inline-block;vertical-align:middle;margin:0 4px}.labelDot.muted{background:#8596a5}footer{margin-top:14px;overflow-wrap:anywhere}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.tiny{font-size:12px}button[hidden]{display:none}@media(max-width:890px){main{padding:16px 12px 26px}.stage,.below{grid-template-columns:1fr}.source .view{max-width:530px}.source .meta{justify-content:flex-start;gap:15px}.pair .view{max-width:none}.facts{grid-template-columns:repeat(4,1fr)}header{flex-wrap:wrap;gap:13px}.notice{margin-left:0}}@media(max-width:520px){.panelBody{padding:11px}.pair{gap:5px}.facts{grid-template-columns:1fr 1fr}.status-line{font-size:12px}.pairTools{gap:5px}.title .meta{font-size:11px}.view .veil{font-size:12px}.title h2{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+  <header><div><h1><span>V2</span> 前视道路在线推理</h1><p class="sub">comma2k19 本地道路录像 · Depth Pro 2 → MiniWorld 与驾驶分支</p></div>
+    <div class="controls" aria-label="录像控制"><button type="button" id="day">白天</button><button type="button" id="night">夜间</button><button type="button" id="replay">从头重播</button></div></header>
+  <div class="status-line" role="status"><span class="led" id="led"></span><strong id="phase">正在连接</strong><span id="work">等待读取 V2 状态</span><span id="notice" class="notice"></span></div>
+  <div class="stage">
+    <section class="panel source"><div class="panelBody"><div class="title"><h2>当前实拍输入</h2><span id="sourceClip" class="meta"></span></div>
+      <div class="view"><canvas id="liveCanvas" width="448" height="256" aria-label="当前实拍输入"></canvas><div class="veil" id="liveVeil">等待读取前视录像</div></div>
+      <div class="meta"><span id="liveFrame">等待帧号</span><span id="liveTime"></span><span id="liveSpeed"></span></div><p class="factsNote note" id="inputNote">录像按原速播放。模型等候完整的历史输入。</p></div></section>
+    <section class="panel"><div class="panelBody"><div class="title"><h2>未来画面对照</h2><span class="meta" id="pairStatus">等待首组预测</span></div>
+      <div class="pair">
+        <figure><div class="view"><canvas id="predCanvas" width="448" height="256" aria-label="V2 预测画面"></canvas><div class="veil" id="predVeil">等待 V2 生成</div></div><figcaption><i class="swatch pred"></i>V2 预测</figcaption></figure>
+        <figure><div class="view"><canvas id="truthCanvas" width="448" height="256" aria-label="同一目标时刻实拍"></canvas><div class="veil" id="truthVeil">等待对应实拍</div></div><figcaption><i class="swatch"></i>同一目标时刻实拍</figcaption></figure>
+      </div>
+      <div class="pairTools"><button type="button" id="play" aria-label="播放或暂停八帧画面">暂停</button><label for="horizon">时间</label><input id="horizon" type="range" min="1" max="8" step="1" value="1"><output class="offset" id="offset" for="horizon">+0.1 秒</output><button type="button" id="hold" aria-pressed="false">固定本组</button></div>
+      <div class="pairMeta meta" id="pairMeta">每组预测覆盖截止帧之后的八个时刻。</div></div></section>
+  </div>
+  <div class="below">
+    <section class="panel"><div class="panelBody"><div class="title"><h2>推理耗时</h2></div><dl class="facts">
+      <div><dt>本组模型计算</dt><dd><span id="compute">—</span> <small>秒</small></dd></div><div><dt>截止帧到发布</dt><dd><span id="latency">—</span> <small>秒</small></dd></div>
+    </dl><p id="timingNote" class="factsNote note">等待本组实测。</p></div></section>
+    <section class="panel"><div class="panelBody"><div class="title"><h2>本组驾驶轨迹</h2><span class="meta">未来 4 秒 · 相机坐标</span></div>
+      <svg class="trajectory" id="traj" role="img" aria-label="本组驾驶轨迹俯视图" viewBox="0 0 820 160"></svg><p class="driveMeta note"><i class="labelDot"></i>模型首选 <i class="labelDot muted"></i>其他候选　<span id="driveInfo">等待三条候选轨迹。</span></p></div></section>
+  </div>
+  <footer><span id="runInfo"></span></footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const text = (id, value) => { if (el(id).textContent !== value) el(id).textContent=value; };
+const number = value => typeof value === 'number' && Number.isFinite(value);
+const fmt = (n, digits=2) => number(n) ? n.toFixed(digits) : '—';
+const clipName = clip => ({day:'白天', night:'夜间'}[clip] || '录像');
+let state={}, shown=null, held=false, autoPlay=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let step=1, pendingControl=false, selectedEpoch='', lastProgress=Date.now(), sourceSeq='';
+let commandMessage='', commandUntil=0, pollOkay=false, loadedTruthCount=0;
+let viewId=0;
+const strips = {prediction:null,truth:null}, stripKeys={prediction:'',truth:''};
+const inFlight={prediction:'',truth:''};
+const drawFrame=(id, image, sx=0, sw=image.naturalWidth)=>{
+  const c=el(id), ctx=c.getContext('2d');
+  ctx.drawImage(image, sx, 0, sw,image.naturalHeight,0,0,c.width,c.height);
+};
+function veil(id, msg){
+  const box=el(id+'Veil');
+  box.hidden=!msg;
+  if(msg && box.textContent!==msg) box.textContent=msg;
+}
+function renderStep(){
+  text('offset','+'+(step/10).toFixed(1)+' 秒');
+  el('horizon').value=step;
+  el('horizon').setAttribute('aria-valuetext','未来 '+(step/10).toFixed(1)+' 秒');
+  for (const [key,slot] of [['prediction','pred'],['truth','truth']]){
+    const img=strips[key];
+    const enough=key==='prediction'||(shown?.truth_count||0)>=step;
+    if(!shown||!enough||!img||(key==='truth'&&loadedTruthCount<step)){
+      veil(slot,!shown?(key==='prediction'?'等待 V2 生成':'等待对应实拍'):!enough?(shown.pair_status==='missing'?'该时刻数据缺失':'等待这一帧实拍'):'读取本组画面…');continue;
+    }
+    drawFrame(slot+'Canvas',img,(step-1)*img.naturalWidth/8,img.naturalWidth/8);
+    veil(slot,'');
+  }
+  if(!shown)return;
+  const target=shown.target_frame_indices?.[step-1]??(shown.anchor_frame_index+step*2);
+  const lateness=shown.lateness_s?.[step-1], alignment=shown.match_error_ms?.[step-1];
+  text('pairMeta',clipName(shown.clip)+' · 回放 '+shown.round+' · 截止原帧 '+shown.anchor_frame_index+
+    '（'+fmt(shown.anchor_time_s)+' 秒） · 目标原帧 '+target+' · 预测组 '+shown.id);
+  const matchState=shown.pair_status==='missing'?'实拍数据缺失':shown.matched?'实拍已配对':('已配对 '+(shown.truth_count||0)+'/8 帧');
+  text('pairStatus',(held?'已固定 · ':'')+matchState);
+  const pairing=number(alignment)?'　实拍配对偏差 '+fmt(Math.abs(alignment),3)+' 毫秒。':'';
+  const late=number(lateness)?(lateness>0?'迟到 '+fmt(lateness)+' 秒':'按时发布'):'未测';
+  text('timingNote',(shown.expired?'整组预测已过期，正在事后核验。':'')+'当前所选目标'+late+'。'+pairing);
+}
+function loadStrip(key,url,identity,count=0){
+  if(!url||stripKeys[key]===identity||inFlight[key]===identity)return;
+  const dataId=viewId;inFlight[key]=identity;
+  const img=new Image();img.decoding='async';
+  img.onload=()=>{
+    if(dataId!==viewId||inFlight[key]!==identity)return;
+    inFlight[key]='';
+    if(img.naturalWidth!==448*8||img.naturalHeight!==256){
+      veil(key==='truth'?'truth':'pred','画面规格异常');return;
+    }
+    strips[key]=img;stripKeys[key]=identity;if(key==='truth')loadedTruthCount=count;renderStep();
+  };
+  img.onerror=()=>{if(dataId===viewId&&inFlight[key]===identity)inFlight[key]='';};
+  img.src=url;
+}
+function setPlaying(value){
+  autoPlay=value;text('play',value?'暂停':'播放');el('play').setAttribute('aria-pressed',String(value));
+}
+function setHeld(value){
+  held=Boolean(value&&shown);
+  el('hold').setAttribute('aria-pressed',String(held));text('hold',held?'跟随最新':'固定本组');
+}
+function resetPair(){
+  ++viewId;loadedTruthCount=0;shown=null;setHeld(false);step=1;
+  for(const key of ['prediction','truth']) {strips[key]=null;stripKeys[key]='';inFlight[key]='';}
+  text('pairStatus','等待首组预测');text('pairMeta','每组预测覆盖截止帧之后的八个时刻。');
+  text('compute','—');text('latency','—');text('timingNote','等待本组实测。');
+  renderStep();displayTrack(null);enableViewer(false);
+}
+function enableViewer(enabled){for (const key of ['horizon','play','hold'])el(key).disabled=!enabled;}
+function selectPrediction(next){
+  if(!next)return;
+  if(shown&&held&&shown.id!==next.id)return;
+  if(!shown||shown.id!==next.id){
+    ++viewId;loadedTruthCount=0;
+    for(const key of ['prediction','truth']){strips[key]=null;stripKeys[key]='';inFlight[key]='';}
+    if(autoPlay)step=1;
+  }
+  const changed=next.id!==shown?.id;
+  const count=next.truth_count||0;
+  shown=next;
+  if(changed){
+    text('compute',fmt(next.compute_s));text('latency',fmt(next.publish_latency_s));
+    displayTrack(next.driver);
+  }
+  enableViewer(true);renderStep();
+  loadStrip('prediction',next.urls?.prediction,next.id);
+  if(count&&next.urls?.truth){
+    const url=new URL(next.urls.truth,location.href);
+    url.searchParams.set('n',String(count));loadStrip('truth',url.href,next.id+'-'+count,count);
+  }
+}
+function svgNode(tag,attrs,label){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+  if(label!==undefined)node.textContent=label;
+  return node;
+}
+function displayTrack(driver){
+  const svg=el('traj');svg.replaceChildren();
+  const paths=driver?.trajectories;
+  if(!Array.isArray(paths)||paths.length!==3||!paths.every(path=>Array.isArray(path)&&path.length===8&&path.every(q=>Array.isArray(q)&&q.length===2&&q.every(number)))){
+    svg.append(svgNode('text',{x:410,y:83,'text-anchor':'middle',fill:'#a3b3be','font-size':17},'等待驾驶分支输出'));
+    text('driveInfo','等待三条候选轨迹。');return;
+  }
+  const coords=paths.flat(), xMin=Math.floor(Math.min(0,...coords.map(q=>q[0]))/10)*10, xMax=Math.max(10,Math.ceil(Math.max(...coords.map(q=>q[0]))/10)*10);
+  const yMax=Math.max(2,Math.ceil(Math.max(...coords.map(q=>Math.abs(q[1])))));
+  const x=q=>62+(q-xMin)/(xMax-xMin)*730, y=q=>73-q/yMax*48;
+  const line=(x1,y1,x2,y2,stroke)=>svg.append(svgNode('line',{x1,y1,x2,y2,stroke,'stroke-width':1}));
+  const label=(x,y,value,anchor='middle')=>svg.append(svgNode('text',{x,y,'text-anchor':anchor,fill:'#b8c5cb','font-size':13},value));
+  for(let j=0;j<=4;j++){
+    let loc=xMin+(xMax-xMin)*j/4;line(x(loc),22,x(loc),123,'#33414b');label(x(loc),145,fmt(loc,loc%1?1:0)+' m');
+  }
+  for(const lateral of [-yMax,0,yMax]){
+    line(62,y(lateral),792,y(lateral),lateral===0?'#617585':'#33414b');label(55,y(lateral)+4,lateral+' m','end');
+  }
+  const select=driver.selected;
+  for (const idx of [0,1,2].sort((a,b)=>Number(a===select)-Number(b===select))){
+    const coords=[[0,0],...paths[idx]].map(([u,v])=>x(u)+','+y(v)).join(' ');
+    svg.append(svgNode('polyline',{points:coords,fill:'none',stroke:idx===select?'#c9ee94':'#8194a3','stroke-width':idx===select?3:1.7,'stroke-linejoin':'round',opacity:idx===select?1:.78}));
+  }
+  svg.append(svgNode('circle',{cx:x(0),cy:y(0),r:3.3,fill:'#ffffff'}));
+  text('driveInfo','首选第 '+(select+1)+' 条。向右为前方，向上为左方，两轴比例不同。');
+}
+function incomingLive(live,epoch){
+  if(!live?.url||live.url===sourceSeq)return;
+  const id=live.url;sourceSeq=id;lastProgress=Date.now();
+  const img=new Image();img.decoding='async';
+  img.onload=()=>{
+    if(selectedEpoch!==epoch || id!==sourceSeq)return;
+    drawFrame('liveCanvas',img);veil('live','');
+    text('liveFrame','原帧 '+live.frame_index);text('liveTime',fmt(live.time_s)+' 秒');
+    text('liveSpeed',number(live.speed_mps)?'车速 '+fmt(live.speed_mps,1)+' 米/秒':'');
+  };
+  img.onerror=()=>{if(sourceSeq===id&&selectedEpoch===epoch)sourceSeq='';};img.src=id;
+}
+function paintState(s){
+  const epoch=[s.clip,s.revision,s.round].join('/');
+  if(epoch!==selectedEpoch){
+    selectedEpoch=epoch;sourceSeq='';lastProgress=Date.now();
+    resetPair();veil('live','正在收集本轮输入');
+    text('liveFrame','等待帧号');text('liveTime','');text('liveSpeed','');
+  }
+  state=s;incomingLive(s.live,epoch);
+  text('inputNote', '录像按原速播放。'+(number(s.in_flight?.anchor_frame_index)?'模型正在使用截至原帧 '+s.in_flight.anchor_frame_index+' 的历史输入。':'模型等候下一组完整的历史输入。'));
+  text('sourceClip',s.clip?clipName(s.clip)+' · 回放 '+(s.round??'—'):'');
+  for(const clip of ['day','night'])el(clip).setAttribute('aria-pressed',String(clip===s.clip));
+  if(s.latest)selectPrediction(s.latest);
+  const workerStale=(number(s.updated_unix)&&Date.now()/1000-s.updated_unix>8)||
+                    (s.status==='running'&&Date.now()-lastProgress>6000);
+  const labels={loading:'正在加载模型',warming:'正在收集历史帧',running:'在线推理中',error:'运行出错',stopped:'已停止'};
+  const label=workerStale?'等待服务更新':labels[s.status]||'正在连接模型';
+  el('led').className='led '+(s.status==='error'?'err':s.status==='running'&&!workerStale?'ok':'');
+  text('phase',label);text('work',s.message||'');
+  text('notice',Date.now()<commandUntil?commandMessage:'');
+  text('runInfo','本次运行 '+(s.session||s.run_id||'V2')+'　·　已生成 '+(s.completed??0)+' 组'+(s.latest?.shared?'　·　模型已核对共享视觉特征':''));
+}
+async function poll(){
+  try{
+    const response=await fetch('/api/state',{cache:'no-store',signal:AbortSignal.timeout(3500)});
+    if(!response.ok)throw Error(String(response.status));
+    paintState(await response.json());pollOkay=true;
+  }catch(err){
+    el('led').className='led err';text('phase','正在重新连接');
+    text('work',pollOkay?'保留最近一次收到的画面':'等待在线推理服务');text('notice','');
+  }finally{setTimeout(poll,document.hidden?450:105);}
+}
+async function command(clip){
+  if(pendingControl)return;
+  pendingControl=true;
+  for(const name of ['day','night','replay'])el(name).disabled=true;
+  try{
+    const response=await fetch('/api/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clip}),signal:AbortSignal.timeout(4500)});
+    if(!response.ok)throw Error(String(response.status));
+    setHeld(false);commandMessage='已请求从头播放'+clipName(clip)+'录像。';
+  }catch(err){commandMessage='切换失败，请重试。';}
+  finally{
+    commandUntil=Date.now()+3300;text('notice',commandMessage);pendingControl=false;
+    for(const name of ['day','night','replay'])el(name).disabled=false;
+  }
+}
+for(const name of ['day','night'])el(name).onclick=()=>command(name);
+el('replay').onclick=()=>command(state.clip||'day');
+el('play').onclick=()=>{setPlaying(!autoPlay);};
+el('hold').onclick=()=>{setHeld(!held);if(!held)selectPrediction(state.latest);renderStep();};
+el('horizon').oninput=e=>{step=Number(e.target.value);setPlaying(false);setHeld(true);renderStep();};
+setInterval(()=>{if(!autoPlay||!shown||document.hidden)return;step=step%8+1;renderStep();},100);
+setPlaying(autoPlay);resetPair();poll();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+diff --git a/miniworld/sample.py b/miniworld/sample.py
+index 0e920c0..1726757 100644
+--- a/miniworld/sample.py
++++ b/miniworld/sample.py
+@@ -108,6 +108,9 @@ def build_denoiser(args: argparse.Namespace):
+ def read_checkpoint(path: str) -> Tuple[Dict[str, torch.Tensor], Dict[str, object]]:
+     """Read EMA weights and metadata without touching the model."""
+     ckpt = torch.load(path, map_location="cpu")
++    # The published RE10K 0.5B artifact is a bare denoiser state dict.
++    if "net.x_embedder.proj.weight" in ckpt:
++        return ckpt, {}
+     weights = ckpt.get("ema_model", ckpt.get("model"))
+     if weights is None:
+         raise ValueError(f"Checkpoint has neither ema_model nor model: {path}")
+@@ -419,4 +422,3 @@ def main() -> None:
+ 
+ if __name__ == "__main__":
+     main()
+-

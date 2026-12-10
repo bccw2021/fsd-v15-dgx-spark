@@ -1,5 +1,28 @@
 # 在 DGX Spark 运行
 
+2026-12-04 更新：原轨迹队列、三模型图像队列、1,000 步在线回放试跑及 8×8／14×14 网格对照均已完成。网格容器 `fsd-reality-grid-20261204` 于北京时间 19:53 正常退出。当前本任务没有训练进程。完整结果、命令和核验见 [最终报告](../runs/reality-grid-20261204/completion-review/index.html)。下文原队列启动说明保留供复查。
+
+## TensorBoard 训练可视化
+
+两组网格实验的已完成曲线已导入，任务名为 `images/grid8_full` 和 `images/grid14_full`。每组包含 1,205 个实际损失记录点；最后损失记录在 24,080 步，正式检查点为 24,092 步。完整验证每组只有最终一个点。最终权重分布已导入，未恢复已覆盖的旧权重。
+
+2026-12-04 新增本地回放的在线训练模拟。实时任务名为 `navdp/online_replay_20261204`。它从第 4 轮最佳轨迹权重初始化，等待轨迹标签到达后做增量更新，混合历史样本，最多更新 1,000 次。曲线横轴是本次在线更新数。该实验使用已有训练记录和冻结的缓存特征，不是实时相机或新数据实验。具体范围、验证退化条件和恢复方式见 [在线回放状态](../runs/online-replay-20261204/STATUS.md)。
+
+本机入口：[打开 TensorBoard](http://127.0.0.1:16006/)。服务容器为 `fsd-training-tensorboard-20261203`，只监听主机回环地址。它只读训练日志和检查点，使用 1 个 CPU、最多 3 GiB 内存，不使用 GPU。事件与服务记录位于 `runs/tensorboard-20261203/`。
+
+- **SCALARS / TIME SERIES**：训练损失、裁剪前的整体梯度范数、检查点学习率、实际步数与验证指标。日志每 15 秒导入，服务每 15 秒重新扫描；页面可用右上角刷新按钮更新。
+- **HISTOGRAMS / DISTRIBUTIONS**：各检查点张量的权重分布。每 5 分钟检查一次新检查点，每个张量最多均匀抽取 8,192 个元素。标签为 `weights_sampled/`，不是全部元素的精确分布。
+- **HPARAMS**：初始学习率、批量大小、轮次预算、随机种子、参数量、编码器与样本范围。`sample_unit` 区分轨迹窗口和图像配对。
+- **TEXT**：完整配置、运行命令、张量形状、数据范围与记录限制。
+
+任务名为 `navdp/DepthPro2_full`、`navdp/reference_2000_steps` 和 `images/*_full`。单帧扩散、时序扩散产生真实日志后自动出现。`reference_2000_steps` 仅为 2,000 步对照，不能与更多步数的模型直接比较精度。不同任务的训练损失也不能直接比较。
+
+`validation_selection/` 表示用于选择检查点的验证子集；`validation_full/` 表示训练器实际写入的完整验证；`diagnostic_oracle/` 单列按真值挑选候选的诊断结果。图像完整评估文件仍以 `eval-full-*/summary.json` 为准。权重历史从接入时可用的检查点开始，不能恢复已经覆盖的旧权重。当前没有逐层梯度或激活值记录。冻结的 UVE 不在这些训练检查点内。
+
+独立导入程序为 `scripts/export_training_tensorboard.py`；启动脚本为 `scripts/serve_training_tensorboard.sh`。训练源码和既有快照未修改。查看导入状态可读取 `runs/tensorboard-20261203/export-state.json`。服务停止后可执行 `docker start fsd-training-tensorboard-20261203`；关闭面板服务可执行 `docker stop fsd-training-tensorboard-20261203`，这不会停止训练。
+
+图像扩散和 Reality View 的当前实验入口见 [任务状态](../runs/reality-view-20261203/STATUS.md)。`fsd-reality-prep-20261203` 负责 CPU 图像解码；`fsd-reality-full-20261203` 在全部数据准备后顺序训练三个图像模型。两个容器都禁用 GPU，各限制为 4 个 CPU 和 12 GiB 内存。现有 `fsd-depthpro2-uve-20261203` GPU 队列保持原样。完整训练是后台长任务，是否开始梯度更新以 `runs/reality-view-20261203/pipeline-status.json` 和对应模型的 `progress.json` 为准。
+
 在 Spark 主机的包根目录启动 Codex。主机负责编辑文件，容器负责运行 Python；挂载点 `/work` 对应同一份包。下列命令使用 Bash。建议先完成深度与轨迹检查，DINOv3 对照实验可单独安装。
 
 ## 启动容器
