@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2 长镜头｜新方向看清了吗</title>
+<style>
+*{box-sizing:border-box}body{background:#eef3f2;color:#142e38;font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;margin:0}main{max-width:1170px;margin:auto;padding:22px}a{color:#076658;text-underline-offset:4px}nav,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}nav{font-size:14px;margin:2px 0 16px;font-weight:600}section,header{padding:23px 26px;border-radius:16px;background:white;border:1px solid #dae4e2;margin-bottom:16px}header{background:#102d38;color:#f4fbfd}h1,h2,h3{font-weight:680;line-height:1.36;margin:5px 0 12px}h1{font-size:clamp(24px,3vw,34px)}h2{font-size:22px}h3{font-size:17px}header p{color:#d4e6e7}p{margin:10px 0}.minor,figcaption{color:#516673;font-size:14px}.label{color:#147466;font-size:13px;font-weight:700;letter-spacing:1px}header .label{color:#94d8bd}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid>*{min-width:0}.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:10px;text-align:right;border-bottom:1px solid #dfe9e8}th{background:#eff5f5}td:first-child,th:first-child{text-align:left}button{border:1px solid #b9cbc9;color:inherit;background:white;font:inherit;font-size:14px;border-radius:9px;cursor:pointer;padding:7px 12px;margin:2px}button[aria-pressed=true]{background:#096459;color:white;border-color:#096459}.pic{width:100%;border-radius:10px;display:block;margin:12px auto;max-width:932px}svg{display:block;width:100%;font:12px system-ui}figure{margin:10px 0}.legend{font-size:14px;font-weight:680;margin-bottom:12px}#rules p{padding:10px 14px;background:#f1f6f5;border-radius:8px}summary{cursor:pointer;font-weight:620}details{margin:12px 0}.warning{color:#ffd4a1}.small{font-size:14px}.scores{display:flex;gap:16px;flex-wrap:wrap}.scores div{border-left:2px solid #82b7a2;padding-left:12px;min-width:24%}.scores b{font-size:23px;display:block}img{max-width:100%}
+@media(max-width:740px){main{padding:9px}section,header{padding:15px;border-radius:12px}.grid{grid-template-columns:1fr}.scores div{min-width:43%}body{font-size:15px}}
+</style>
+<main>
+<nav><span>V2　/　长镜头研究　·　2026-12-09</span><a href="factors.html">左右摇镜和环绕的四组开关对照 ↗</a></nav>
+<header><div class="label">冻结主模型　·　单前视　·　四条按日期隔离的验证行程</div>
+<h1 id="headline"></h1><p id="lead"></p><div class="scores" id="stats"></div>
+<p class="small warning">原始宽图与输入来自同一次曝光。参照能核查相机转向后露出的部分内容。它不能证明 6 秒后会发生什么，也不能核实环绕时被挡住的物体。</p></header>
+<section><div class="label">01　从输入到独立评分</div><h2>相机转动后，视觉特征跟着移动吗</h2>
+<p>组合调整关闭旧的八帧转头修正。历史细节按新方向占比写入。仅加特征对齐版继续把前视特征搬到请求机位，看不到的格子标为无效。训练版再加入一个小网络，修正 MiniWorld 每层读取的视觉条件。</p>
+<div class="scroll"><table><thead><tr><th>四案等权</th><th>新方向误差 ↓</th><th>新方向边缘 ↓</th><th>原视野误差 ↓</th><th>新方向末 8 帧 ↓</th><th>周期纹理</th><th>整段秒数 ↓</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p class="minor">表 1　误差是预测和参照的 RGB 平均绝对差，单位为色阶，取值 0 至 255。边缘误差比较灰度梯度，单位为色阶/像素。周期纹理用 16 像素周期的高频响应估计，单位为色阶。越大越要留意点阵。每案先按 60 张目标图等权平均。整段时间为 4 案中位数，含无损落盘，不含预热、视频编码和浏览器显示。设备为 NVIDIA GB10。</p>
+</section>
+<section><div class="label">02　同一机位的四幅图</div><div class="row"><h2 id="name"></h2><div id="cases"></div></div>
+<div class="row"><div id="frames"><button data-i="8">第 8 帧</button><button data-i="24">第 24 帧</button><button data-i="60">第 60 帧</button></div><a id="clip" target="_blank">播放完整 61 帧对比视频 ↗</a></div>
+<figure><img class="pic" id="frame" alt="同一目标机位的实拍参照与三种模型结果"><figcaption>图 1　先看左上角的同刻参照，再比较相同位置的车灯、标线和树木。左上角斜线区没有实拍，评分时排除。三幅预测均为完整生成图。</figcaption></figure>
+<details><summary>展开检查重合区、新方向和无参照区</summary><a id="full"><img id="areas" alt="第 24、60 帧可核查区域分布"></a><p class="minor">图 2　左起为参照、区域图和三组原图。青绿表示原视野，金色表示可核实的新方向，灰色表示没有参照。末帧约 43.3% 的画幅无法核实。</p></details>
+<div class="scroll"><table><thead><tr><th>本案</th><th>新方向前 24 帧 ↓</th><th>后 36 帧 ↓</th><th>原视野 ↓</th><th>估计累计角度</th><th>有效角点帧对</th><th>位移</th><th>形变</th><th>总耗时</th></tr></thead><tbody id="single"></tbody></table></div>
+<p class="minor">表 2　前三项为色阶。估计角度来自逐帧跟踪的角点，向右为正。任一帧对缺测就不累计。位移为像素/帧，形变为角点偏离拟合平面变换的距离，单位为像素。时间单位为秒。</p>
+<div id="rules"></div>
+<div id="legend" class="legend"></div><div class="grid" id="charts"></div>
+<p class="minor">图 3　横轴为目标帧号，每 10 帧为 1 秒。比较三条线在后半段的高度。曲线越低，参照区域的预测误差越小。</p></section>
+<section><div class="label">03　冻结原权重，只学习条件修正</div><h2>24 次更新能带来多少变化</h2>
+<p id="fit"></p><div class="grid"><div><div class="legend" id="losslabel"></div><div id="loss"></div></div><div><p>训练时先给 MiniWorld 当前起点、历史条件、相机射线与纯噪声。模型预测第一步去噪速度。真实宽图生成的压缩标签只送入损失计算。原视野和新方向各占一半权重。</p><p>标签编码时在画幅外延伸边界。损失排除超出原图或距边缘不足 16 像素的格子。压缩网络仍可能受到边界影响。推理时每块去噪两次，保留干净历史缓存。</p></div></div>
+<p class="minor">图 4　横轴为更新步数。纵轴为压缩空间速度的均方误差，无物理单位。各步使用不同数据和噪声。训练损失下降不能代替留出行程的画质复核。</p>
+</section>
+<section><div class="label">04　诊断和证据</div><h2>只看跨帧一致性会遗漏什么</h2>
+<p>上轮的两条行程同时复核了反方向。组合调整在两组中各通过 2/4 个案例。夜间右摇时，原视野误差下降，但可核验新方向误差上升。环绕同时改变相机位置，没有对应实拍，本次没有用摇镜标签训练环绕。</p>
+<div class="scroll"><table><thead><tr><th>旧开发镜头</th><th>重合区原配置 → 组合调整</th><th>新方向原配置 → 组合调整</th></tr></thead><tbody id="initial"></tbody></table></div>
+<p class="minor">表 3　每行 60 个相同机位。数字为平均 RGB 色阶误差。两条开发行程与本次训练、验证日期均不同。旧模型可能接触过这些日期。</p>
+<p><a href="factors.html">四个开关组合和反方向视频</a>　<a href="PLAN.md">主实验口径</a>　<a href="ADAPT.md">定向训练约定</a>　<a href="inputs/manifest.json">12 条行程</a>　<a href="training/log.json">训练日志</a>　<a href="validation-flow.json">运动与形变</a>　<a href="validation-wide.json">分区误差</a>　<a href="assessment.json">逐案判定</a>　<a href="commands.txt">复查命令</a></p>
+</section>
+</main>
+<script>
+const d=__DATA__;
+const $=id=>document.getElementById(id), arms=Object.keys(d.names), keys=Object.keys(d.paths), ag=d.aggregate, fmt=x=>x==null?'未测':x.toFixed(2);
+const colors=['#52657b','#1b68b4','#008069'],legend=arr=>arr.map((v,i)=>'<span style="color:'+colors[i]+'">● '+v+'</span>').join('　');
+const tr=arr=>'<tr>'+arr.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const ok=d.passed['both-adapted'];
+$('headline').textContent=ok===4?'训练版通过四条验证行程的工程检查':'训练版通过 '+ok+' / 4 案，保留当前在线版本';
+$('lead').textContent='仅对齐特征后，新方向平均误差从 '+fmt(ag.both.new)+' 变为 '+fmt(ag.aligned.new)+' 色阶。加入训练后为 '+fmt(ag.adapted.new)+' 色阶。单独评估训练增益，'+d.passed['aligned-adapted']+' / 4 案满足全部条件。';
+$('stats').innerHTML=[['训练版末 8 帧',fmt(ag.adapted.tail)+' 色阶'],['原视野误差',fmt(ag.adapted.overlap)+' 色阶'],['离线生成 61 帧',fmt(ag.adapted.seconds)+' 秒']].map(x=>'<div>'+x[0]+'<b>'+x[1]+'</b></div>').join('');
+$('summary').innerHTML=arms.map(a=>tr([d.names[a],...['new','edge','overlap','tail','grid','seconds'].map(k=>fmt(ag[a][k]))])).join('');
+$('legend').innerHTML=legend(Object.values(d.names));$('losslabel').innerHTML=legend(['训练损失','原视野','新方向']);
+function chart(title,arr){
+ let high=Math.max(...arr.flat().filter(x=>x!=null),.001)*1.07,n=arr[0].length;
+ let out='<figure><h3>'+title+'</h3><svg viewBox="0 0 495 195" role="img" aria-label="'+title+'">';
+ for(let i=0;i<=4;i++){let y=12+39*i;out+='<path stroke="#dbe3e5" d="M46 '+y+'h432"/><text x="39" y="'+(y+4)+'" text-anchor="end">'+fmt(high*(4-i)/4)+'</text>'}
+ for(let i=0;i<3;i++){let xy=arr[i].map((v,j)=>[46+j*432/(n-1),168-v*156/high].join(',')).join(' ');out+='<polyline stroke="'+colors[i]+'" fill="none" stroke-width="2" points="'+xy+'"/>'}
+ for(let i of [1,n/4,n/2,3*n/4,n])out+='<text x="'+(46+(i-1)*432/(n-1))+'" y="187" text-anchor="middle">'+i+'</text>';
+ return out+'</svg></figure>'
+}
+const training=d.training;
+$('fit').textContent='6 条行程，左右各一次，共 12 组训练配对。新增 '+training.params.toLocaleString('en-US')+' 个参数。两轮平均损失为 '+training.epoch_means.map(v=>v.toFixed(4)).join(' 和 ')+'。实际更新耗时 '+fmt(training.fit)+' 秒，不含标签准备。';
+$('loss').innerHTML=chart('两轮训练损失',d.loss);
+const labels={warp:'全图对齐',motion:'运动幅度',coverage:'有效面积',geometry:'几何形变',new:'新方向跨帧对齐',angle:'累计角度',new_mae:'新方向颜色',new_edge_mae:'新方向边缘',overlap_mae:'原视野颜色',overlap_edge_mae:'原视野边缘'};
+let key=keys[0],pos=24;
+function show(){
+ $('frame').src='clips/'+key+'-'+pos+'.png';$('clip').href='clips/'+key+'.mp4';
+ document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===pos));
+}
+function change(k){
+ key=k;const r=d.cases[k];$('name').textContent=d.dates[k.split('-')[0]]+' · '+d.paths[k];
+ $('areas').src=$('full').href='validation-wide-'+key+'.png';
+ document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===k));
+ $('single').innerHTML=arms.map(a=>{let s=r.samples[a];return tr([d.names[a],fmt(s.early),fmt(s.later),fmt(s.overlap),s.theta==null?'未测':fmt(s.theta)+'°',s.valid+'/60',fmt(s.motion),fmt(s.deform),fmt(s.seconds)])}).join('');
+ $('rules').innerHTML=Object.entries(r.tests).map(([p,t])=>{let [a,b]=p.split('-');let v=Object.entries(t.tests).filter(([k,val])=>val!==true).map(([k,val])=>labels[k]+(val===null?'缺测':'未通过'));return '<p class="small"><b>'+d.names[a]+' → '+d.names[b]+'</b>　'+(v.join('、')||'通过')+'</p>'}).join('');
+ $('charts').innerHTML=['新方向误差 · 色阶','原视野误差 · 色阶','新方向边缘误差 · 色阶/像素'].map((t,i)=>chart(t,arms.map(a=>d.scores[k][a].map(v=>v[i])))).join('');show();
+}
+$('cases').innerHTML=keys.map(k=>'<button data-case="'+k+'">'+d.paths[k]+'</button>').join('');
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>change(b.dataset.case));document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{pos=+b.dataset.i;show()});
+$('initial').innerHTML=Object.entries(d.first).map(([k,r])=>tr([(k.startsWith('day')?'白天':'夜间')+(k.endsWith('left')?'左摇':'右摇'),...[0,1].map(i=>fmt(r.base[i])+' → '+fmt(r.both[i]))])).join('');
+change(key);
+</script></html>
