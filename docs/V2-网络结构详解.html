@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V2 长镜头网络结构详解</title>
+<style>
+:root{
+  color-scheme: light;
+  --surface:#ffffff; --surface-2:#f5f7f9; --card:#ffffff;
+  --text:#191919; --text-2:#5c6570; --line:#d7dde4; --line-2:#e8edf2;
+  --blue:#257de0; --orange:#f47230; --aqua:#00b894; --gray:#8b95a1;
+  --blue-soft:#e9f2fd; --orange-soft:#fdeee5; --aqua-soft:#e3f7f2; --gray-soft:#eef1f4;
+  --code:#f0f3f6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --surface:#14171a; --surface-2:#1a1e22; --card:#191d21;
+    --text:#efefef; --text-2:#9c9c9c; --line:#333a41; --line-2:#252b31;
+    --blue:#338ced; --orange:#e76624; --aqua:#00a888; --gray:#8b95a1;
+    --blue-soft:#16283c; --orange-soft:#33211a; --aqua-soft:#122e2a; --gray-soft:#242a30;
+    --code:#22282e;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface);color:var(--text);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 22px 96px}
+h1{font-size:34px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:24px;margin:64px 0 14px;padding-top:18px;border-top:1px solid var(--line-2);letter-spacing:-.01em}
+h3{font-size:18px;margin:30px 0 8px}
+p{margin:10px 0}
+a{color:var(--blue)}
+.lead{font-size:18px;color:var(--text-2)}
+.meta{font-size:14px;color:var(--text-2);margin:0 0 28px}
+nav.toc{background:var(--surface-2);border:1px solid var(--line-2);border-radius:14px;padding:18px 22px;margin:26px 0 8px}
+nav.toc ol{margin:6px 0 0;padding-left:22px;columns:2;column-gap:34px}
+nav.toc li{margin:5px 0;break-inside:avoid}
+nav.toc a{text-decoration:none;color:var(--text)}
+nav.toc a:hover{color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:18px 20px;margin:16px 0}
+.note{border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+.warn{border-left:3px solid var(--orange);background:var(--orange-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+figure{margin:26px 0 30px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:14px;padding:18px 14px 10px;overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:640px}
+figcaption{font-size:13.5px;color:var(--text-2);padding:10px 8px 4px;line-height:1.65}
+figcaption b{color:var(--text)}
+svg text{font-family:inherit;font-size:13px;fill:var(--text)}
+svg .t2{fill:var(--text-2);font-size:12px}
+svg .lbl{font-size:12px;fill:var(--text-2)}
+code{background:var(--code);border-radius:5px;padding:1px 5px;font-size:14px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line-2);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:650;color:var(--text-2);font-size:14px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--surface-2)}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:6px 18px;font-size:15px}
+.kv div:nth-child(odd){color:var(--text-2)}
+.bars{margin:8px 0 4px}
+.row{display:grid;grid-template-columns:96px 1fr 64px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.row .name{color:var(--text-2);text-align:right}
+.track{position:relative;height:16px;background:var(--gray-soft);border-radius:4px;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:0 4px 4px 0}
+.row .val{font-variant-numeric:tabular-nums;color:var(--text-2);text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--text-2);margin:10px 2px 0}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--text-2);margin-left:6px;vertical-align:2px}
+.footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line-2);font-size:13.5px;color:var(--text-2)}
+@media (max-width:720px){nav.toc ol{columns:1} .kv{grid-template-columns:1fr} .row{grid-template-columns:74px 1fr 54px}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>V2 长镜头网络结构详解</h1>
+<p class="lead">一路前视相机，一份视觉特征，三个消费者，61 或 121 帧画面。<br>所有形状、层数、通道数与冻结状态均取自当前源码，实测数字取自封存实验与一次真实在线请求。</p>
+<p class="meta">范围内的代码：<code>V2/atlas_views/</code>（当前在线服务）· <code>V2/model.py</code>（上一版 9 帧路径）· <code>scripts/</code> 下的编码器与条件层</p>
+
+<nav class="toc">
+<strong>目录</strong>
+<ol>
+<li><a href="#overview">一图看懂</a></li>
+<li><a href="#input">输入：16 张图、一份内参、一条车速</a></li>
+<li><a href="#encoder">编码器：一次编码，三种用途</a></li>
+<li><a href="#branches">三个消费者</a></li>
+<li><a href="#condition">条件包：1172 个通道怎么拼出来</a></li>
+<li><a href="#memory">历史记忆：模型怎么“回头看”</a></li>
+<li><a href="#backbone">主干：MiniWorld 每层被调制成什么样</a></li>
+<li><a href="#schedule">采样与缓存：时间轴上的两次修复</a></li>
+<li><a href="#decode">解码与取帧</a></li>
+<li><a href="#params">参数与冻结状态</a></li>
+<li><a href="#measured">实测数字</a></li>
+<li><a href="#limits">边界与已知失败</a></li>
+<li><a href="#glossary">术语对照</a></li>
+</ol>
+</nav>
+
+<h2 id="overview">一图看懂</h2>
+
+<p>先把整条链路压缩成一句话：<strong>用一辆车最近 1.8 秒的 16 张前视照片，冻结的 Depth Pro 2 把它们变成一份空间特征；这份特征同时喂给驾驶头、起点映射和一个视觉条件适配器；MiniWorld 在相机被要求转头 30° 或绕行 60° 的条件下，一帧一帧地把未来 6 秒的画面生成出来，最后由 Wan 解码成像素。</strong></p>
+
+<figure>
+<svg viewBox="0 0 1040 350" role="img" aria-label="V2 长镜头总体结构：输入经冻结编码器分到驾驶、起点映射、视觉条件三个消费者，再由 MiniWorld 与 Wan 输出画面">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--text-2)"/>
+    </marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--blue)"/>
+    </marker>
+  </defs>
+
+  <rect x="14" y="140" width="152" height="84" rx="10" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="90" y="168" text-anchor="middle">16 张前视图</text>
+  <text x="90" y="188" text-anchor="middle" class="t2">256 × 448 · 间隔 0.1 秒</text>
+  <text x="90" y="207" text-anchor="middle" class="t2">＋内参 K ＋ CAN 车速</text>
+
+  <rect x="206" y="132" width="150" height="100" rx="10" style="fill:var(--blue-soft);stroke:var(--blue)"/>
+  <text x="281" y="164" text-anchor="middle" style="font-weight:600">Depth Pro 2-S</text>
+  <text x="281" y="186" text-anchor="middle" class="t2">冻结 · FP32</text>
+  <text x="281" y="205" text-anchor="middle" class="t2">一次编码，三种输出</text>
+
+  <rect x="404" y="26" width="186" height="72" rx="10" style="fill:var(--aqua-soft);stroke:var(--aqua)"/>
+  <text x="497" y="54" text-anchor="middle" style="font-weight:600">驾驶分支</text>
+  <text x="497" y="75" text-anchor="middle" class="t2">3 条轨迹 × 8 个点</text>
+  <text x="497" y="92" text-anchor="middle" class="t2">0.5 – 4.0 秒</text>
+
+  <rect x="404" y="132" width="186" height="72" rx="10" style="fill:var(--orange-soft);stroke:var(--orange)"/>
+  <text x="497" y="160" text-anchor="middle" style="font-weight:600">起点映射 A(F)</text>
+  <text x="497" y="181" text-anchor="middle" class="t2">估出“当前这一帧”的潜码</text>
+  <text x="497" y="198" text-anchor="middle" class="t2">1 × 48 × 1 × 16 × 28</text>
+
+  <rect x="404" y="238" width="186" height="72" rx="10" style="fill:var(--blue-soft);stroke:var(--blue)"/>
+  <text x="497" y="266" text-anchor="middle" style="font-weight:600">视觉条件适配器</text>
+  <text x="497" y="287" text-anchor="middle" class="t2">把特征变成每层调制量</text>
+  <text x="497" y="304" text-anchor="middle" class="t2">6 × 1152</text>
+
+  <rect x="640" y="132" width="150" height="72" rx="10" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="715" y="160" text-anchor="middle" style="font-weight:600">MiniWorld 0.5B</text>
+  <text x="715" y="181" text-anchor="middle" class="t2">28 层 · 1152 维 · 冻结</text>
+
+  <rect x="840" y="132" width="150" height="72" rx="10" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="915" y="160" text-anchor="middle" style="font-weight:600">Wan 2.2 解码器</text>
+  <text x="915" y="181" text-anchor="middle" class="t2">冻结 · 流式解码</text>
+
+  <rect x="840" y="242" width="150" height="56" rx="10" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="915" y="266" text-anchor="middle">61 帧画面</text>
+  <text x="915" y="286" text-anchor="middle" class="t2">448 × 256 · 10 fps</text>
+
+  <path d="M166,182 L206,182" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar)"/>
+  <path d="M356,170 L404,70" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar)"/>
+  <path d="M356,182 L404,168" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar)"/>
+  <path d="M356,194 L404,266" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar)"/>
+  <path d="M590,168 L640,168" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar)"/>
+  <path d="M590,274 L618,274 L618,204 L640,196" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar)"/>
+  <path d="M790,168 L840,168" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar)"/>
+  <path d="M915,204 L915,242" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar)"/>
+
+  <text x="497" y="122" text-anchor="middle" class="lbl">同一份 F</text>
+  <text x="672" y="122" text-anchor="middle" class="lbl">起点</text>
+  <text x="600" y="292" class="lbl">每层条件</text>
+  <text x="497" y="330" text-anchor="middle" class="lbl">驾驶结果不进入画面生成，两条分支各自输出</text>
+</svg>
+<figcaption><b>图 1　整条链路。</b>左侧的编码器只跑一次，右侧三条箭头代表三个消费者读取同一份截止时刻特征 F。橙色那条是“从哪一帧开始生成”，蓝色那条是“每一层怎么处理画面”，两者在 MiniWorld 里汇合。</figcaption>
+</figure>
+
+<div class="note">
+<strong>先区分两个版本。</strong>仓库里有两套推理路径：<code>V2/model.py</code> 是较早的“未来 8 帧”版本（9 张图、8 步采样）；现在 8782 端口跑的是 <code>V2/atlas_views/</code> 的长镜头版本（61 或 121 帧、每块 2 步）。本文描述的是<b>后者</b>，因为它是当前在线服务实际使用的结构。
+</div>
+
+<h2 id="input">输入：16 张图、一份内参、一条车速</h2>
+
+<p>模型能看见的东西很少，这一点很重要：</p>
+
+<div class="kv">
+  <div>历史图像</div><div>16 张前视图，每张 256×448，相邻间隔 0.1 秒，总跨度 1.8 秒（实测白天样本原帧 604→640）</div>
+  <div>相机内参 K</div><div>3×3 像素坐标矩阵。焦距、主点都从真实标定来，不是猜的</div>
+  <div>车速</div><div>每张图之前最近的一条 CAN 记录，单位米/秒。只用于估计“车往前走了多少”</div>
+  <div>目标机位</div><div>61 个或 121 个相机位姿。摇镜每帧转 0.25°（共 30°），环绕每帧转 0.5°（共 60°），跨度 6 秒</div>
+</div>
+
+<p><strong>没有的东西同样关键：</strong>没有未来图像、没有真实未来相机位姿、没有场景几何标注、没有多路侧向相机。所有“新方向长什么样”的推断，都只能来自这 16 张前视图和生成器本身。</p>
+
+<div class="warn">
+<strong>为什么是 1.8 秒而不是 1.5 秒。</strong>早期文档写“最近 1.5 秒”，那是按 15 个间隔算的；实际数组是 16 帧，首尾差 1.5 秒，从第一帧到截止帧的时刻跨度是 1.8 秒。两者指的不是同一件事，本文按数组实际内容写。
+</div>
+
+<h2 id="encoder">编码器：一次编码，三种用途</h2>
+
+<p>Depth Pro 2-S 是一个单目深度网络，但它内部的特征本身就很好用。这里只借用它的编码器，<strong>不训练、不微调、不新增深度监督</strong>。</p>
+
+<figure>
+<svg viewBox="0 0 1040 300" role="img" aria-label="编码器输出三个张量：第三块特征 E、末层特征 F 和深度图">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--text-2)"/>
+    </marker>
+  </defs>
+
+  <g>
+    <rect x="18" y="60" width="76" height="18" rx="3" style="fill:var(--gray-soft);stroke:var(--line)"/>
+    <rect x="18" y="84" width="76" height="18" rx="3" style="fill:var(--gray-soft);stroke:var(--line)"/>
+    <rect x="18" y="108" width="76" height="18" rx="3" style="fill:var(--gray-soft);stroke:var(--line)"/>
+    <text x="56" y="150" text-anchor="middle" class="t2">…共 16 张</text>
+    <text x="56" y="44" text-anchor="middle" class="t2">每 0.1 秒一张</text>
+  </g>
+
+  <rect x="128" y="66" width="140" height="68" rx="9" style="fill:var(--blue-soft);stroke:var(--blue)"/>
+  <text x="198" y="94" text-anchor="middle" style="font-weight:600">Depth Pro 2-S</text>
+  <text x="198" y="114" text-anchor="middle" class="t2">逐帧前向 · 4 帧一个 KV 窗口</text>
+
+  <path d="M94,93 L128,93" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar2)"/>
+
+  <rect x="312" y="20" width="220" height="52" rx="9" style="fill:var(--orange-soft);stroke:var(--orange)"/>
+  <text x="422" y="42" text-anchor="middle" style="font-weight:600">E · 第 3 块特征</text>
+  <text x="422" y="62" text-anchor="middle" class="t2">384 × 16 × 28</text>
+
+  <rect x="312" y="86" width="220" height="52" rx="9" style="fill:var(--aqua-soft);stroke:var(--aqua)"/>
+  <text x="422" y="108" text-anchor="middle" style="font-weight:600">F · 末层特征</text>
+  <text x="422" y="128" text-anchor="middle" class="t2">384 × 16 × 28</text>
+
+  <rect x="312" y="152" width="220" height="52" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="422" y="174" text-anchor="middle" style="font-weight:600">深度 Z</text>
+  <text x="422" y="194" text-anchor="middle" class="t2">256 × 448 · 沿光轴，单位米</text>
+
+  <path d="M268,86 L312,46" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar2)"/>
+  <path d="M268,100 L312,112" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar2)"/>
+  <path d="M268,112 L312,178" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar2)"/>
+
+  <g>
+    <rect x="580" y="18" width="14" height="14" rx="2" style="fill:var(--orange-soft);stroke:var(--orange)"/>
+    <text x="602" y="30" class="t2">E 只用来修正“当前帧起点”，并且只取第 3 块</text>
+    <rect x="580" y="46" width="14" height="14" rx="2" style="fill:var(--aqua-soft);stroke:var(--aqua)"/>
+    <text x="602" y="58" class="t2">F 是三个消费者共用的那份特征，只取截止帧</text>
+    <rect x="580" y="74" width="14" height="14" rx="2" style="fill:var(--gray-soft);stroke:var(--line)"/>
+    <text x="602" y="86" class="t2">深度给历史记忆做几何投影，不参与画质监督</text>
+  </g>
+
+  <text x="580" y="122" class="t2">第 3 块比末层保留了更多边缘与纹理；末层更“语义化”。</text>
+  <text x="580" y="144" class="t2">实测：用第 3 块修正起点，未来八帧 LPIPS 从 0.303 降到 0.171。</text>
+  <text x="580" y="166" class="t2">单位：一个格 = 16×16 像素的一块画面，每格 384 个数。</text>
+</svg>
+<figcaption><b>图 2　编码器的三个出口。</b>E 是“细节”，F 是“语义”，深度是“距离”。这三样东西在后面的每一段都有明确分工，没有一项是装饰。</figcaption>
+</figure>
+
+<p>把 16×28 的网格想成<strong>一张 448 格的表格</strong>：每格对应原图 16×16 像素，每格存 384 个数字描述“这一小块长什么样”。16 张图就有 16 张这样的表格，时间上连续，位置上是同一台相机。</p>
+
+<h2 id="branches">三个消费者</h2>
+
+<p>截止帧那份 F 被三处读取，各自做完全不同的事。之所以坚持“同一份”，是为了证明没有偷偷再编码一遍图像。</p>
+
+<figure>
+<svg viewBox="0 0 1040 330" role="img" aria-label="截止帧特征 F 分三路：驾驶池化、起点映射、视觉条件">
+  <defs>
+    <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--text-2)"/>
+    </marker>
+  </defs>
+
+  <rect x="18" y="128" width="150" height="62" rx="9" style="fill:var(--aqua-soft);stroke:var(--aqua)"/>
+  <text x="93" y="154" text-anchor="middle" style="font-weight:600">截止帧 F</text>
+  <text x="93" y="176" text-anchor="middle" class="t2">1 × 384 × 16 × 28</text>
+
+  <rect x="222" y="20" width="250" height="86" rx="9" style="fill:var(--aqua-soft);stroke:var(--aqua)"/>
+  <text x="347" y="44" text-anchor="middle" style="font-weight:600">① 驾驶：2 × 4 池化</text>
+  <text x="347" y="66" text-anchor="middle" class="t2">16×28 网格 → 8 块，每块 384 维</text>
+  <text x="347" y="88" text-anchor="middle" class="t2">线性校准 scale／bias（8 × 384）</text>
+
+  <rect x="222" y="128" width="250" height="86" rx="9" style="fill:var(--orange-soft);stroke:var(--orange)"/>
+  <text x="347" y="152" text-anchor="middle" style="font-weight:600">② 起点：A(F)</text>
+  <text x="347" y="174" text-anchor="middle" class="t2">1×1 卷积 384→48 ＋ 位置偏置</text>
+  <text x="347" y="196" text-anchor="middle" class="t2">3×3 局部卷积（64 通道）→ 48</text>
+
+  <rect x="222" y="236" width="250" height="86" rx="9" style="fill:var(--blue-soft);stroke:var(--blue)"/>
+  <text x="347" y="260" text-anchor="middle" style="font-weight:600">③ 视觉条件：UVE 适配器</text>
+  <text x="347" y="282" text-anchor="middle" class="t2">LayerNorm → 385→64 → SiLU</text>
+  <text x="347" y="304" text-anchor="middle" class="t2">→ 6912（= 6 × 1152）</text>
+
+  <rect x="548" y="20" width="214" height="86" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="655" y="46" text-anchor="middle" style="font-weight:600">RoadNavDP（冻结）</text>
+  <text x="655" y="68" text-anchor="middle" class="t2">3 条候选 × 8 个点</text>
+  <text x="655" y="90" text-anchor="middle" class="t2">按分数选首选</text>
+
+  <rect x="548" y="128" width="214" height="86" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="655" y="154" text-anchor="middle" style="font-weight:600">当前帧潜码</text>
+  <text x="655" y="176" text-anchor="middle" class="t2">1 × 48 × 1 × 16 × 28</text>
+  <text x="655" y="198" text-anchor="middle" class="t2">作为生成的固定起点</text>
+
+  <rect x="548" y="236" width="214" height="86" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="655" y="262" text-anchor="middle" style="font-weight:600">每层调制量</text>
+  <text x="655" y="284" text-anchor="middle" class="t2">加进原有相机射线条件</text>
+  <text x="655" y="306" text-anchor="middle" class="t2">零初始化起步</text>
+
+  <path d="M168,150 L222,63" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar3)"/>
+  <path d="M168,159 L222,171" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar3)"/>
+  <path d="M168,168 L222,279" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar3)"/>
+  <path d="M472,63 L548,63" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar3)"/>
+  <path d="M472,171 L548,171" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar3)"/>
+  <path d="M472,279 L548,279" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar3)"/>
+
+  <text x="508" y="120" class="lbl" text-anchor="middle">只拟合</text>
+  <text x="508" y="136" class="lbl" text-anchor="middle">8×384</text>
+  <text x="508" y="228" class="lbl" text-anchor="middle">104,624</text>
+  <text x="508" y="244" class="lbl" text-anchor="middle">参数</text>
+</svg>
+<figcaption><b>图 3　一份特征，三种读法。</b>驾驶分支只做池化和一次很轻的线性校准（桥接参数 6,144 个），不改动 RoadNavDP 本身；起点映射是一个小卷积网络；视觉条件是每层都会读到的调制。</figcaption>
+</figure>
+
+<h3>② 起点映射为什么值得单独说</h3>
+<p>画面生成需要一个“从哪开始”的锚点。最诚实的锚点当然是拿当前实拍图过一遍 Wan 编码器 —— 但那等于在推理时多看一次未来不该用的东西，也违背“只用截止时刻已有信息”的约束。所以这里用 F 直接<b>猜</b>出当前帧潜码：线性读出 384→48，加一张学出来的位置偏置，再加一个 3×3 局部卷积修正。整个过程 104,624 个参数，冻结后推理。</p>
+
+<h2 id="condition">条件包：1172 个通道怎么拼出来</h2>
+
+<p>MiniWorld 的每一层都要知道两件事：<strong>相机要往哪看</strong>（射线）、<strong>看到的东西长什么样</strong>（视觉特征）。这两件事被打包成一个 1172 通道的张量，逐层送进去。</p>
+
+<figure>
+<svg viewBox="0 0 1040 260" role="img" aria-label="条件包 1172 通道的构成：射线 720、视觉特征 384、掩码 1、可见性 1、辅助 2、历史细节 64">
+  <rect x="20" y="60" width="614" height="46" rx="4" style="fill:var(--blue)" opacity="0.92"/>
+  <rect x="638" y="60" width="328" height="46" rx="4" style="fill:var(--aqua)" opacity="0.92"/>
+  <rect x="970" y="60" width="4" height="46" style="fill:var(--gray)"/>
+  <rect x="978" y="60" width="4" height="46" style="fill:var(--gray)"/>
+  <rect x="986" y="60" width="6" height="46" style="fill:var(--orange)" opacity="0.9"/>
+
+  <text x="327" y="88" text-anchor="middle" style="fill:#fff;font-weight:600">720　相机射线</text>
+  <text x="802" y="88" text-anchor="middle" style="fill:#fff;font-weight:600">384　视觉特征 F</text>
+
+  <path d="M972,108 L972,140" style="stroke:var(--orange);stroke-width:1.4"/>
+  <text x="20" y="160" class="t2">上方条按真实比例：720 + 384 已占 94%，其余六项合计只有 68 个通道</text>
+
+  <rect x="20" y="176" width="614" height="34" rx="4" style="fill:var(--blue)" opacity="0.92"/>
+  <text x="327" y="198" text-anchor="middle" style="fill:#fff;font-weight:600">720　射线编码（15 个频带，含内参归一化）</text>
+
+  <rect x="20" y="218" width="200" height="30" rx="4" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="120" y="238" text-anchor="middle" class="t2">1 掩码 ＋ 1 可见性 ＋ 2 辅助</text>
+
+  <rect x="232" y="218" width="120" height="30" rx="4" style="fill:var(--orange-soft);stroke:var(--orange)"/>
+  <text x="292" y="238" text-anchor="middle" class="t2">64 历史细节</text>
+
+  <text x="368" y="238" class="t2">= 1172 个通道 / 每格</text>
+</svg>
+<figcaption><b>图 4　条件包。</b>720 通道是“每条视线指向哪”，384 是“那一块画面是什么”，64 是“以前见过的同一块地方长什么样”。中间那四个只有 1～2 通道的项，是有效性开关和两个辅助坐标，少了它们，缺失区域就会被当成“全黑”参与计算。</figcaption>
+</figure>
+
+<div class="card">
+<div class="kv">
+  <div>720 · 射线</div><div>每个格子一条视线：方向、位置，按 15 个频带展开。相机转头时，它随目标机位逐帧变化</div>
+  <div>384 · 视觉特征</div><div>截止帧的 F，沿时间轴复制到每个 latent。它<b>不随</b>目标机位变化 —— 变的是射线，不是内容</div>
+  <div>1 · 掩码</div><div>标记哪些格子有真实历史支持，避免把无效区域（可能含 NaN）送进归一化</div>
+  <div>1 · 可见性</div><div>用一个近似的几何反投影判断“这个新方向在截止画面里能看到多少”，纯旋转假设</div>
+  <div>2 · 辅助</div><div>逐帧转角（归一化）与时间进度。训练过的转头残差依赖这两个量</div>
+  <div>64 · 历史细节</div><div>下一节的历史记忆检索结果；第一个 latent 恒为 0，因为它就是当前帧本身，不许编造</div>
+</div>
+</div>
+
+<h2 id="memory">历史记忆：模型怎么“回头看”</h2>
+
+<p>转头之后，画面右半边是相机从没拍过的。模型唯一能利用的，是“我以前拍到过那一块，它现在应该出现在这个位置”。这一步是整条链路里最像人的部分，也最容易坏。</p>
+
+<figure>
+<svg viewBox="0 0 1040 330" role="img" aria-label="历史记忆流程：深度与车速推出直行位移，逐像素投影，z-buffer 取最近面，支持判定，最多四个来源，局部交叉注意力读出64维">
+  <defs>
+    <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--text-2)"/>
+    </marker>
+  </defs>
+
+  <rect x="16" y="40" width="150" height="58" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="91" y="64" text-anchor="middle">深度 Z ＋ 车速</text>
+  <text x="91" y="84" text-anchor="middle" class="t2">梯形积分，只算过去</text>
+
+  <rect x="196" y="40" width="150" height="58" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="271" y="64" text-anchor="middle">假设直行</text>
+  <text x="271" y="84" text-anchor="middle" class="t2">沿光轴前进的位移</text>
+
+  <rect x="376" y="40" width="166" height="58" rx="9" style="fill:var(--blue-soft);stroke:var(--blue)"/>
+  <text x="459" y="64" text-anchor="middle">逐像素投影</text>
+  <text x="459" y="84" text-anchor="middle" class="t2">每帧 64 × 112 个采样</text>
+
+  <rect x="572" y="40" width="166" height="58" rx="9" style="fill:var(--blue-soft);stroke:var(--blue)"/>
+  <text x="655" y="64" text-anchor="middle">z-buffer</text>
+  <text x="655" y="84" text-anchor="middle" class="t2">同一格只留最近的面</text>
+
+  <rect x="768" y="40" width="166" height="58" rx="9" style="fill:var(--orange-soft);stroke:var(--orange)"/>
+  <text x="851" y="64" text-anchor="middle">支持判定</text>
+  <text x="851" y="84" text-anchor="middle" class="t2">截止帧见过 或 ≥2 帧支持</text>
+
+  <rect x="196" y="146" width="166" height="58" rx="9" style="fill:var(--orange-soft);stroke:var(--orange)"/>
+  <text x="279" y="170" text-anchor="middle">最多 4 个来源</text>
+  <text x="279" y="190" text-anchor="middle" class="t2">每格带命中权重</text>
+
+  <rect x="392" y="146" width="166" height="58" rx="9" style="fill:var(--orange-soft);stroke:var(--orange)"/>
+  <text x="475" y="170" text-anchor="middle">5 × 5 邻域检索</text>
+  <text x="475" y="190" text-anchor="middle" class="t2">最多 100 个 id，取 E‖F</text>
+
+  <rect x="588" y="146" width="166" height="58" rx="9" style="fill:var(--aqua-soft);stroke:var(--aqua)"/>
+  <text x="671" y="170" text-anchor="middle">局部交叉注意力</text>
+  <text x="671" y="190" text-anchor="middle" class="t2">4 头 × 16 维</text>
+
+  <rect x="784" y="146" width="150" height="58" rx="9" style="fill:var(--aqua-soft);stroke:var(--aqua)"/>
+  <text x="859" y="170" text-anchor="middle">输出 64 维</text>
+  <text x="859" y="190" text-anchor="middle" class="t2">不支持处置 0</text>
+
+  <path d="M166,69 L196,69" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar4)"/>
+  <path d="M346,69 L376,69" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar4)"/>
+  <path d="M542,69 L572,69" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar4)"/>
+  <path d="M738,69 L768,69" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar4)"/>
+  <path d="M851,98 L851,118 L279,118 L279,146" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar4)"/>
+  <path d="M362,175 L392,175" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar4)"/>
+  <path d="M558,175 L588,175" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar4)"/>
+  <path d="M754,175 L784,175" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar4)"/>
+
+  <text x="20" y="236" class="t2">为什么要 z-buffer：一辆车和一个远处的树可能投到同一格，取最近的那个才对。</text>
+  <text x="20" y="258" class="t2">为什么要“≥2 帧支持”：单帧命中很容易是噪声或深度错误，两个不同时刻都指到同一处才可信。</text>
+  <text x="20" y="280" class="t2">为什么要 5×5 邻域：亚像素误差会让目标位置偏 1～2 格，检索时放宽一点再靠注意力自己挑。</text>
+  <text x="20" y="302" class="t2" style="fill:var(--orange)">直行假设是这套机制的软肋：转弯时位移方向错了，历史就会投到错误位置。</text>
+</svg>
+<figcaption><b>图 5　历史记忆的七道工序。</b>它不训练、不生成，只做几何搬运：把“以前见过的证据”搬到“现在需要的位置”。搬不到的地方，输出 0，交给生成器硬编。</figcaption>
+</figure>
+
+<h2 id="backbone">主干：MiniWorld 每层被调制成什么样</h2>
+
+<p>MiniWorld 是一个 0.5B 参数的视频扩散主干，在 RealEstate10K 上预训练，这里<strong>完全冻结</strong>。它的 28 层里，每层都有一次“条件调制” — 用条件向量算出一组缩放、平移、门控，决定这一层怎么处理当前画面。</p>
+
+<figure>
+<svg viewBox="0 0 1040 300" role="img" aria-label="MiniWorld 单层结构：射线与视觉条件进入 AdaLN，产生六组调制量，作用于注意力和前馈">
+  <defs>
+    <marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--text-2)"/>
+    </marker>
+  </defs>
+
+  <rect x="16" y="40" width="168" height="52" rx="8" style="fill:var(--blue-soft);stroke:var(--blue)"/>
+  <text x="100" y="62" text-anchor="middle">720 射线 ＋ 3 辅助</text>
+  <text x="100" y="81" text-anchor="middle" class="t2">原有姿态编码器</text>
+
+  <rect x="16" y="112" width="168" height="52" rx="8" style="fill:var(--aqua-soft);stroke:var(--aqua)"/>
+  <text x="100" y="134" text-anchor="middle">384 视觉特征 Ｆ</text>
+  <text x="100" y="153" text-anchor="middle" class="t2">＋ 1 掩码</text>
+
+  <rect x="16" y="184" width="168" height="52" rx="8" style="fill:var(--orange-soft);stroke:var(--orange)"/>
+  <text x="100" y="206" text-anchor="middle">64 历史细节</text>
+  <text x="100" y="225" text-anchor="middle" class="t2">ReaderPose</text>
+
+  <rect x="236" y="96" width="170" height="110" rx="10" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="321" y="132" text-anchor="middle" style="font-weight:600">合成调制</text>
+  <text x="321" y="156" text-anchor="middle" class="t2">三路相加</text>
+  <text x="321" y="178" text-anchor="middle" class="t2">零初始化起步</text>
+
+  <rect x="456" y="96" width="190" height="110" rx="10" style="fill:var(--blue-soft);stroke:var(--blue)"/>
+  <text x="551" y="126" text-anchor="middle" style="font-weight:600">6 × 1152 调制量</text>
+  <text x="551" y="150" text-anchor="middle" class="t2">缩放 · 平移 · 门控</text>
+  <text x="551" y="172" text-anchor="middle" class="t2">注意力和前馈各一套</text>
+
+  <rect x="700" y="40" width="150" height="70" rx="8" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="775" y="68" text-anchor="middle">注意力块</text>
+  <text x="775" y="90" text-anchor="middle" class="t2">16 头</text>
+
+  <rect x="700" y="130" width="150" height="70" rx="8" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="775" y="158" text-anchor="middle">前馈块</text>
+  <text x="775" y="180" text-anchor="middle" class="t2">1152 维</text>
+
+  <rect x="886" y="86" width="132" height="70" rx="8" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="952" y="114" text-anchor="middle">下一层</text>
+  <text x="952" y="136" text-anchor="middle" class="t2">重复 28 次</text>
+
+  <path d="M184,66 L236,120" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar5)"/>
+  <path d="M184,138 L236,148" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar5)"/>
+  <path d="M184,210 L236,176" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar5)"/>
+  <path d="M406,151 L456,151" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar5)"/>
+  <path d="M646,151 L700,90" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar5)"/>
+  <path d="M646,151 L700,160" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar5)"/>
+  <path d="M850,75 L886,110" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar5)"/>
+  <path d="M850,165 L886,132" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar5)"/>
+
+  <text x="16" y="268" class="t2">冻结的意思是：这 28 层的权重一个都不动，动的只有送进去的条件。</text>
+  <text x="16" y="290" class="t2">所以“换一种看法”完全靠条件实现，模型本身没有为新任务重训。</text>
+</svg>
+<figcaption><b>图 6　单层内部。</b>三路条件在进入主干前合成一套 6×1152 的调制量。注意力块和前馈块各分到一套缩放/平移/门控，合计六组 —— 这就是文档里“六组调制量”的来源。</figcaption>
+</figure>
+
+<h2 id="schedule">采样与缓存：时间轴上的两次修复</h2>
+
+<p>生成不是一气呵成的，而是把 latent 切成块，一块一块往前推。这里的细节决定了 16.8% 的速度差，也决定画面对不对。</p>
+
+<figure>
+<svg viewBox="0 0 1040 360" role="img" aria-label="原版与干净缓存的调度对比：原版窗口包含已完成块，产生14次非零噪声复用；干净缓存每轮只保留两个活动块，完成即在t=0提交">
+  <defs>
+    <marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--text-2)"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="26" style="font-weight:600">原版：滑动窗口把已完成块又扫了一遍</text>
+  <text x="20" y="52" class="t2">行＝第几轮，列＝第几个块（共 8 块）</text>
+
+  <g>
+    <g id="g1">
+      <!-- generated below by explicit rects -->
+    </g>
+  </g>
+
+  <!-- original panel: 9 rounds x 8 chunks -->
+  <g>
+    <text x="20" y="86" class="t2">第 0 轮</text>
+    <rect x="90" y="72" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="118" y="72" width="26" height="18" rx="3" style="fill:var(--blue-soft);stroke:var(--line-2)"/>
+    <rect x="146" y="72" width="26" height="18" rx="3" style="fill:var(--blue-soft);stroke:var(--line-2)"/>
+    <rect x="174" y="72" width="26" height="18" rx="3" style="fill:var(--blue-soft);stroke:var(--line-2)"/>
+
+    <text x="20" y="108" class="t2">第 1 轮</text>
+    <rect x="90" y="94" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="118" y="94" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="146" y="94" width="26" height="18" rx="3" style="fill:var(--blue-soft);stroke:var(--line-2)"/>
+    <rect x="174" y="94" width="26" height="18" rx="3" style="fill:var(--blue-soft);stroke:var(--line-2)"/>
+
+    <text x="20" y="130" class="t2">第 2 轮</text>
+    <rect x="90" y="116" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="118" y="116" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="146" y="116" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="174" y="116" width="26" height="18" rx="3" style="fill:var(--blue-soft);stroke:var(--line-2)"/>
+
+    <text x="20" y="152" class="t2">第 3 轮</text>
+    <rect x="90" y="138" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="118" y="138" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="146" y="138" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="174" y="138" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+
+    <text x="20" y="174" class="t2">第 4 轮</text>
+    <rect x="118" y="160" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="146" y="160" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="174" y="160" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="202" y="160" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+
+    <text x="20" y="196" class="t2">第 5 轮</text>
+    <rect x="146" y="182" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="174" y="182" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="202" y="182" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="230" y="182" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+
+    <text x="20" y="218" class="t2">第 6 轮</text>
+    <rect x="174" y="204" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="202" y="204" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="230" y="204" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="258" y="204" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+
+    <text x="20" y="240" class="t2">第 7 轮</text>
+    <rect x="202" y="226" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="230" y="226" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="258" y="226" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="286" y="226" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+
+    <text x="20" y="262" class="t2">第 8 轮</text>
+    <rect x="230" y="248" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="258" y="248" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="286" y="248" width="26" height="18" rx="3" style="fill:var(--orange)"/>
+    <rect x="314" y="248" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+  </g>
+
+  <text x="20" y="290" class="t2">橙色＝已完成、却仍以非零噪声参与计算的块，共 14 次</text>
+
+  <!-- cache panel -->
+  <text x="560" y="26" style="font-weight:600">干净缓存：窗口永远只有两个活动块</text>
+  <text x="560" y="52" class="t2">完成即刻以 t = 0 提交一次，然后离开窗口</text>
+
+  <g>
+    <text x="560" y="86" class="t2">第 0 轮</text>
+    <rect x="630" y="72" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+
+    <text x="560" y="108" class="t2">第 1 轮</text>
+    <rect x="630" y="94" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="658" y="94" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+
+    <text x="560" y="130" class="t2">第 2 轮</text>
+    <rect x="658" y="116" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="686" y="116" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+
+    <text x="560" y="152" class="t2">第 3 轮</text>
+    <rect x="686" y="138" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="714" y="138" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+
+    <text x="560" y="174" class="t2">第 4 轮</text>
+    <rect x="714" y="160" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="742" y="160" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+
+    <text x="560" y="196" class="t2">第 5 轮</text>
+    <rect x="742" y="182" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="770" y="182" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+
+    <text x="560" y="218" class="t2">第 6 轮</text>
+    <rect x="770" y="204" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="798" y="204" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+
+    <text x="560" y="240" class="t2">第 7 轮</text>
+    <rect x="798" y="226" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+    <rect x="826" y="226" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+
+    <text x="560" y="262" class="t2">第 8 轮</text>
+    <rect x="826" y="248" width="26" height="18" rx="3" style="fill:var(--blue)"/>
+  </g>
+
+  <text x="560" y="290" class="t2">橙色＝0 次。每个完成块在 t = 0 提交一次，共 8 次</text>
+
+  <rect x="20" y="312" width="1000" height="34" rx="8" style="fill:var(--blue-soft);stroke:var(--blue)"/>
+  <text x="36" y="334" class="t2">为什么这算 bug 而不是调参：完成块在提交前，仍以“最后一步的非零噪声时刻”被前向一遍，等于让已经生成完的画面再受一次噪声污染。</text>
+</svg>
+<figcaption><b>图 7　两版调度的真实轮次。</b>数据来自封存实验 <code>day-pan_left</code> 的 trace：原版 9 轮、4 次提交、14 次过期块访问；干净缓存 9 轮、8 次提交、0 次。窗口从最多 5 块缩到恒定 2 块，时间省了 16.8%。</figcaption>
+</figure>
+
+<div class="card">
+<div class="kv">
+  <div>分块</div><div>每块 2 个 latent，对应 8 帧画面。61 帧 → 16 个 latent → 8 块；121 帧 → 31 个 latent → 16 块</div>
+  <div>步数</div><div>每块 2 步，相邻块错开 1 步。步长按噪声时刻差计算，不是固定常数</div>
+  <div>速度修正</div><div>用同一块上一轮的原始速度外推：<code>v + 0.4 × min(1.5, h/h_prev) × (v − v_prev)</code></div>
+  <div>引导强度</div><div>CFG = 1，只用有条件分支，不做无条件的第二次前向</div>
+  <div>位置表</div><div>最多 32 个位置，所以最多 31 个 latent；没有实现任意长度的外推</div>
+</div>
+</div>
+
+<div class="warn">
+<strong>补测结论：</strong>“干净缓存＋速度修正”这一组此前没有离线对照，补齐后四案 <b>0/4</b> 通过：对齐误差 4.285 → 4.583，边缘错位 1.71 → 3.02，周期纹理 0.279 → 0.460。缓存修复是正向的，速度修正是负向的，不应该捆成“进阶模式”。
+</div>
+
+<h2 id="decode">解码与取帧</h2>
+
+<figure>
+<svg viewBox="0 0 1040 210" role="img" aria-label="内部121帧连续解码后按偶数帧取出61帧">
+  <defs>
+    <marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--text-2)"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="34" class="t2">内部 latent：31 个 → 解码成 121 帧</text>
+  <g>
+    <rect x="20" y="46" width="320" height="26" rx="4" style="fill:var(--gray-soft);stroke:var(--line)"/>
+    <text x="180" y="64" text-anchor="middle" class="t2">每 2 个 latent 一批，连续解码</text>
+
+    <rect x="360" y="46" width="120" height="26" rx="4" style="fill:var(--blue-soft);stroke:var(--blue)"/>
+    <text x="420" y="64" text-anchor="middle" class="t2">保留偶数帧</text>
+
+    <rect x="500" y="46" width="320" height="26" rx="4" style="fill:var(--aqua-soft);stroke:var(--aqua)"/>
+    <text x="660" y="64" text-anchor="middle" class="t2">61 帧，逐帧对齐目标机位</text>
+  </g>
+
+  <text x="20" y="118" class="t2">密集模式并不是“多生成几个角度”，而是同一段 20 Hz 序列生成完，再每隔一帧取一次。</text>
+  <text x="20" y="142" class="t2">所以它贵一倍，画质却因为中间帧被抽取而下降：实测有效覆盖从 72.6% 掉到 44.6%。</text>
+
+  <path d="M340,59 L360,59" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar7)"/>
+  <path d="M480,59 L500,59" style="stroke:var(--text-2);stroke-width:1.6;fill:none" marker-end="url(#ar7)"/>
+
+  <text x="840" y="64" class="t2">10 fps 播放</text>
+  <text x="20" y="182" class="t2">解码器是 Wan 2.2 VAE，整段只重置一次缓存，保持因果卷积在时间上连续。</text>
+</svg>
+<figcaption><b>图 8　解码。</b>先解全部内部帧，再抽帧。没有插帧、没有锐化、没有把实拍贴回去。</figcaption>
+</figure>
+
+<h2 id="params">参数与冻结状态</h2>
+
+<table>
+<thead><tr><th>模块</th><th>规模</th><th>状态</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>Depth Pro 2-S 编码器</td><td>—</td><td>冻结</td><td>FP32，关闭 TF32；一次编码同时出特征与深度</td></tr>
+<tr><td>MiniWorld 0.5B</td><td>1152 维 · 28 层 · 16 头</td><td>冻结</td><td>RE10K 预训练；位置表 32</td></tr>
+<tr><td>Wan 2.2 VAE</td><td>约 7 亿参数</td><td>冻结</td><td>只用作编解码，不启用视频生成主干</td></tr>
+<tr><td>UVE 视觉条件适配器</td><td>384 → 64 → 6912</td><td>冻结</td><td>第 1,000 步权重，零初始化输出</td></tr>
+<tr><td>转头残差 PanPose</td><td>Linear(1107 → 64 → 6912)</td><td>冻结</td><td>第 200 步；只在小幅转头时启用</td></tr>
+<tr><td>历史读取 ReaderPose</td><td>4 头 × 16 维</td><td>冻结</td><td>消费 64 通道历史细节</td></tr>
+<tr><td>起点映射 A(F)</td><td>104,624</td><td>冻结</td><td>读出 48 通道潜码</td></tr>
+<tr><td>驾驶桥接</td><td>6,144（8 × 384 × 2）</td><td>冻结</td><td>缩放与平移各一份</td></tr>
+<tr><td>RoadNavDP 驾驶头</td><td>—</td><td>冻结</td><td>输出 3 条候选 × 8 点</td></tr>
+<tr><td>定向训练适配器（实验）</td><td>124,736</td><td>未部署</td><td>24 步小样本训练，四案 0/4 通过</td></tr>
+</tbody>
+</table>
+
+<p><strong>整条在线链路没有可训练参数。</strong>所有拟合都在训练阶段完成，推理时只做前向。唯一“活”的实验分支是最后一行，它没有进入 8781／8782。</p>
+
+<h2 id="measured">实测数字</h2>
+
+<p>一次真实的在线请求（<code>fast</code> 模式、白天、左摇 30°、种子 17）：</p>
+
+<figure>
+<svg viewBox="0 0 1040 250" role="img" aria-label="单次在线推理的各阶段耗时条形图">
+  <text x="20" y="24" style="font-weight:600">单次推理的分阶段耗时（秒）</text>
+  <text x="20" y="44" class="t2">总计算 16.20 秒，提交到发布 17.18 秒；峰值显存 7.58 GiB</text>
+
+  <g>
+    <text x="140" y="82" text-anchor="end" class="t2">编码</text>
+    <rect x="152" y="68" width="9.8" height="18" rx="3" style="fill:var(--blue)"/>
+    <text x="172" y="82" class="t2">0.59</text>
+
+    <text x="140" y="110" text-anchor="end" class="t2">条件</text>
+    <rect x="152" y="96" width="3.8" height="18" rx="3" style="fill:var(--blue)"/>
+    <text x="172" y="110" class="t2">0.23</text>
+
+    <text x="140" y="138" text-anchor="end" class="t2">采样</text>
+    <rect x="152" y="124" width="96.8" height="18" rx="3" style="fill:var(--blue)"/>
+    <text x="259" y="138" class="t2">5.81</text>
+
+    <text x="140" y="166" text-anchor="end" class="t2">Wan 解码</text>
+    <rect x="152" y="152" width="159.5" height="18" rx="3" style="fill:var(--blue)"/>
+    <text x="322" y="166" class="t2">9.57</text>
+
+    <text x="140" y="194" text-anchor="end" class="t2">取帧存盘</text>
+    <rect x="152" y="180" width="5.7" height="18" rx="3" style="fill:var(--blue)"/>
+    <text x="172" y="194" class="t2">0.34</text>
+  </g>
+
+  <line x1="152" y1="210" x2="980" y2="210" style="stroke:var(--line);stroke-width:1"/>
+  <text x="152" y="230" class="t2">0</text>
+  <text x="980" y="230" text-anchor="end" class="t2">每秒 ≈ 16.7 像素</text>
+  <text x="20" y="246" class="t2">解码占了 59%：瓶颈不在扩散主干，而在把潜码还原成像素。</text>
+</svg>
+<figcaption><b>图 9　耗时分布。</b>四窗对照的中位数：原版 19.73 秒、仅修缓存 16.42 秒、仅速度修正 19.64 秒、仅加密视角 43.93 秒、全开 35.16 秒。条形图为单次在线请求，与中位数口径不同，只用于看比例。</figcaption>
+</figure>
+
+<table>
+<thead><tr><th>项目</th><th class="num">数值</th><th>口径</th></tr></thead>
+<tbody>
+<tr><td>整段生成</td><td class="num">16.66 秒</td><td>在线请求，从接收算到结果发布前的推理</td></tr>
+<tr><td>提交到发布</td><td class="num">17.18 秒</td><td>含排队、编码、发布与落盘</td></tr>
+<tr><td>峰值显存</td><td class="num">7.58 GiB</td><td>GB10</td></tr>
+<tr><td>四窗中位数</td><td class="num">16.42 秒</td><td>五组对照里的“仅修缓存”</td></tr>
+<tr><td>缓存节省</td><td class="num">16.8%</td><td>19.73 → 16.42 秒</td></tr>
+<tr><td>新增臂</td><td class="num">0/4</td><td>干净缓存＋速度修正，四案全未通过</td></tr>
+</tbody>
+</table>
+
+<h2 id="limits">边界与已知失败</h2>
+
+<div class="card">
+<h3 style="margin-top:0">结构上的硬边界</h3>
+<ul>
+<li><b>只有一路前视相机。</b>没有真实侧向观测，所以“转过去看到什么”永远是推断。</li>
+<li><b>历史位移假设直行。</b>用过去 CAN 车速沿光轴积分，转弯时方向是错的。</li>
+<li><b>深度没有独立标定。</b>模型单位与米的换算按 0.01 处理，未做实测校准。</li>
+<li><b>环绕只近似无穷远。</b>相机平移带来的视差和遮挡没有建模。</li>
+<li><b>最多 31 个 latent。</b>位置表 32 个，没有任意长度外推。</li>
+<li><b>条件是“截止帧的一份特征”。</b>它不随目标机位变化，变的是射线；这决定了新方向的内容只能由主干补。</li>
+</ul>
+</div>
+
+<div class="warn">
+<strong>已观测到的失败模式。</strong>长镜头在约 2 秒后出现结构性退化：白天左摇的第 20 帧已基本失去车辆与道路轮廓，40、60 帧只剩暗蓝渐变加 16 像素点阵。第 0 帧标准差 28.2，第 20 帧降到 19.9，水平梯度由 1.60 降到 1.44 —— 画面在变平，不是变清晰。原版（未修缓存）更平（标准差 15.6）。所以缓存修复改善了结构，但没有解决新区域的生成能力。
+</div>
+
+<h2 id="glossary">术语对照</h2>
+
+<table>
+<thead><tr><th>文档里的说法</th><th>一句话解释</th></tr></thead>
+<tbody>
+<tr><td>latent / 潜码</td><td>画面的压缩表示，48 通道；解码器能把它还原成像素</td></tr>
+<tr><td>token / 格</td><td>16×28 网格里的一格，对应原图 16×16 像素的一块</td></tr>
+<tr><td>E / F</td><td>编码器第 3 块和末层的特征，都是 384×16×28</td></tr>
+<tr><td>A(F)</td><td>用 F 估出当前帧潜码的小网络</td></tr>
+<tr><td>UVE 适配器</td><td>把特征变成每层调制量的小卷积网络</td></tr>
+<tr><td>AdaLN / 六组调制</td><td>缩放、平移、门控各两套，作用在注意力和前馈上</td></tr>
+<tr><td>KV 缓存</td><td>已经算过的层中间结果，后续帧可以直接读，避免重算</td></tr>
+<tr><td>干净缓存</td><td>完成块立刻以零噪声提交，不再留在滑动窗口里</td></tr>
+<tr><td>z-buffer</td><td>同一像素位置只保留最近的那个面，用来处理遮挡</td></tr>
+<tr><td>CFG</td><td>引导强度；为 1 时只用有条件分支</td></tr>
+</tbody>
+</table>
+
+<p class="footer">结构与数字来自 <code>V2/atlas_views/</code>、<code>V2/model.py</code>、<code>scripts/miniworld_conditioned.py</code>、<code>scripts/depthpro2_streaming_uve.py</code>，以及封存运行 <code>runs/v2-atlas-views-20261209</code> 与新增对照 <code>runs/v2-atlas-fine-ablation</code>。图中的调度轮次直接取自 trace，不是示意图。</p>
+
+</main>
+</body>
+</html>
