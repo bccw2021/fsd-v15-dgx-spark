@@ -1,0 +1,25 @@
+{
+  "calibration_sha256": "5331dd47bb274260560815f926e3ed3c889bc87b32e0ae1527e9c9b9925851d9",
+  "device": "cpu",
+  "dev_numpy_feature_rmse": {
+    "pool": 8.383306527041912,
+    "calibrated": 6.10055942716362
+  },
+  "checked_dev_anchors": 32,
+  "frozen_head_synthetic_interface_only": {
+    "shape": [
+      3,
+      8,
+      2
+    ],
+    "score_count": 3,
+    "repeat_identical": true,
+    "anchor_pointer_and_digest_match": true,
+    "argmax_match": true,
+    "rejected_invalid_inputs": {
+      "times": "Driver feature observations must be 0.45..0.55 seconds apart",
+      "speed_timestamps": "CAN measurements must be observed by each frame and <=0.1 s old",
+      "features": "Driver requires four actual observations"
+    }
+  }
+}

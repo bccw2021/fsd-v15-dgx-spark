@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V2 · 虚拟相机工作台</title>
+<style>
+:root{color-scheme:dark;--bg:#0d171d;--card:#15242c;--line:#30444d;--text:#eff6f6;--muted:#a3b6be;--green:#c2eb94;--aqua:#72d5c7;--dim:#1d3239}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif}main,header{width:min(1440px,96%);margin:auto}
+header,.flex,nav,.selectrow{display:flex;align-items:center;gap:12px}header{height:76px;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:14px}.brand svg{color:var(--green)}strong{font-weight:650}h1{font-size:21px;margin:0;letter-spacing:.6px}.sub,small,.muted{font-size:13px;color:var(--muted)}.sub{padding-left:15px;border-left:1px solid var(--line)}a{color:var(--aqua);text-decoration:none}a:hover{text-decoration:underline}#health{font-size:13px;white-space:nowrap;color:var(--muted)}#health:before,.signal:before{display:inline-block;content:"";width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:2px}#health[data-state=ready],.good{color:var(--green)}#health[data-state=busy],.aqua{color:var(--aqua)}.warn{color:#ffbb80}
+main{display:grid;grid-template-columns:297px minmax(0,1fr);gap:17px;padding-bottom:24px}.panel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:19px;min-width:0}aside{align-self:start}h2{font-size:18px;margin:0;font-weight:650}h3{font-size:14px;margin:0 0 9px}button,input,select{font:inherit;color:inherit}button,select,input[type=number]{border:1px solid var(--line);border-radius:8px;background:#122028;padding:8px 11px;cursor:pointer}button{font-size:14px;transition:background .15s}.seg{display:flex;background:#0d1b22;border-radius:9px;padding:3px;gap:4px}.seg button{flex:1;padding:7px 4px;color:var(--muted);border:1px solid transparent;background:transparent}.seg button[aria-pressed=true]{background:#28443f;color:var(--green);border-color:#426153}button:hover:not(:disabled){border-color:var(--aqua)}button:disabled{opacity:.45;cursor:default}select{min-width:0;max-width:100%;font-size:14px}input[type=number]{cursor:text;padding:7px;width:130px;font-variant-numeric:tabular-nums}input[type=range]{min-width:0;accent-color:var(--green);cursor:pointer;width:100%;padding:0;margin:0}.section{margin-bottom:18px}.split{justify-content:space-between}.selectrow{justify-content:space-between;gap:8px}.selectrow h3{margin:0}#run{width:100%;border:none;color:#12211b;background:var(--green);font-weight:700;padding:12px;font-size:15px}#run:hover:not(:disabled){background:#dbf6bc}.source{width:100%;display:flex;align-items:center;gap:10px;padding:6px;text-align:left;margin:6px 0;min-height:51px}.source img{width:66px;height:40px;background:#0d181e;border-radius:4px;object-fit:cover}.source span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.source small{display:block;font-size:12px;line-height:1.25}.source[aria-pressed=true]{border-color:#739d7b;background:#203730}.source:after{content:"";border:1px solid #607983;border-radius:50%;width:15px;height:15px;display:block;text-align:center;font-size:12px;line-height:15px}.source[aria-pressed=true]:after{content:"✓";border-color:var(--green);background:var(--green);color:#172a23;font-weight:700}#sources{max-height:245px;overflow:auto;margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:13px}details{margin-top:9px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}details p{margin:6px 0}code{font-size:12px;color:var(--aqua)}#trajectory{width:100%}.help{min-height:40px;margin:8px 0;font-size:13px;color:var(--muted)}#error{overflow-wrap:anywhere;margin:8px 0 0}#error:empty{display:none}.main{min-width:0}.main .panel{margin-bottom:14px}.heading{justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}#history{max-width:min(310px,100%)}#subtitle{margin:6px 0 0;color:var(--muted);font-size:13px}#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#cards.single{grid-template-columns:minmax(0,1fr)}article{min-width:0;overflow:hidden;background:#0b151b;border-radius:9px;border:1px solid #293f47}.frame{position:relative;aspect-ratio:7 / 4;width:100%;display:flex;justify-content:center;align-items:center;background:#091318}canvas,.frame img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.frame .overlay{position:absolute;left:10px;top:10px;padding:3px 7px;background:#0d1b22dc;border-radius:4px;color:#c4d4d9;font-size:12px}.cardtop{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:10px 12px;font-size:13px}.cardtop b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cardtop .signal{white-space:nowrap;font-size:12px}.timing{font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;font-size:13px;color:var(--muted);gap:3px 14px;padding:10px 12px;overflow-wrap:anywhere}.timing a{margin-left:auto}.track{height:3px;background:#2d414a}.track i{display:block;height:3px;background:var(--aqua)}[hidden]{display:none!important}#transport{padding-top:15px}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;margin:0 4px}.playback{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.playback button{padding:8px 12px}.playback button#play{background:#2e473e;color:var(--green);min-width:79px}#pos{font-variant-numeric:tabular-nums;font-size:14px;color:var(--green);margin-left:auto}.fineprint{color:var(--muted);font-size:13px;margin:13px 0 0}.footgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.footgrid p{margin:5px 0;color:var(--muted);font-size:13px}.footgrid b{font-size:14px}.footgrid a{font-size:13px}#statusnote{padding:11px 13px;margin-top:14px;background:#102027;color:var(--muted);font-size:13px;border-radius:7px}.meta{font-variant-numeric:tabular-nums;padding:0 12px 10px;margin:0}.stats{display:grid;grid-template-columns:1fr auto;gap:5px 13px;margin-top:9px}.stats span:nth-child(even){text-align:right;color:var(--text)}.err{color:#ffb69d}
+@media(max-width:1120px){main{grid-template-columns:258px minmax(0,1fr)}.panel{padding:15px}.source img{width:52px;height:36px}.seg button{font-size:13px}.cardtop{padding:7px}.cardtop .signal:before{display:none}}
+@media(max-width:880px){.sub{display:none}main{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}aside .section{margin-bottom:0}#sourceGroup{grid-row:span 3}#error{grid-column:1/-1}.go{grid-column:1/-1}.panel{padding:14px}header{height:63px}}
+@media(max-width:580px){main,header{width:95%}header{gap:6px}.brand{gap:6px}.brand svg{width:22px}h1{font-size:17px}#health{font-size:12px}.main .panel,aside.panel{padding:11px}aside{display:block}aside .section{margin-bottom:12px}#sources{display:flex;gap:6px}.source{flex:1;display:block;min-width:92px;max-width:50%;margin:0;font-size:13px}.source small{font-size:11px}.source img{display:block;width:100%;height:48px;margin-bottom:5px}.source span{display:block}.source:after{display:none}.source[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--green)}.source[aria-pressed=true] span{color:var(--green)}#cards,.footgrid{grid-template-columns:minmax(0,1fr)}h2{font-size:16px}.heading{gap:9px}#history{width:100%;max-width:100%}.timing{font-size:12px}#pos{width:100%;text-align:right}.help{min-height:0}.main{scroll-margin:8px}}
+</style>
+<header><div class="brand">
+<svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12V6h7M23 6h7v6M30 20v6h-7M9 26H2v-6"/><path d="M5 16Q16 4 27 16Q16 28 5 16Z"/><circle cx="16" cy="16" r="3"/></svg>
+<h1>虚拟相机工作台</h1><span class="sub">V2 · MiniWorld</span></div><span id="health">连接中</span></header>
+<main>
+<aside class="panel">
+<div class="section" id="sourceGroup"><h3>输入画面</h3>
+<nav class="seg" id="compare" aria-label="输入数量"><button data-key="one" aria-pressed="true">单路</button><button data-key="multi" aria-pressed="false">多源对比</button></nav>
+<div id="sources"></div>
+<details><summary>添加本地数据集</summary><p>在服务目录的 <code>sources/数据集名/</code> 中放入 PNG 或 JPEG。每张图片最多 16 MiB 和 1600 万像素。服务会自动刷新列表。最多同时对比 4 路。</p></details></div>
+<div class="section"><h3><label for="trajectory">相机轨迹</label></h3><select id="trajectory"><option value="pan_left">向左摇镜 · 30°</option><option value="pan_right">向右摇镜 · 30°</option><option value="orbit_left">向左环绕 · 60°</option><option value="orbit_right">向右环绕 · 60°</option></select></div>
+<div class="section"><h3>推理模式</h3><nav id="modes" class="seg" aria-label="推理模式"><button data-key="fast" aria-pressed="true">快速</button><button data-key="fine" aria-pressed="false">细致</button><button data-key="dense" aria-pressed="false">密集视角<span style="font-size:10px;border:1px solid #efc685;color:#efc685;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px">实验</span></button></nav><div id="help" class="help"></div></div>
+<div class="section selectrow"><label for="seed"><strong>随机种子</strong></label><input type="number" min="0" max="2147483647" step="1" value="17" id="seed"></div>
+<div class="go"><button id="run" disabled>开始生成</button><p class="warn" role="alert" id="error"></p></div>
+</aside>
+<section class="main" id="screen">
+<div class="panel">
+<div class="flex heading"><div><h2 id="title">输入预览</h2><p id="subtitle"></p></div><select id="history" aria-label="最近生成记录"><option value="">输入预览</option></select></div>
+<div id="cards"></div>
+<div id="transport" hidden>
+<input type="range" min="0" max="60" step="1" value="0" id="timeline" aria-label="同步帧号">
+<div class="ticks"><span>0 秒</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 秒</span></div>
+<div class="playback"><button id="play">▶ 播放</button><button id="prev" aria-label="上一帧">‹ 上一帧</button><button id="next" aria-label="下一帧">下一帧 ›</button>
+<select id="speed" aria-label="回放速度"><option value="1">1 倍</option><option value="0.5">0.5 倍</option><option value="0.25">0.25 倍</option></select><output id="pos" aria-live="off"></output></div>
+</div>
+<div id="statusnote"></div>
+<p class="fineprint"><strong style="color:#efc685">长镜头实验</strong>　实测有些画面会逐渐失去车辆和道路轮廓。建议先看快速模式。细致与密集视角均为对照项：密集视角离线实测有效覆盖仅 <strong>44.6%</strong>、每案约 <strong>43.9 秒</strong>，未通过任何验收，仅用于检查；细致一组的离线增量对照见 <code>runs/v2-atlas-fine-ablation</code>。生成结果不能用作驾驶依据。</p>
+<p class="fineprint">视频播放为每秒 10 帧。模型生成用时单列。第 0 帧到第 60 帧相隔 6 秒。页面用无损图逐帧对齐，下载视频经过压缩。</p>
+</div>
+<div class="panel footgrid">
+<div><b>怎样看清转头误差？</b><p>暂停后逐帧看车灯和护栏边缘。注意边缘是否重叠、细节是否闪动，以及新露出区域有没有被涂成一片。</p></div>
+<div><b>比较时固定了什么？</b><p>每路使用相同的轨迹、模式与种子。白天和夜间都来自 comma2k19。这两路各输入 16 帧。nuScenes 和自选图片只输入一帧。生成的侧向画面没有独立实拍验证。</p><a href="http://127.0.0.1:8781/#camera">打开原八帧演示 ↗</a></div>
+</div>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
+const modes={fast:'快速',fine:'细致',dense:'密集视角'};
+const tips={fast:'61 帧。已完成的画面写入干净历史缓存。这是唯一有离线证据支持的模式。',fine:'对照项。61 帧。干净缓存＋上一步速度修正。离线补测 0/4 通过，边缘错位与周期纹理均更差。',dense:'实验模式。先生成 121 帧并处理细节，再取出原来的 61 个机位。保留速度修正。离线实测有效覆盖 44.6%，每案约 43.9 秒，未通过任何验收。'};
+const phase={queued:'等待推理',running:'正在推理',encoding:'正在编码',ready:'已生成',failed:'生成未完成'};
+const trajectory=Object.fromEntries(Array.from($('trajectory').options,o=>[o.value,o.text]));
+let config=null, selected=['day'], multi=false, mode='fast', active='', job=null, boards=[], playing=false, frame=0, tick=0, version=0, polling=false, sending=false;
+function tag(t,cls,txt){const a=document.createElement(t);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a}
+function btns(group,key){for(const b of all('#'+group+' button'))b.setAttribute('aria-pressed',String(key===b.dataset.key))}
+function err(e){$('error').textContent=e?.message||e||''}
+async function api(url,options){const r=await fetch(url,options);const v=await r.json();if(!r.ok)throw Error(v.error||'请求失败');return v}
+function sourceUrl(id){return '/api/sources/'+id+'.png'}
+function previewImg(id){let pic=tag('img');pic.alt='输入图';pic.src=sourceUrl(id);pic.onerror=()=>{pic.alt='暂无预览'};return pic}
+function eligibility(){
+  $('run').textContent=multi?'生成对比 · '+selected.length+' 路':'开始生成';
+  $('run').disabled=sending || !config || config.worker==='offline'|| !selected.length|| (multi&&selected.length<2)|| selected.length>4;
+}
+function sources(){
+  btns('compare',multi?'multi':'one');btns('modes',mode);$('help').textContent=tips[mode];
+  $('sources').replaceChildren();
+  for(const s of config?.sources||[]){
+    const b=tag('button','source');b.dataset.id=s.id;b.setAttribute('aria-pressed',String(selected.includes(s.id)));
+    const text=tag('span','',s.name);text.append(tag('small','',s.dataset));b.append(previewImg(s.id),text);
+    b.onclick=()=>{
+      if(!multi)selected=[s.id];
+      else if(selected.includes(s.id))selected=selected.filter(k=>k!==s.id);
+      else if(selected.length<4)selected.push(s.id);
+      else return err('最多同时比较四路。');
+      prepare();
+    };$('sources').append(b)
+  }eligibility();
+}
+function prepare(){
+  err('');sources();
+  if(!active||job?.finished)showInput();
+}
+function showInput(){
+  active='';job=null;stop();version++;boards=[];$('history').value='';$('transport').hidden=true;
+  $('title').textContent='输入预览';$('subtitle').textContent=trajectory[$('trajectory').value]+'　·　'+modes[mode]+'　·　输出 61 帧';
+  $('cards').replaceChildren();$('cards').classList.toggle('single',selected.length===1);
+  for(const k of selected){const s=config?.sources.find(x=>x.id===k);if(s)addCard({...s,source:k},true)}
+  $('statusnote').textContent=multi?'选择两到四张图片。GPU 会按顺序生成，再同步播放。':'选择一种轨迹，点击「开始生成」。这里显示的是输入实拍。';
+}
+function addCard(item,preview){
+  const box=tag('article'),top=tag('div','cardtop'),name=tag('b','',item.dataset+' · '+item.name),status=tag('span','signal aqua',preview?'输入':'等待推理'),holder=tag('div','frame'),img=previewImg(item.source);
+  const track=tag('div','track'),fill=tag('i'),caption=tag('div','overlay','输入图'),timing=tag('div','timing'),canvas=tag('canvas');
+  fill.style.width='0';track.append(fill);top.append(name,status);holder.append(img,caption);box.append(top,holder);if(!preview)box.append(track,timing);$('cards').append(box);
+  return {box,status,holder,canvas,fill,timing,ready:false};
+}
+function stop(){playing=false;clearTimeout(tick);$('play').textContent='▶ 播放'}
+function newJob(j){
+  stop();version++;active=j.id;job=j;frame=0;
+  $('history').value=j.id;$('transport').hidden=true;$('cards').replaceChildren();$('cards').classList.toggle('single',j.items.length===1);
+  $('subtitle').textContent=trajectory[j.trajectory]+'　·　'+modes[j.mode]+'　·　种子 '+j.seed;
+  boards=j.items.map(item=>addCard(item,false));
+}
+function secs(v){return Number.isFinite(v)?v.toFixed(2)+' 秒':'未测'}
+function detail(node,info){
+  if(!info)return;
+  const labels={input_depth_start:'输入、视觉编码和起点',conditioning:'相机条件和跨帧细节',sampler:'MiniWorld 去噪与缓存',wan:'Wan 解码',select_and_save:'取帧和保存',compute:'模型计算合计',total:'取帧保存完成'};
+  const items=Object.entries(info.seconds||{}).filter(([k,v])=>Number.isFinite(v)).map(([k,v])=>[labels[k]||k,secs(v)]);
+  if(!items.length)return;
+  if(Number.isFinite(info.peak_GiB))items.push(['模型峰值显存',info.peak_GiB.toFixed(2)+' GiB']);
+  if(info.history)items.push(['输入帧数',info.history+' 帧']);
+  if(info.internal)items.push(['内部生成',info.internal+' 帧']);
+  if(info.detail&&Number.isFinite(info.detail.coverage))items.push(['历史投影覆盖估计',(100*info.detail.coverage).toFixed(1)+'%']);
+  if(info.trace?.commits)items.push(['干净缓存提交',info.trace.commits.length+' 块']);
+  const d=tag('details','meta'),grid=tag('div','stats');d.append(tag('summary','','查看模型计时'));for(const [k,v] of items)grid.append(tag('span','',k),tag('span','',v));d.append(grid);node.append(d);
+}
+function update(j){
+  const before=job?.finished&&boards.some(b=>b.ready);job=j;
+  $('title').textContent=j.finished?(j.items.some(i=>i.stage==='failed')?'任务结束 · 请查看提示':j.items.length===1?'生成结果':'同步对比'):'正在生成 · '+j.items.filter(i=>i.stage==='ready').length+' / '+j.items.length+' 路已完成';
+  let count=0;
+  for(const [i,x] of j.items.entries()){
+    const b=boards[i];b.status.textContent=phase[x.stage];b.status.className='signal '+(x.stage==='ready'?'good':x.error?'warn':'aqua');
+    if(x.stage==='ready'){
+      count++;
+      if(b.ready)continue;
+      b.ready=true;b.fill.style.width='100%';b.canvas.width=x.published.width;b.canvas.height=x.published.height;
+      b.holder.replaceChildren(b.canvas,tag('div','overlay','模型生成'));
+      const link=tag('a','','下载 MP4 ↓');link.href='/api/jobs/'+j.id+'/'+i+'/video.mp4';link.download=x.source+'-'+j.mode+'-'+j.trajectory+'.mp4';
+      b.timing.replaceChildren(tag('span','','推理 '+secs(x.result.inference_s)),tag('span','','视频编码 '+secs(x.published.encode_s)),tag('span','','提交到就绪 '+secs(x.published.at-j.created)),link);
+      detail(b.box,x.result.info);
+      if(!j.finished)paint(0).catch(err)
+    }else if(x.error){b.timing.className='timing err';b.timing.textContent=x.error.message}
+    else{
+      const p=x.progress;const done=p?.total>0?(p.done===0?'提取特征和去噪':'已解码 '+p.done+' / '+p.total+' 内部帧'):'模型准备中';
+      b.fill.style.width=(p?.total>0?100*p.done/p.total:0)+'%';
+      b.timing.textContent=x.stage==='queued'?'等待 GPU 按顺序处理':x.stage==='encoding'?'已生成，正在编码视频':done+' · 已运行 '+secs(Math.max(0,j.server_time-p.start));
+    }
+  }
+  if(j.finished&&count>0&&!before){$('transport').hidden=false;start(0)}
+  $('statusnote').textContent=j.finished?(count>0?'当前显示已完成的 '+count+' 路。用时间轴同步查看同一机位。左右方向键可逐帧查看。':'没有可播放的画面。请查看上方错误。'):'每次只处理一路。页面会自动更新。切换输入不会修改已提交的任务。';
+}
+async function paint(n){
+  const token=++version, id=active;frame=n;
+  const targets=boards.map((b,i)=>[b,i]).filter(([b])=>b.ready);if(!targets.length)return;
+  const out=await Promise.all(targets.map(([b,i])=>new Promise((resolve,reject)=>{
+    const im=new Image();im.onload=()=>resolve([b,im]);im.onerror=()=>reject(Error('第 '+n+' 帧加载失败。'));im.src='/api/jobs/'+id+'/'+i+'/frames/'+n+'.png';
+  })));
+  if(token!==version||active!==id)return;
+  for(const [b,img] of out)b.canvas.getContext('2d').drawImage(img,0,0);
+  $('timeline').value=n;$('pos').textContent='第 '+n+' / 60 帧　'+(n/10).toFixed(1)+' 秒';
+}
+async function start(n){
+  stop();playing=true;$('play').textContent='Ⅱ 暂停';const id=active;
+  async function loop(k){
+    const t=performance.now();const call=version+1;try{await paint(k)}catch(e){stop();err(e);return}
+    if(playing&&version===call&&id===active)tick=setTimeout(()=>loop((k+1)%61),Math.max(0,100/Number($('speed').value)-(performance.now()-t)));
+  }
+  loop(n)
+}
+function seek(n){stop();paint(Math.max(0,Math.min(60,n))).catch(err)}
+$('timeline').oninput=e=>seek(Number(e.target.value));$('play').onclick=()=>playing?stop():start(frame);$('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);
+document.addEventListener('keydown',e=>{if($('transport').hidden||['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(frame+(e.key==='ArrowLeft'?-1:1))}});
+for(const b of all('#modes button'))b.onclick=()=>{mode=b.dataset.key;prepare()};
+for(const b of all('#compare button'))b.onclick=()=>{
+  multi=b.dataset.key==='multi';
+  if(!multi)selected=[selected[0]||'day'];
+  else if(selected.length<2){if(!selected.length)selected=['day'];selected.push(selected[0]==='nuscenes'?'day':'nuscenes')}
+  prepare();
+};
+$('trajectory').onchange=prepare;
+async function load(id){
+  const j=await api('/api/jobs/'+id);
+  selected=j.items.map(x=>x.source);multi=selected.length>1;mode=j.mode;$('trajectory').value=j.trajectory;$('seed').value=j.seed;
+  sources();newJob(j);update(j)
+}
+$('history').onchange=()=>{$('history').value?load($('history').value).catch(err):showInput()};
+$('run').onclick=async()=>{
+  const seed=$('seed').valueAsNumber;if(!Number.isInteger(seed)||seed<0||seed>=2147483648)return err('请输入 0 到 2147483647 的整数。');
+  sending=true;eligibility();err('');
+  try{
+    const j=await api('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sources:selected,mode,trajectory:$('trajectory').value,seed})});
+    newJob(j);await refresh();if(innerWidth<880)$('screen').scrollIntoView({behavior:'smooth'});
+  }catch(e){err(e)}finally{sending=false;eligibility()}
+};
+async function refresh(){
+  if(polling)return;polling=true;
+  try{
+    const c=await api('/api/catalog');const first=!config,old=config;config=c;
+    $('health').dataset.state=c.worker;$('health').textContent=({ready:'GPU 就绪',loading:'正在加载模型',offline:'等待推理进程',busy:'GPU 工作中'})[c.worker];
+    if(first||JSON.stringify(c.sources)!==JSON.stringify(old.sources))sources();
+    if(first||JSON.stringify(c.history)!==JSON.stringify(old.history)){
+      $('history').replaceChildren(new Option('输入预览',''));
+      for(const x of c.history){
+        const t=new Date(x.created*1000).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+        $('history').add(new Option(t+'　'+modes[x.mode]+' · '+trajectory[x.trajectory]+' · '+x.names.join(' / '),x.id))
+      }
+      $('history').value=active;
+    }
+    if(first){if(c.history.length)await load(c.history[0].id);else showInput()}
+    else if(active&&!job?.finished){const id=active,j=await api('/api/jobs/'+id);if(id===active)update(j)}
+    eligibility()
+  }catch(e){$('health').textContent='服务连接中断';$('run').disabled=true;err(e)}finally{polling=false}
+}
+refresh();setInterval(refresh,1150);
+</script></html>

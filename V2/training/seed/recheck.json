@@ -1,0 +1,267 @@
+{
+  "status": "passed",
+  "scope": "same 32 development windows; independent accumulation/other CPU thread count, same teacher and A checkpoint.",
+  "comparison": "Change only observed F to the same within-route rank from the next route sorted by identifier (cyclic). A receives no RGB, CAN or future labels.",
+  "correct_route_equal_mse": 0.06825785749506312,
+  "swapped_route_equal_mse": 0.2617760486169436,
+  "windows": [
+    {
+      "route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "sample_id": "0c76d1395cabd6d6-000",
+      "swapped_donor": "10698617a6db3eb3-000",
+      "donor_route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "correct_mse": 0.06788375415737466,
+      "swapped_mse": 0.24381691083494048
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "sample_id": "0c76d1395cabd6d6-001",
+      "swapped_donor": "10698617a6db3eb3-001",
+      "donor_route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "correct_mse": 0.0736225806303143,
+      "swapped_mse": 0.24153812935622182
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "sample_id": "0c76d1395cabd6d6-002",
+      "swapped_donor": "10698617a6db3eb3-002",
+      "donor_route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "correct_mse": 0.08350509253973544,
+      "swapped_mse": 0.19931912712252564
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "sample_id": "0c76d1395cabd6d6-003",
+      "swapped_donor": "10698617a6db3eb3-003",
+      "donor_route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "correct_mse": 0.06186340544218736,
+      "swapped_mse": 0.1700875669440297
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "sample_id": "0c76d1395cabd6d6-004",
+      "swapped_donor": "10698617a6db3eb3-004",
+      "donor_route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "correct_mse": 0.052882479840932986,
+      "swapped_mse": 0.16296205791460544
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "sample_id": "0c76d1395cabd6d6-005",
+      "swapped_donor": "10698617a6db3eb3-005",
+      "donor_route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "correct_mse": 0.05409762960573515,
+      "swapped_mse": 0.16113129388629077
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "sample_id": "0c76d1395cabd6d6-006",
+      "swapped_donor": "10698617a6db3eb3-006",
+      "donor_route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "correct_mse": 0.05619483022574615,
+      "swapped_mse": 0.14775904883187146
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "sample_id": "0c76d1395cabd6d6-007",
+      "swapped_donor": "10698617a6db3eb3-007",
+      "donor_route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "correct_mse": 0.04972114114522077,
+      "swapped_mse": 0.15230547009349063
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "sample_id": "10698617a6db3eb3-000",
+      "swapped_donor": "1ec5ea56c3e47fb8-000",
+      "donor_route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "correct_mse": 0.1257801427462295,
+      "swapped_mse": 0.3804777919436314
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "sample_id": "10698617a6db3eb3-001",
+      "swapped_donor": "1ec5ea56c3e47fb8-001",
+      "donor_route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "correct_mse": 0.09404927421031976,
+      "swapped_mse": 0.28642265647723875
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "sample_id": "10698617a6db3eb3-002",
+      "swapped_donor": "1ec5ea56c3e47fb8-002",
+      "donor_route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "correct_mse": 0.05892429917460057,
+      "swapped_mse": 0.15489140686590405
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "sample_id": "10698617a6db3eb3-003",
+      "swapped_donor": "1ec5ea56c3e47fb8-003",
+      "donor_route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "correct_mse": 0.06794063194528603,
+      "swapped_mse": 0.17314815785035553
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "sample_id": "10698617a6db3eb3-004",
+      "swapped_donor": "1ec5ea56c3e47fb8-004",
+      "donor_route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "correct_mse": 0.06415829605811925,
+      "swapped_mse": 0.13758029625075305
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "sample_id": "10698617a6db3eb3-005",
+      "swapped_donor": "1ec5ea56c3e47fb8-005",
+      "donor_route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "correct_mse": 0.06937145020421308,
+      "swapped_mse": 0.15497669560305835
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "sample_id": "10698617a6db3eb3-006",
+      "swapped_donor": "1ec5ea56c3e47fb8-006",
+      "donor_route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "correct_mse": 0.07254725389653015,
+      "swapped_mse": 0.13477222890576654
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-09-03--15-07-21",
+      "sample_id": "10698617a6db3eb3-007",
+      "swapped_donor": "1ec5ea56c3e47fb8-007",
+      "donor_route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "correct_mse": 0.06914907647723201,
+      "swapped_mse": 0.15536035906982837
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "sample_id": "1ec5ea56c3e47fb8-000",
+      "swapped_donor": "3a5215e011885ae8-000",
+      "donor_route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "correct_mse": 0.04957690212197454,
+      "swapped_mse": 0.3461063298513381
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "sample_id": "1ec5ea56c3e47fb8-001",
+      "swapped_donor": "3a5215e011885ae8-001",
+      "donor_route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "correct_mse": 0.06011937134541243,
+      "swapped_mse": 0.3598094398925589
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "sample_id": "1ec5ea56c3e47fb8-002",
+      "swapped_donor": "3a5215e011885ae8-002",
+      "donor_route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "correct_mse": 0.05869311758445953,
+      "swapped_mse": 0.359698676946013
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "sample_id": "1ec5ea56c3e47fb8-003",
+      "swapped_donor": "3a5215e011885ae8-003",
+      "donor_route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "correct_mse": 0.05331609836105928,
+      "swapped_mse": 0.29770983536021123
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "sample_id": "1ec5ea56c3e47fb8-004",
+      "swapped_donor": "3a5215e011885ae8-004",
+      "donor_route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "correct_mse": 0.05379284907266604,
+      "swapped_mse": 0.2630624004338206
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "sample_id": "1ec5ea56c3e47fb8-005",
+      "swapped_donor": "3a5215e011885ae8-005",
+      "donor_route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "correct_mse": 0.056138309237449065,
+      "swapped_mse": 0.34857588091157077
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "sample_id": "1ec5ea56c3e47fb8-006",
+      "swapped_donor": "3a5215e011885ae8-006",
+      "donor_route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "correct_mse": 0.04766894709718351,
+      "swapped_mse": 0.3155764883190647
+    },
+    {
+      "route": "99c94dc769b5d96e|2018-11-14--13-31-42",
+      "sample_id": "1ec5ea56c3e47fb8-007",
+      "swapped_donor": "3a5215e011885ae8-007",
+      "donor_route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "correct_mse": 0.04736797013592973,
+      "swapped_mse": 0.33237732854007196
+    },
+    {
+      "route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "sample_id": "3a5215e011885ae8-000",
+      "swapped_donor": "0c76d1395cabd6d6-000",
+      "donor_route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "correct_mse": 0.07120027539839133,
+      "swapped_mse": 0.290667110915756
+    },
+    {
+      "route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "sample_id": "3a5215e011885ae8-001",
+      "swapped_donor": "0c76d1395cabd6d6-001",
+      "donor_route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "correct_mse": 0.07509462714356993,
+      "swapped_mse": 0.3252263230818424
+    },
+    {
+      "route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "sample_id": "3a5215e011885ae8-002",
+      "swapped_donor": "0c76d1395cabd6d6-002",
+      "donor_route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "correct_mse": 0.07383120147110199,
+      "swapped_mse": 0.28093686834133746
+    },
+    {
+      "route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "sample_id": "3a5215e011885ae8-003",
+      "swapped_donor": "0c76d1395cabd6d6-003",
+      "donor_route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "correct_mse": 0.08576010598714648,
+      "swapped_mse": 0.406181306162847
+    },
+    {
+      "route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "sample_id": "3a5215e011885ae8-004",
+      "swapped_donor": "0c76d1395cabd6d6-004",
+      "donor_route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "correct_mse": 0.07314886897178548,
+      "swapped_mse": 0.27593068281441313
+    },
+    {
+      "route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "sample_id": "3a5215e011885ae8-005",
+      "swapped_donor": "0c76d1395cabd6d6-005",
+      "donor_route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "correct_mse": 0.07861757166666827,
+      "swapped_mse": 0.3543603715421015
+    },
+    {
+      "route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "sample_id": "3a5215e011885ae8-006",
+      "swapped_donor": "0c76d1395cabd6d6-006",
+      "donor_route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "correct_mse": 0.07394954053588372,
+      "swapped_mse": 0.3733098122687255
+    },
+    {
+      "route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "sample_id": "3a5215e011885ae8-007",
+      "swapped_donor": "0c76d1395cabd6d6-007",
+      "donor_route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "correct_mse": 0.10428434541156119,
+      "swapped_mse": 0.390755502410012
+    }
+  ],
+  "source_sha256": "c2e8d13c2c46463ca51a49404a22e0a681348c1e12ed62966e9d709a8fff7370",
+  "trained_mapper_sha256": "72c318ce86b00e60b43cb5311923683ea2b9dfbfad9d1fc80936899125cdf78b"
+}

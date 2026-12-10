@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>左右摇镜与环绕 · 61 帧实测</title>
+<style>
+:root{--ink:#102c38;--gray:#49646e;--bg:#edf3f3;--paper:#fff;--line:#d9e4e5;--sea:#006f68;--blue:#4768b0;--rust:#a83d24;--shadow:0 4px 20px #123b4807}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.64 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main{max-width:1340px;margin:auto;padding:18px clamp(12px,3.7vw,54px) 42px}
+nav,.lineup,.tags,.tools,.picker{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+nav{justify-content:space-between;font-size:14px;padding:3px 0 17px}
+.brand{font-weight:780;letter-spacing:1.7px;color:var(--sea)}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:.22em}
+button,select,.pill{background:#fff;border:1px solid #b9ced0;border-radius:8px;padding:8px 12px;color:var(--ink);font:inherit;cursor:pointer;line-height:1.4}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d9a21c;outline-offset:3px}
+button:hover,select:hover{border-color:var(--sea)}
+header{padding:23px 27px;border-radius:16px 16px 0 0;background:#122f3b;color:#f6fafb}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(25px,3vw,39px);letter-spacing:-.02em;line-height:1.28;margin:8px 0}
+h2{font-size:23px;line-height:1.44;margin:0 0 9px}
+h3{font-size:16px;margin:16px 0 8px}
+p+p{margin-top:8px}
+header p{color:#cde3e5}
+section,.section{border:1px solid var(--line);background:white;box-shadow:var(--shadow);border-radius:14px;margin:18px 0;padding:22px 24px}
+small,.caption,figcaption,.minor{font-size:14px;color:var(--gray);line-height:1.62}
+figcaption,.caption{margin-top:10px}
+section>.minor{margin:4px 0 10px}
+#scope{font-size:13px;color:#9be3da;letter-spacing:1px}
+#highlights{display:grid;grid-template-columns:repeat(4,1fr);background:white;border-radius:0 0 16px 16px;overflow:hidden}
+#highlights div{padding:16px 24px;border:1px solid #e3eaea;border-top:0}
+#highlights b{display:block;font-size:26px;line-height:1.4;font-weight:750}
+#highlights span{font-size:13px;color:var(--gray)}
+#highlights small{display:block;font-size:12px}
+.lineup{justify-content:space-between}
+#cases{gap:6px}
+.picker button,.picker select,#zoom{font-size:14px}
+button[aria-pressed="true"],#play{background:var(--sea);border-color:var(--sea);color:white}
+#arm{font-weight:650;padding:8px 26px 8px 11px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.clip{background:#0c1d24;color:white;border-radius:10px;overflow:hidden;min-width:0}
+.clip label{padding:9px 13px;display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:14px}
+.clip small{color:#c7dbdd;font-size:13px}
+.clip b:before,.legend span:before{content:"";display:inline-block;vertical-align:middle;width:10px;height:10px;background:var(--swatch,#5ed5bf);border-radius:3px;margin-right:7px}
+canvas{width:100%;display:block;aspect-ratio:7/4}
+#bench{padding-top:19px}
+#meta{padding:9px 0 12px}
+#play{min-width:72px}
+.tools{padding:13px 0 2px;font-size:14px}
+.tools button{font-size:14px;min-width:36px;padding:8px 10px}
+input[type="range"]{flex:1 1 150px;accent-color:var(--sea);margin:0;min-width:0}
+#stamp{min-width:112px;font-weight:700;text-align:center;white-space:nowrap}
+#frameInfo{background:#f1f6f6;border-radius:7px;padding:10px 13px;margin-top:10px;display:flex;gap:8px 25px;flex-wrap:wrap;font-size:14px}
+#frameInfo b{color:var(--sea)}
+.shotlinks{font-size:14px;padding-top:10px}
+#player{width:100%;display:block;max-height:75vh;margin-top:8px;background:#0c1d24;border-radius:10px}
+#player[hidden]{display:none}
+#plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+#plots figure{background:#f7fafa;padding:12px 14px;border-radius:9px;border:1px solid #e2ebec}
+#plots h3{margin:0}#plots figcaption{margin-top:0}
+#plots svg{display:block;width:100%;cursor:crosshair;overflow:visible}
+svg text{font:13px system-ui;fill:var(--gray)}
+svg path.line{stroke-width:2;stroke-linecap:round;fill:none;vector-effect:non-scaling-stroke}
+svg .cursor{stroke:#a9442b;stroke-dasharray:4 3}
+.legend{font-size:14px;display:flex;gap:16px}
+.section-no{font-size:13px;color:var(--sea);font-weight:750;margin:0 0 4px;letter-spacing:1px}
+.scroll{overflow:auto;margin:11px 0 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:separate;border-spacing:0;text-align:right;white-space:nowrap;width:100%;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:#eef4f4;font-weight:650;font-size:13px}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff;box-shadow:1px 0 #e4eaea}
+th:first-child{background:#eef4f4}
+tr:last-child td{border-bottom:0}
+tr.selected td{background:#e6f5ef}
+tbody tr:hover td{background:#f3f7f8}
+table button{padding:0;border:none;text-decoration:underline;text-underline-offset:3px;background:transparent;font-size:14px;color:var(--sea)}
+#quality button{font-weight:700}
+.good{color:#006d52}.bad{color:#aa3820}.na{color:#6c6060}
+.status{font-weight:700;display:inline-block;border-radius:5px;font-size:13px;padding:2px 6px;background:#f0f3f2}
+.status.bad{background:#fbece6}.status.good{background:#e4f5e9}
+.gates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0}
+.gates div{border-radius:9px;padding:10px 12px;background:#f6f8fa;border-top:3px solid #87999e}
+.gates div.bad{border-color:#c6664a}.gates div.good{border-color:#309b85}
+.gates div b,.gates div span{display:block}
+.gates div b{font-size:15px}.gates div span{font-size:14px;color:#223b48}
+details{margin:14px 0 0}summary{cursor:pointer;font-weight:670;color:var(--sea)}
+#conclusion{font-size:16px;line-height:1.65}
+#extra{padding:13px 17px;border-left:4px solid var(--sea);background:#eff7f4;margin-top:13px}
+footer{color:var(--gray);font-size:14px}
+@media(max-width:850px){.gates{grid-template-columns:repeat(3,minmax(0,1fr))}#highlights{grid-template-columns:repeat(2,1fr)}#plots{grid-template-columns:1fr}section{padding:16px}}
+@media(max-width:600px){header{padding:18px 14px}main{padding:12px 9px 28px}body{font-size:15px}h2{font-size:20px}#highlights div{padding:11px 14px}#highlights b{font-size:22px}.pair{gap:6px}.clip label{padding:6px 5px;font-size:12px}.clip small{font-size:11px}.clip b:before{width:7px;height:7px;margin-right:4px}.tools{gap:6px}input[type="range"]{order:6;flex-basis:100%;height:28px}#stamp{min-width:92px}.gates{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.gates div{padding:9px}#frameInfo{gap:4px 15px}#plots figure{padding:10px}section{padding:14px 10px}#cases button{padding:7px 8px;font-size:13px}nav{padding:4px 6px 12px}.tags{gap:9px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span class="brand">V2　/　长镜头实验</span><div class="tags"><a href="#bench">同帧对照</a><a href="#criteria">验收</a><a href="#timing">耗时</a><a href="http://127.0.0.1:8782/" target="_blank" rel="noopener">打开在线实验 ↗</a></div></nav>
+<header><div id="scope"></div><h1 id="headline"></h1><p id="conclusion"></p></header>
+<div id="highlights"></div>
+<section id="bench">
+  <div class="section-no">01　同一时刻 · 同一请求机位</div>
+  <div class="lineup"><h2>把原版和改动放在一起看</h2><div class="picker" id="cases"></div></div>
+  <div class="lineup">
+    <label class="picker">右侧版本 <select id="arm"></select></label>
+    <button id="zoom" aria-pressed="false">放大新露出侧</button>
+  </div>
+  <p id="meta" class="minor"></p>
+  <figure>
+    <div class="pair">
+      <div class="clip"><label><b style="--swatch:#98b5f6">原版</b><small id="leftLabel"></small></label><canvas id="left" width="448" height="256" aria-label="原版同一帧"></canvas></div>
+      <div class="clip"><label><b id="rightName"></b><small id="rightLabel"></small></label><canvas id="right" width="448" height="256" aria-label="所选版本同一帧"></canvas></div>
+    </div>
+    <div class="tools"><button id="play">播放</button><button id="prev" aria-label="前一帧">←</button><button id="next" aria-label="后一帧">→</button><input id="time" type="range" min="0" max="60" value="30" step="1" aria-label="选定帧"><output id="stamp"></output></div>
+    <div id="frameInfo" aria-live="polite"></div>
+    <figcaption>图 1　观察车灯、护栏和路面标线是否连续移动。两侧都从原始无损输出取同一帧。放大只改变查看范围。第 0 帧是当前画面重建。</figcaption>
+  </figure>
+  <div class="tags shotlinks"><button id="movie">看五版同步视频</button><a id="comp">打开六格视频 ↗</a><a id="origVideo">原版视频</a><a id="newVideo">所选版本视频</a><a id="trace">本次推理记录</a></div>
+  <figure id="movieBox" hidden><video id="player" controls muted playsinline preload="none"></video><figcaption>图 2　左上角固定显示原版首帧。其他五格按相同时间播放。视频使用有损压缩，评分只使用上方的无损原件。</figcaption></figure>
+</section>
+<section id="criteria">
+  <div class="section-no">02　按案例验收</div>
+  <div class="lineup"><h2 id="gateTitle"></h2><span id="gateState"></span></div>
+  <p class="minor">每格先列原版，再列所选版本。四舍五入仅用于显示。每项需要 60 对有效帧。任一项不合格或缺测，本案例就不通过。</p>
+  <div class="gates" id="gates"></div>
+  <p class="minor">图像对齐后，两版共同有效区域的颜色误差不能增大。保留原版至少 90% 的运动幅度。有效覆盖率最多下降 2 个百分点。跟踪形变和新区域误差均不能增大。</p>
+  <div class="scroll"><table><thead><tr><th>全部优化 · 场景</th><th>对齐误差</th><th>运动幅度</th><th>有效覆盖</th><th>跟踪形变</th><th>新区域误差</th><th>结论</th></tr></thead><tbody id="matrix"></tbody></table></div>
+  <p class="caption">表 1　选取一行可回到该场景。“缺测”表示该项至少有一对帧缺失，不能按其余帧推断通过。</p>
+</section>
+<section>
+  <div class="section-no">03　误差随时间变化</div>
+  <div class="lineup"><h2 id="chartTitle"></h2><div class="legend"><span style="--swatch:var(--blue)">原版</span><span style="--swatch:var(--sea)" id="legend"></span></div></div>
+  <p class="minor">每个点对应相邻两帧，横轴为后一帧的时间。点击曲线可查看同一时刻的画面。空白表示缺测。</p>
+  <div id="plots"></div>
+</section>
+<section>
+  <div class="section-no">04　五组画质</div>
+  <h2 id="qualityTitle"></h2>
+  <p class="minor">光流是像素在两帧之间的位移。前后各跟踪一次，只保留能回到原位附近的像素。对齐误差越小，说明画面经运动补偿后变化越小。画面不动也会降低它。</p>
+  <div class="scroll"><table><thead><tr><th>版本</th><th>对齐 · 色阶<br>原版 → 该版</th><th>共同有效</th><th>位移<br>像素/帧</th><th>有效覆盖</th><th>形变<br>像素 · 对数</th><th>新区域 · 色阶<br>原版 → 该版</th><th>新区域<br>有效对数</th><th>判定</th></tr></thead><tbody id="quality"></tbody></table></div>
+  <p class="caption">表 2　对齐及新区域误差均在每版与原版共同有效的像素上比较。不同版本对应的原版数值可能不同。颜色通道范围为 0 至 255。各项先按帧计算，再对有效帧对等权平均。</p>
+  <h3>运动方向、细节与重影风险</h3>
+  <div class="scroll"><table><thead><tr><th>版本</th><th>往返误差<br>像素</th><th>角点同向<br>比例 · 对数</th><th>纯转动残差<br>像素</th><th>边缘错位</th><th>梯度<br>全图 / 新区域</th><th>周期纹理<br>全图 / 新区域</th><th>流场折叠</th><th>新区域<br>共同有效</th></tr></thead><tbody id="detail"></tbody></table></div>
+  <p class="caption">表 3　角点跟踪独立于稠密光流。形变是角点偏离拟合平面变换的距离。纯转动残差另查请求转角。环绕时相机平移会带来视差，不能仅凭角点方向判定相机走错。</p>
+  <p class="caption">边缘错位和梯度的单位为色阶/像素。梯度降低可能表示变模糊，噪声也会提高梯度。16 像素周期纹理用色阶表示，数值较大可能有点阵。流场折叠指光流映射翻转方向的像素比例。以上都不能直接证明重影或几何错误。</p>
+</section>
+<section id="timing">
+  <div class="section-no">05　从输入到文件</div>
+  <div class="lineup"><h2>生成 61 帧需要多久</h2><select id="timeMode" aria-label="耗时统计范围"><option value="median">全部案例中位数</option><option value="case">当前案例</option></select></div>
+  <p class="minor" id="timingInfo"></p>
+  <div class="scroll"><table><thead><tr><th>版本</th><th>内部帧</th><th>输入与起点</th><th>条件准备</th><th>去噪与缓存</th><th>Wan 解码</th><th>取帧与保存</th><th>总计 · 秒</th><th>显存峰值<br>GiB</th></tr></thead><tbody id="performance"></tbody></table></div>
+  <p class="caption">表 4　各项以秒计。总计包含无损数组落盘。密集版额外保存 121 张内部画面。各阶段的中位数相加不一定等于总计的中位数。显存统计取 PyTorch 分配峰值。未计视频编码、网络和浏览器显示。</p>
+  <h3>线上发布另计</h3><div id="online"></div>
+</section>
+<section>
+  <div class="section-no">06　证据与边界</div>
+  <h2>干净的历史块怎样参与下一轮</h2>
+  <p>一个块包含相邻的压缩帧。KV 缓存存放已完成画面的注意力信息，供后续块读取。零噪声时刻记作 t=0。原版已有零噪声写入，但延后提交，部分已完成块还带着非零时刻参与计算。修复版立即提交，后续前向计算只处理活动块。</p>
+  <div class="scroll"><table><thead><tr><th>当前案例</th><th>内部帧</th><th>非零历史<br>块次</th><th>零噪声提交<br>块</th><th>速度修正<br>块次</th><th>模型前向<br>次</th></tr></thead><tbody id="cache"></tbody></table></div>
+  <p class="caption">表 5　“非零历史”按每轮出现的已完成块累计。每个全局块的第二步只引用自己的上一步原始速度。修正系数为 0.4，步长比最多为 1.5。</p>
+  <p id="extra"></p>
+  <details open><summary>样本、计算方法与限制</summary>
+    <p id="sources" class="caption"></p>
+    <p class="caption">每组共 61 帧，首尾时刻相距 6 秒。按每秒 10 帧播放，含最后一帧显示时间共 6.1 秒。密集版本在内部生成 121 帧。历史条件和跨帧细节覆盖全部目标时刻。Wan 完成全序列解码后，统一保留第 0、2、4 至 120 帧。没有缩小镜头角度，也没有给画面加锐化。</p>
+    <p class="caption">双向光流使用 OpenCV DIS。反查后的位置必须在图内。再回到当前帧的误差上限为 1 像素加位移的 5%。运动幅度是有效像素位移长度的中位数，再取各帧平均。每对至少 12 个有效角点，且平面变换至少有 8 个内点才计算形变。</p>
+    <p class="caption">新区域按当前像素方向反投到原画幅外确定。摇镜时相机中心固定。环绕时只能近似无穷远背景，无法标出所有物体遮挡。没有独立的虚拟机位实拍。不能据此验证新露出物体的真实身份和位置。</p>
+  </details>
+  <div class="tags shotlinks"><a href="PLAN.md">预先约定</a><a href="quality.json">逐帧指标</a><a href="report-data.json">验收与来源</a><a href="videos.json">视频清单</a><a href="environment.json">设备与权重</a><a href="warmup/result.json">上游等值检查</a></div>
+</section>
+<footer>本地离线工程实验　·　V2 长镜头原版沿用上游异步调度。<a href="http://127.0.0.1:8781/#camera" target="_blank" rel="noopener">8781 仍提供八帧版本</a>。</footer>
+</main>
+<script>
+'use strict';
+const data=__DATA__, $=s=>document.getElementById(s), cases=Object.keys(data.cases), names=Object.keys(data.labels), alt=names.slice(1), N=cases.length;
+let key=cases[0], arm='all', frame=30, zoom=false, raf=0, loadId=0, pair=[];
+const current=()=>data.cases[key], version=(a=arm)=>current().methods[a], base=()=>version('original');
+const fmt=(n,d=2)=>n==null?'未测':n.toFixed(d), pct=(n,d=1)=>n==null?'未测':fmt(n*100,d)+'%', value=(n,u,d=2)=>n==null?'未测':fmt(n,d)+u;
+const label=a=>data.labels[a], progress=v=>v==null?'缺测':v?'通过':'未通过', state=v=>v==null?'na':v?'good':'bad', tag=v=>'<span class="status '+state(v)+'">'+progress(v)+'</span>';
+function cells(items,active=false){return '<tr class="'+(active?'selected':'')+'">'+items.map(v=>'<td>'+v+'</td>').join('')+'</tr>'}
+function choose(a){return a==='original'?label(a):'<button data-arm="'+a+'">'+label(a)+'</button>'}
+const summary=data.aggregate, totalTime=a=>summary[a].times.total;
+const count=(a,k)=>cases.filter(c=>data.cases[c].methods[a].gate.tests[k]===true).length;
+const nPass=summary.all.passed, reduced=count('all','warp'), keepMotion=count('all','motion');
+$('scope').textContent=(data.partial?'子集预览 · 尚未完成全部案例　':'')+'V2   /   61 帧   /   448 × 256 像素   /   '+N+' 个案例 × 5 版';
+$('headline').textContent=data.partial?'已完成案例预览':data.gate_passed?'全部优化通过四组工程检查':'全部优化未通过验收，保留实验入口';
+$('conclusion').textContent='全部优化在 '+reduced+' 个案例的共同区域降低或保持了对齐误差。'+keepMotion+' 个案例至少保留九成运动幅度。原版生成 61 帧耗时中位数为 '+fmt(totalTime('original'))+' 秒，全部优化为 '+fmt(totalTime('all'))+' 秒。';
+$('highlights').innerHTML=[
+ ['全部优化 · 通过',nPass+' / '+N+' 案例','五项都须满足'],
+ ['只修缓存',fmt(totalTime('cache'))+' 秒','相对原版 '+(totalTime('cache')<totalTime('original')?'节省 ':'增加 ')+pct(Math.abs(1-totalTime('cache')/totalTime('original')))],
+ ['全部优化',fmt(totalTime('all')/totalTime('original'))+' 倍','整段耗时相对原版'],
+ ['实测规模',N*5*60+' 对','相邻帧 · 不等于独立行程']
+].map(([a,b,c])=>'<div><span>'+a+'</span><b>'+b+'</b><small>'+c+'</small></div>').join('');
+$('cases').innerHTML=cases.map(c=>'<button data-case="'+c+'">'+data.cases[c].label+'</button>').join('');
+$('arm').innerHTML=alt.map(a=>'<option value="'+a+'">'+label(a)+'</option>').join('');
+$('sources').textContent=Object.values(data.sample).filter(x=>cases.some(c=>c.startsWith(x.key==='tr2'?'day-':'night-'))).map(s=>s.dataset+' 的 '+s.key+'，'+s.day+'，截止原帧 '+s.anchor).join('。')+'。每次使用截止画面和之前 15 帧。样本曾参与开发或训练。相同输入的两条相机路径不能算成两条独立行程。';
+$('extra').textContent='白天左摇预热时，原版与上游 MiniWorld 的输出压缩特征逐值相同。所有版本固定随机种子 17、条件引导强度 CFG 为 1 和每块两次去噪。相邻块错开一步。程序已核对相同相机位置、焦距、输入特征和共同时刻的初始噪声。';
+if(data.online.length){
+ const cn={day:'白天',night:'夜间',nusc:'nuScenes',nuscenes:'nuScenes',fast:'快速',fine:'细致',dense:'密集视角',pan_left:'左摇',pan_right:'右摇',orbit_left:'左环绕',orbit_right:'右环绕'};
+ $('online').innerHTML='<div class="scroll"><table><thead><tr><th>来源与路径</th><th>模式</th><th>排队</th><th>推理</th><th>视频编码</th><th>请求到发布 · 秒</th></tr></thead><tbody>'+data.online.map(r=>cells([cn[r.source]+' · '+cn[r.trajectory],cn[r.mode],fmt(r.queue),fmt(r.inference),fmt(r.encode),fmt(r.total)])).join('')+'</tbody></table></div><p class="caption">仅统计生成报告时已发布的内置样本，每行一次。单位为秒。总计还包括轮询和交接时间。没有计入浏览器显示。多来源同一任务的后续输入会等待前一个输入完成。</p>';
+}else $('online').innerHTML='<p class="minor">本页不包含在线排队、编码和发布记录。请在 8782 的任务结果核对实际等待时间。</p>';
+$('online').insertAdjacentHTML('beforeend','<p class="minor">快速模式只修缓存。细致模式同时修缓存和速度，仍生成 61 帧。密集视角模式采用全部优化。单独速度修正和单独密集视角是拆分对照。</p>');
+function stop(){cancelAnimationFrame(raf);raf=0;$('play').textContent='播放'}
+function setFrame(n){
+ frame=Math.max(0,Math.min(60,n));$('time').value=frame;$('stamp').textContent='帧 '+String(frame).padStart(2,'0')+' / 60　+'+fmt(frame/10,1)+' 秒';
+ if(!window.shotReady)return;
+ const orbit=current().trajectory.startsWith('orbit'), right=current().trajectory.endsWith('right')!==orbit;
+ const width=zoom?224:448,height=zoom?128:256;
+ for(let j=0;j<2;j++){
+  const ctx=$(j?'right':'left').getContext('2d');ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(pair[j],frame%8*448+(zoom&&right?224:0),Math.floor(frame/8)*256+(zoom?64:0),width,height,0,0,448,256);
+ }
+ const deg=(orbit?1:.5)*frame, s=frame?version().rows[frame-1]:null;
+ const items=[['请求'+(orbit?'环绕':'转角'),fmt(deg,1)+'°'],['内部帧号','原版 '+frame+' · 当前 '+(version().internal===121?frame*2:frame)]];
+ if(s) items.push(['共同区误差',fmt(s.baseline_common_warp_mae)+' → '+fmt(s.common_warp_mae)],['新方向面积',pct(s.new_fraction)]);
+ else items.push(['当前帧','无前一帧可配对']);
+ $('frameInfo').innerHTML=items.map(([k,v])=>'<span>'+k+'　<b>'+v+'</b></span>').join('');
+ for(const c of document.querySelectorAll('.cursor')){const x=47+frame/60*453;c.setAttribute('x1',x);c.setAttribute('x2',x)}
+}
+function plots(){
+ const a=version(),ref=base(), c=current();$('chartTitle').textContent=c.label+' · 60 对相邻帧';$('legend').textContent=label(arm);
+ const specs=[
+ ['共同区域对齐误差 · 色阶','common_warp_mae','baseline_common_warp_mae','图 3　看峰值是否降低。两条线取两版都能可靠跟踪的同一批像素。'],
+ ['实际运动幅度 · 像素/帧','motion_px',null,'图 4　若画面几乎不动，应对照转角和细节，再判断误差下降是否有用。'],
+ ['新方向对齐误差 · 色阶','common_new_warp_mae','baseline_common_new_warp_mae','图 5　看新出现的画面是否闪动。环绕时这里近似远处背景方向。'],
+ ['角点跟踪形变 · 像素','lk_nonrigid_px',null,'图 6　看角点移动能否符合一张平面的变换。近远视差也会提高残差。']
+ ];
+ $('plots').innerHTML=specs.map(([title,f,b,cap])=>{
+    const lines=[(b?a:ref).rows.map(x=>x[b||f]),a.rows.map(x=>x[f])];
+    const max=Math.max(.01,...lines.flat().filter(x=>x!=null))*1.06;
+    let src='';
+    for(let i=0;i<=3;i++){
+      let y=161-i*47;
+      src+='<line x1="47" x2="500" y1="'+y+'" y2="'+y+'" stroke="#d6e1e2"/><text x="40" y="'+(y+4)+'" text-anchor="end">'+fmt(max*i/3,max<2?2:1)+'</text>';
+    }
+    for(let i=0;i<=6;i++)src+='<text x="'+(47+i*453/6)+'" y="182" text-anchor="middle">'+i+' 秒</text>';
+    for(let i=0;i<2;i++){
+      let last=false,d='',dots='',color=i?'#007d72':'#526db0';
+      lines[i].forEach((v,t)=>{
+        if(v==null){last=false;return}
+        const x=(47+(t+1)*453/60).toFixed(2),y=(161-v/max*141).toFixed(2);
+        d+=(last?'L':'M')+x+','+y+' ';last=true;
+        dots+='<circle cx="'+x+'" cy="'+y+'" r="1.5" fill="'+color+'"><title>+'+fmt((t+1)/10,1)+' 秒 · '+(i?label(arm):'原版')+' '+fmt(v,3)+'</title></circle>';
+      });
+      src+='<path class="line" stroke="'+color+'" d="'+d+'"/>'+dots;
+    }
+    return '<figure><h3>'+title+'</h3><svg viewBox="0 0 520 191" role="img" aria-label="'+title+'">'+src+'<line y1="15" y2="161" class="cursor"/></svg><figcaption>'+cap+'</figcaption></figure>'
+ }).join('');
+}
+function performanceTable(){
+ const ag=$('timeMode').value==='median', d=ag?summary:current().methods, env=data.environment;
+ $('timingInfo').textContent=(ag?'每版 '+N+' 次，逐案例运行一次。各列取中位数，显存取最大值。':current().label+'，每版实测一次。')+'设备为 '+env.device+'，CUDA '+env.cuda+'。首次加载 '+fmt(data.load)+' 秒，预热 '+fmt(data.warm)+' 秒，均另列。';
+ $('performance').innerHTML=names.map(a=>cells([choose(a),version(a).internal,...['input_depth_start','conditioning','sampler','wan','select_and_save','total'].map(k=>fmt(d[a].times[k])),fmt(d[a].peak)],a===arm)).join('');
+}
+function tables(){
+ const curr=current(), v=version(), s=v.summary, b=base().summary, axes=Object.keys(data.axes);
+ $('gateTitle').textContent=curr.label+' · '+label(arm);$('gateState').innerHTML=tag(v.gate.pass);
+ const pairs=[[s.baseline_common_warp_mae,s.common_warp_mae],[b.motion_px,s.motion_px],[b.coverage,s.coverage],[b.lk_nonrigid_px,s.lk_nonrigid_px],[s.baseline_common_new_warp_mae,s.common_new_warp_mae]];
+ $('gates').innerHTML=axes.map((k,i)=>{
+   const ok=v.gate.tests[k];const unit=['色阶','像素/帧','比例','像素','色阶'][i];
+   return '<div class="'+state(ok)+'"><b>'+data.axes[k]+' · '+progress(ok)+'</b><span>'+pairs[i].map(a=>i===2?pct(a):fmt(a)).join(' → ')+'</span><small>'+unit+'</small></div>'
+ }).join('');
+ $('matrix').innerHTML=cases.map(k=>{const g=data.cases[k].methods.all.gate;
+  return cells(['<button data-go="'+k+'">'+data.cases[k].label+'</button>',...axes.map(x=>tag(g.tests[x])),tag(g.pass)],k===key)}).join('');
+ $('qualityTitle').textContent=curr.label+' · 配对结果';
+ for(const id of ['quality','detail','cache'])$(id).innerHTML=names.map(n=>{
+   const m=version(n),q=m.summary,t=m.valid, col=choose(n);
+   if(id==='cache')return cells([col,m.internal,m.stale,m.commits,m.corrected,m.calls],n===arm);
+   if(id==='detail')return cells([col,fmt(q.fb_px),pct(q.lk_same_direction)+' · '+t.lk_same_direction,fmt(q.lk_rotation_px),fmt(q.edge_warp_mae),fmt(q.gradient)+' / '+fmt(q.new_gradient),fmt(q.grid,3)+' / '+fmt(q.new_grid,3),pct(q.fold_rate,3),pct(q.common_new_coverage)],n===arm);
+   return cells([col,fmt(q.baseline_common_warp_mae)+' → '+fmt(q.common_warp_mae),pct(q.common_coverage),fmt(q.motion_px),pct(q.coverage),fmt(q.lk_nonrigid_px)+' · '+t.lk_nonrigid_px,fmt(q.baseline_common_new_warp_mae)+' → '+fmt(q.common_new_warp_mae),t.common_new_warp_mae,n==='original'?'对照':tag(m.gate.pass)],n===arm)
+ }).join('');
+ performanceTable();
+}
+function closeVideo(){
+ const x=$('player');if(x.hasAttribute('src')){x.pause();x.removeAttribute('src');x.load()}
+ $('movieBox').hidden=true;$('movie').textContent='看五版同步视频';
+}
+async function render(){
+ const id=++loadId; stop();closeVideo();window.shotReady=false;pair=[];
+ const ctx=current(), meta=data.sample[ctx.source],v=version();
+ $('play').disabled=true;$('arm').value=arm;
+ for(const el of document.querySelectorAll('[data-case]'))el.setAttribute('aria-pressed',el.dataset.case===key);
+ for(const side of ['left','right'])$(side).getContext('2d').clearRect(0,0,448,256);
+ $('meta').textContent=meta.dataset+' · '+meta.day+' · '+meta.key+' · 截止原帧 '+meta.anchor+' · 焦距 '+fmt(ctx.fx,1)+' 像素 · '+(ctx.trajectory.startsWith('orbit')?'环绕 60°':'摇镜 30°');
+ $('leftLabel').textContent='61 帧';$('rightName').textContent=label(arm);$('rightLabel').textContent=v.internal===121?'121 → 61 帧':'61 帧';
+ $('frameInfo').textContent='正在读取无损原件…';$('origVideo').href=key+'/original/video.mp4';$('newVideo').href=key+'/'+arm+'/video.mp4';
+ $('comp').href=key+'/compare.mp4';$('trace').href=key+'/'+arm+'/result.json';tables();plots();
+ const names=['original',arm].map(a=>'report-assets/'+key+'-'+a+'.png');
+ const loadImage=src=>new Promise((ok,fail)=>{
+   const image=new Image();
+   image.onload=()=>ok(image);
+   image.onerror=()=>fail(new Error(src));
+   image.src=src;
+ });
+ try{
+  const pictures=await Promise.all(names.map(loadImage));
+  if(id!==loadId)return;
+  pair=pictures;window.shotReady=true;$('play').disabled=false;setFrame(frame)
+ }catch(e){if(id===loadId)$('frameInfo').textContent='读取失败。请将 report-assets 与报告保存在同一目录。'}
+}
+$('arm').onchange=e=>{arm=e.target.value;render()};
+$('timeMode').onchange=performanceTable;
+$('time').oninput=e=>{stop();setFrame(+e.target.value)};
+$('next').onclick=()=>{stop();setFrame(frame+1)};
+$('prev').onclick=()=>{stop();setFrame(frame-1)};
+$('zoom').onclick=()=>{zoom=!zoom;$('zoom').setAttribute('aria-pressed',String(zoom));$('zoom').textContent=zoom?'查看完整画幅':'放大新露出侧';setFrame(frame)};
+$('movie').onclick=()=>{
+ if(!$('movieBox').hidden){closeVideo();return}stop();$('movieBox').hidden=false;$('movie').textContent='收起视频';$('player').src=$('comp').href
+};
+$('play').onclick=()=>{
+ if(raf){stop();return}
+ closeVideo();if(frame===60)setFrame(0);$('play').textContent='暂停';let last=performance.now();
+ const tick=t=>{if(t-last>=100){setFrame(frame+1);last=Math.max(t-90,last+100)}if(frame===60){stop();return}raf=requestAnimationFrame(tick)};
+ raf=requestAnimationFrame(tick)
+};
+document.addEventListener('click',e=>{
+ const u=e.target.closest('button');
+ if(u?.dataset.case){key=u.dataset.case;render()}
+ if(u?.dataset.go||u?.dataset.arm){if(u.dataset.go){key=u.dataset.go;arm='all'}else arm=u.dataset.arm;render();$('bench').scrollIntoView()}
+ const svg=e.target.closest('#plots svg');
+ if(svg){const r=svg.getBoundingClientRect();stop();setFrame(Math.round(((e.clientX-r.left)/r.width*520-47)/453*60));$('bench').scrollIntoView()}
+});
+render();
+</script>
+</body>
+</html>
