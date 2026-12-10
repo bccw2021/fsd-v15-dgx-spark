@@ -1,0 +1,68 @@
+# 版本管理
+
+本仓库同时存在多条版本线。每条线的代码、文档、权重、数据和实验证据位置不同，但**目录不按版本物理拆分**——原因见第二节。版本归属以 `versions/registry.json` 为准，校验命令：
+
+```
+python3 -B scripts/check_versions.py
+```
+
+## 一、版本总表
+
+| 版本 | 代码 | 文档 | 权重 | 数据 | 证据 | 状态 |
+|---|---|---|---|---|---|---|
+| **V1** | `V1/code` `V1/configs` | `V1/docs` `docs/Depth-Pro-2-*.html` `docs/NavDP-适配.md` | `V1/weights` | `V1/data` | `V1/manifests` `V1/SHA256SUMS` `V1/evaluation` | 已封存，`sha256sum -c` 可复算 |
+| **MiniWorld 支线** | `scripts/miniworld_*.py` | `docs/miniworld-*.md` `docs/DepthPro2-UVE与MiniWorld结构详解.html` | `weights/miniworld` `weights/dinov3-vitl16` | 独立测试缓存 | `runs/miniworld-*`（7 个） | 已封存，被 V2 在线链路取代 |
+| **V2** | `V2/` `V2/atlas_views/` | `V2/README.md` `docs/V2-*.md` `docs/V2-网络结构详解.html` | `weights/miniworld` `weights/dinov3-vitl16` `weights/navdp` `Depth Pro 2/models` | `data/` `samples/` | `V2/SHA256SUMS` `runs/v2-*`（40 个） | 在线运行中，`atlas_views` 为当前路径 |
+| **共用** | `scripts/` `tests/` | `AGENTS.md` `README.md` `docs/DGX-SPARK.md` `docs/资料来源.md` `docs/FSD-V15-技术架构图解.html` | — | `data/README.md` | — | 随仓库维护 |
+
+`V1/` 是自包含目录，`V2/` 只含代码。这个不对称是历史形成的，不是设计。
+
+## 二、为什么不把目录按版本拆开
+
+四个实测约束，任何一条都足以否掉物理搬迁：
+
+1. **`runs/` 有 624 GB、65 个条目，且完全未纳入版本控制**（`git ls-files runs` 返回 0，`.gitignore` 里是 `/runs/`）。有 186 个 `.py`／`.sh`／`.json` 文件硬编码了 `runs/...` 路径，单是 `runs/comma-full-20261202` 就出现 3,992 次。移动即断链。
+2. **`scripts/` 是扁平导入命名空间**，有 182 处同级导入（`import miniworld_runtime` 一类），`miniworld_runtime` 单独被 64 个文件导入。改成 `scripts/v2/` 会让全部导入失效。
+3. **文档路径被硬编码**。`AGENTS.md` 写着"进入本目录后先读 `docs/DGX-SPARK.md`"；`scripts/build_miniworld_online_evidence.py:121` 的清单里写死了 `docs/DGX-SPARK.md`、`docs/资料来源.md`、`docs/FSD-V15-技术架构图解.html`；`scripts/report_miniworld_expanded.py:97` 写死了 `../../docs/miniworld-expanded-experiment.md`。
+4. **封存目录用源文件哈希自证**。`runs/v2-atlas-views-20261209/code.sha256` 绑定 25 个源文件；改动其中任何一个（包括改路径）都会让 `sha256sum -c` 失败，证据作废。
+
+所以采用「**路径不动、注册表归类**」：文件原地保留，`versions/registry.json` 记录每个版本对应哪些路径、每个实验属于哪个版本。查询和校验靠脚本，不靠目录结构。
+
+从 V3 开始改为自包含：新建 `V3/` 目录，代码、配置、文档、权重清单都在里面，像今天的 `V1/` 一样。
+
+## 三、注册表结构
+
+`versions/registry.json`：
+
+| 键 | 内容 |
+|---|---|
+| `versions.<名>.paths` | 该版本的角色路径：`code` `training` `weights` `data` `docs` `evidence` `runs` |
+| `versions.<名>.status` / `entry` / `verify` / `reproduce` | 状态、入口文件、自检命令、复现命令 |
+| `documents` | `docs/` 下每个文件一行：归属版本 + 类型 |
+| `experiments` | `runs/` 下每个目录一行：版本 + 分组 + 备注 |
+| `pending_removal` | 待清理目录，存在时只提示、不判失败 |
+| `ignored` | 不参与校验的本地缓存目录 |
+
+校验脚本检查四件事：登记路径全部存在；`docs/` 无未登记文件；`runs/` 无未登记目录；每个版本的实验列表与实验的版本字段互相对得上。
+
+## 四、新增内容的流程
+
+**新实验**（不改代码结构）：
+
+1. `runs/<主题>-<YYYYMMDD>/`，一个实验一个目录，名字不复用。
+2. 目录内至少留 `README.md`（或 `PLAN.md` + `complete.json`）。
+3. 在 `versions/registry.json` 的 `experiments` 里加一行，填 `version`、`group`、`note`。
+4. 如果该实验有正式结论，同时把对应 `paths.runs` 加进 `versions.<版本>.paths.runs`。
+5. `python3 -B scripts/check_versions.py` 必须通过。
+
+**改已有封存实验的代码**：不要动封存目录。新建一个增量目录（形如 `-fine-ablation`），在里面写 `CODE-CHANGE.md` 说明改了哪个源文件、旧哈希是什么、改动前后的副本在哪。本轮 `runs/v2-atlas-fine-ablation/CODE-CHANGE.md` 是范例。
+
+**新版本**：新建 `V3/` 自包含目录，`versions/registry.json` 里加一个 `v3` 条目，`VERSION_KINDS`（`scripts/check_versions.py` 顶部）里加 `"v3"`。
+
+**新文档**：放 `docs/`，在 `documents` 里登记版本和类型，并在 `docs/INDEX.md` 的对应分组补一行。
+
+## 五、当前已知缺口
+
+- `runs/v2-atlas-fine-20261210/` 是误建的空目录（只有 `PLAN.md`），待删除。实际内容在 `runs/v2-atlas-fine-ablation/`。
+- `docs/` 仍是扁平结构。`docs/INDEX.md` 按版本分组，但不移动文件——理由见第二节第 3 条。
+- `runs/` 不纳入版本控制，因此实验目录本身没有 git 历史。注册表里的 `experiments` 是它唯一的版本化索引。

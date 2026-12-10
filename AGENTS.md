@@ -1,6 +1,6 @@
 # DGX Spark 上的驾驶模型实验
 
-进入本目录后先读 README.md、docs/DGX-SPARK.md 和 data/README.md。docs/ 下的 HTML 保留了模型设计和证据来源。运行结果写到 runs/ 下，每个实验使用独立目录。验证迁移完整性时运行 sha256sum -c SHA256SUMS。
+进入本目录后先读 README.md、docs/DGX-SPARK.md 和 data/README.md。docs/ 下的 HTML 保留了模型设计和证据来源。运行结果写到 runs/ 下，每个实验使用独立目录。验证迁移完整性时运行 sha256sum -c SHA256SUMS。版本归属见 VERSIONS.md，新建实验或文档后在 versions/registry.json 登记，并用 python3 -B scripts/check_versions.py 校验。
 
 ## 数据与目标
 
