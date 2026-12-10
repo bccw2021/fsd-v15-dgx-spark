@@ -1,0 +1,62 @@
+diff --git a/miniworld/data/re10k.py b/miniworld/data/re10k.py
+index cfa74f5..8c70b0d 100644
+--- a/miniworld/data/re10k.py
++++ b/miniworld/data/re10k.py
+@@ -10,10 +10,19 @@ from typing import Dict, List, Optional, Sequence, Tuple
+ 
+ import numpy as np
+ import torch
+-from decord import VideoReader, cpu
+ from torch.utils.data import Dataset
+ 
+ 
++def _video_reader(*args, **kwargs):
++    # The custom-image sampler does not read RE10K videos. Keep that path
++    # usable on aarch64 without requiring the optional dataset decoder.
++    try:
++        from decord import VideoReader, cpu
++    except ImportError as exc:
++        raise ImportError("Reading RE10K videos requires the optional decord package") from exc
++    return VideoReader(*args, ctx=cpu(0), **kwargs)
++
++
+ def _print0(message: str) -> None:
+     if int(os.environ.get("RANK", "0")) == 0:
+         print(message, flush=True)
+@@ -41,7 +50,7 @@ def _cache_key(files: Sequence[Path], required_frames: int) -> str:
+ 
+ def _video_frame_count(path: Path) -> int:
+     try:
+-        return int(len(VideoReader(os.fspath(path), ctx=cpu(0))))
++        return int(len(_video_reader(os.fspath(path))))
+     except Exception as exc:
+         _print0(f"[Dataset] failed to read {path}: {exc}")
+         return 0
+@@ -124,7 +133,7 @@ class RealEstate10KDataset(Dataset):
+ 
+     def _decode_video(self, video_path: Path):
+         required_frames = (self.num_frames - 1) * self.frame_interval + 1
+-        reader = VideoReader(os.fspath(video_path), ctx=cpu(0), width=self.resize_hw[1], height=self.resize_hw[0])
++        reader = _video_reader(os.fspath(video_path), width=self.resize_hw[1], height=self.resize_hw[0])
+         total_frames = len(reader)
+ 
+         if total_frames < required_frames:
+diff --git a/miniworld/sample.py b/miniworld/sample.py
+index 0e920c0..1726757 100644
+--- a/miniworld/sample.py
++++ b/miniworld/sample.py
+@@ -108,6 +108,9 @@ def build_denoiser(args: argparse.Namespace):
+ def read_checkpoint(path: str) -> Tuple[Dict[str, torch.Tensor], Dict[str, object]]:
+     """Read EMA weights and metadata without touching the model."""
+     ckpt = torch.load(path, map_location="cpu")
++    # The published RE10K 0.5B artifact is a bare denoiser state dict.
++    if "net.x_embedder.proj.weight" in ckpt:
++        return ckpt, {}
+     weights = ckpt.get("ema_model", ckpt.get("model"))
+     if weights is None:
+         raise ValueError(f"Checkpoint has neither ema_model nor model: {path}")
+@@ -419,4 +422,3 @@ def main() -> None:
+ 
+ if __name__ == "__main__":
+     main()
+-

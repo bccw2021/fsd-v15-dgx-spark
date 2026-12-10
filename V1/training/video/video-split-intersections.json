@@ -1,0 +1,110 @@
+{
+  "scope": "Exact intersections from both original manifests, not a new pixel decode or near-duplicate search",
+  "intersections": {
+    "motion/train__motion/dev": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    },
+    "motion/train__motion/test": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    },
+    "motion/train__optimize/train": {
+      "recording_day": 24,
+      "route": 24,
+      "window_npz_sha256": 192,
+      "source_HEVC_sha256": 24,
+      "anchor_source_sha256_plus_frame": 192
+    },
+    "motion/train__optimize/dev": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    },
+    "motion/train__optimize/test": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    },
+    "motion/dev__motion/test": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    },
+    "motion/dev__optimize/train": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    },
+    "motion/dev__optimize/dev": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    },
+    "motion/dev__optimize/test": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    },
+    "motion/test__optimize/train": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    },
+    "motion/test__optimize/dev": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    },
+    "motion/test__optimize/test": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    },
+    "optimize/train__optimize/dev": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    },
+    "optimize/train__optimize/test": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    },
+    "optimize/dev__optimize/test": {
+      "recording_day": 0,
+      "route": 0,
+      "window_npz_sha256": 0,
+      "source_HEVC_sha256": 0,
+      "anchor_source_sha256_plus_frame": 0
+    }
+  }
+}

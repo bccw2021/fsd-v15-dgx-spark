@@ -1,0 +1,735 @@
+{
+  "schema": "miniworld-online-runtime-evidence-v1",
+  "created_utc": "2026-12-08T02:27:16.768857+00:00",
+  "status": "verified_metadata_snapshot",
+  "scope": "只读真实启动、不可变预测、feature hook、发布和延后评分记录；未GPU，未重算模型或图像指标。",
+  "evaluation_plan": {
+    "path": "runs/miniworld-verified-online-20261208/evaluation-plan.json",
+    "sha256": "8824f94ac0cd58912c0e042e2b1a0eb6c90ee20e5ab4414404c7ab203b383336",
+    "launch_scorer_samples_match": true,
+    "policy_matches_current_io": true,
+    "freeze_time_io_source_sha256": "7e73c3223373af68d606254f1b4500369e81e9244b31407baf43fc02eb2ce255",
+    "launch_time_io_source_sha256": "c56ab72d58ad31339eca90c04845b0d1cd18eec3c096ff51e9451cf10da96caf",
+    "note": "计划在IO最终修复前冻结；策略逐字段仍一致。实际运行IO由launch另记hash，不混同源码时点。"
+  },
+  "runtime_launch": {
+    "path": "runs/miniworld-verified-online-20261208/launch.json",
+    "sha256": "71bd82693ea00e206541c943e6011e90929e9ea3288cb479fa951e9aac5b630f",
+    "command": "/work/.venvs/depth/bin/python scripts/run_miniworld_verified_online.py --run runs/miniworld-verified-online-20261208 --clip day",
+    "environment": {
+      "python": "3.12.3",
+      "machine": "aarch64",
+      "device": "NVIDIA GB10",
+      "cuda": "13.0",
+      "versions": {
+        "torch": "2.10.0a0+b558c986e8.nv25.11",
+        "torchvision": "0.25.0a0+7a13ad0f",
+        "numpy": "2.1.0",
+        "einops": "0.8.1",
+        "flash-attn": "2.7.4.post1+25.11",
+        "av": "19.0.2",
+        "pillow": "13.0.0",
+        "timm": "1.0.31"
+      },
+      "miniworld_revision": "e484206bbd4360ae56ed8abad51c83f2457ac092",
+      "command": "scripts/run_miniworld_verified_online.py --run runs/miniworld-verified-online-20261208 --clip day"
+    },
+    "candidate": {
+      "sha256": "799123ff4da1f8baefa7fd39061127a97c058ce9d558e4e92a4e4762d1f9c657",
+      "step": 2304,
+      "path": "runs/miniworld-optimize-20261207/residual-perceptual-pilot-perceptual4/training/checkpoint-2304.pt"
+    },
+    "driver": {
+      "checkpoint": "/work/runs/depthpro2-uve-20261203/road-navdp/last.pt",
+      "checkpoint_sha256": "e4283a602ef9973c9c48c7450a96a1c5a65e9e1836e2c82ca352377e52d1d22b",
+      "global_step": 27460,
+      "encoder_weights_sha256": "583c4d630779fd231f969c738733624963ad34bd3c29f9c64088257e3436f97c"
+    },
+    "frozen_recipe_sha256": "b7fd5b12c3aa805ab2cfee17b847d95ddbfd36c0035777eabd3accade0436865"
+  },
+  "scorer_launch": {
+    "path": "runs/miniworld-verified-online-20261208/scorer-launch.json",
+    "sha256": "3f668c3a4ba4f6704839789e1aa271165e95a2415c3666ae957dc0967e733bea",
+    "command": "/work/.venvs/depth/bin/python scripts/score_miniworld_verified_online.py --run runs/miniworld-verified-online-20261208",
+    "device": "CPU",
+    "threads": 2,
+    "metric": {
+      "name": "LPIPS-SqueezeNet",
+      "package": "lpips",
+      "package_version": "0.1.4",
+      "metric_version": "0.1",
+      "trunk": "SqueezeNet1_1 ImageNet1K_V1",
+      "device": "cpu",
+      "trunk_weights": {
+        "path": "/work/.deps/miniworld/torch-cache/checkpoints/squeezenet1_1-b8a52dc0.pth",
+        "sha256": "b8a52dc049b60e4b6ab68ad0df457362afab8b6304b2febdc1650a5dab4d7e7b",
+        "source_url": "https://download.pytorch.org/models/squeezenet1_1-b8a52dc0.pth"
+      },
+      "linear_weights": {
+        "path": "/work/.deps/miniworld/lpips/weights/v0.1/squeeze.pth",
+        "sha256": "4a5350f23600cb79923ce65bb07cbf57dca461329894153e05a1346bd531cf76",
+        "source": "lpips==0.1.4 wheel / weights/v0.1/squeeze.pth"
+      },
+      "package_code_sha256": {
+        "lpips.py": "780d09b907cb9b661e0ae28b2d163ddfba92f9e870d7feba34d4790cc6590658",
+        "pretrained_networks.py": "6a27f714c51796db466e86bebba6a617c1bfc4d566f3a1756497629c1248686e",
+        "__init__.py": "36ee004a45e2cc2c5ab47fa3955f00c0e41f6a151ef0249fb6f362533ed58b22"
+      },
+      "input": "FP32 RGB NCHW [0,1], LPIPS normalize=True maps to [-1,1]",
+      "spatial_average": true,
+      "lower_is_better": true,
+      "not_comparable_as_identical_metric": "LPIPS-AlexNet / LPIPS-VGG use different trunks"
+    },
+    "metric_sanity": {
+      "passed": true,
+      "scope": "synthetic identity/symmetry checks only; no model quality claim",
+      "LPIPS_identical": 0.0,
+      "LPIPS_changed": 0.11905205994844437,
+      "LPIPS_symmetry_abs_error": 0.0,
+      "SSIM_identical": 1.0,
+      "SSIM_changed": -0.9667421342330101
+    }
+  },
+  "source_bindings": {
+    "inference": {
+      "scripts/run_miniworld_verified_online.py": {
+        "launch_recorded_sha256": "b97441ad93a0b2e1689b640ab3c3265e34bd9676e01c5470b4bc5d69c535fe56",
+        "current_sha256": "b97441ad93a0b2e1689b640ab3c3265e34bd9676e01c5470b4bc5d69c535fe56",
+        "matches": true
+      },
+      "scripts/miniworld_online_source.py": {
+        "launch_recorded_sha256": "517321eabd892f3b6b67b16ee6c5ad331b6d56c0216d8aaae9779088606d401a",
+        "current_sha256": "517321eabd892f3b6b67b16ee6c5ad331b6d56c0216d8aaae9779088606d401a",
+        "matches": true
+      },
+      "scripts/miniworld_live_driver.py": {
+        "launch_recorded_sha256": "5304fa1f0894c97bc4c94754267da44b4a3aa18b1c5960e3a088e58c5e8c85b1",
+        "current_sha256": "5304fa1f0894c97bc4c94754267da44b4a3aa18b1c5960e3a088e58c5e8c85b1",
+        "matches": true
+      },
+      "scripts/miniworld_verified_io.py": {
+        "launch_recorded_sha256": "c56ab72d58ad31339eca90c04845b0d1cd18eec3c096ff51e9451cf10da96caf",
+        "current_sha256": "c56ab72d58ad31339eca90c04845b0d1cd18eec3c096ff51e9451cf10da96caf",
+        "matches": true
+      }
+    },
+    "scorer": {
+      "scripts/score_miniworld_verified_online.py": {
+        "launch_recorded_sha256": "cf2d6f6c815ab07945e44365acb52e0537c4cb1e1094819a5d261b9f1f387c36",
+        "current_sha256": "cf2d6f6c815ab07945e44365acb52e0537c4cb1e1094819a5d261b9f1f387c36",
+        "matches": true
+      },
+      "scripts/measure_miniworld_perceptual.py": {
+        "launch_recorded_sha256": "c82eb45df675f2ed29172fa21c2a7bdb8a8034e1375f0ea9ba1fe658056729ea",
+        "current_sha256": "c82eb45df675f2ed29172fa21c2a7bdb8a8034e1375f0ea9ba1fe658056729ea",
+        "matches": true
+      },
+      "scripts/miniworld_online_ground_truth.py": {
+        "launch_recorded_sha256": "dae0f12ceba6b2860c3dae80fa87084add81bc3d9348521702f6b40b637a3427",
+        "current_sha256": "dae0f12ceba6b2860c3dae80fa87084add81bc3d9348521702f6b40b637a3427",
+        "matches": true
+      }
+    }
+  },
+  "sample_records": [
+    {
+      "selection": "每个clip按文件名排序的首个双分支已配对记录，不按分数选择",
+      "id": "e00001-s000001",
+      "clip": "day",
+      "route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "epoch": 1,
+      "anchor_frame_index": 32,
+      "prediction_file": "runs/miniworld-verified-online-20261208/predictions/e00001-s000001.json",
+      "prediction_sha256": "0258ffdef9ad9206e548bcfa4c6152b8373453a2cf39d37abd59ed4b1f5905cc",
+      "evaluation_file": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000001.json",
+      "evaluation_sha256": "31eccd3b2ab970a670814f129fdbd5b237558930f60a6660ad6ef019a53e8d32",
+      "publication_file": "runs/miniworld-verified-online-20261208/publication/e00001-s000001.json",
+      "publication_sha256": "0c485bd654f2e3f7e3230298dd4166fcd562bfc893a64b2531efbb0431c70b76",
+      "feature_trace": {
+        "calls": [
+          {
+            "call_id": 17,
+            "consumer": "video",
+            "frame_index": 26,
+            "input_shape": [
+              1,
+              3,
+              256,
+              448
+            ],
+            "last_tap_shape": [
+              1,
+              448,
+              384
+            ],
+            "grid": [
+              16,
+              28
+            ],
+            "kv_cache_used": true,
+            "last_tap_sha256": "a885d0177efd0d0256fa3f0f4d2f672099e38c17bdaf7b356dbd52137d128224",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 18,
+            "consumer": "video",
+            "frame_index": 28,
+            "input_shape": [
+              1,
+              3,
+              256,
+              448
+            ],
+            "last_tap_shape": [
+              1,
+              448,
+              384
+            ],
+            "grid": [
+              16,
+              28
+            ],
+            "kv_cache_used": true,
+            "last_tap_sha256": "70528f891f4fa5d167f86095886da222df42b09afaaade0902a46db429c47164",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 19,
+            "consumer": "video",
+            "frame_index": 30,
+            "input_shape": [
+              1,
+              3,
+              256,
+              448
+            ],
+            "last_tap_shape": [
+              1,
+              448,
+              384
+            ],
+            "grid": [
+              16,
+              28
+            ],
+            "kv_cache_used": true,
+            "last_tap_sha256": "bfceb5dc902f5063667bb6f5f0c2c8ba97e1c765005ddf919961bf170ce6261e",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 20,
+            "consumer": "video",
+            "frame_index": 32,
+            "input_shape": [
+              1,
+              3,
+              256,
+              448
+            ],
+            "last_tap_shape": [
+              1,
+              448,
+              384
+            ],
+            "grid": [
+              16,
+              28
+            ],
+            "kv_cache_used": true,
+            "last_tap_sha256": "97518c90cef34ba5d08ad4d55476cacbbb01dca5d621a978306d0801cbb97ce4",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 21,
+            "consumer": "driver",
+            "frame_index": 2,
+            "input_shape": [
+              1,
+              3,
+              192,
+              256
+            ],
+            "last_tap_shape": [
+              1,
+              192,
+              384
+            ],
+            "grid": [
+              12,
+              16
+            ],
+            "kv_cache_used": false,
+            "last_tap_sha256": "c3914fc64d952d18627963d54ec2455549a3c1c2225f7e70080d0cc31efde442",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 22,
+            "consumer": "driver",
+            "frame_index": 12,
+            "input_shape": [
+              1,
+              3,
+              192,
+              256
+            ],
+            "last_tap_shape": [
+              1,
+              192,
+              384
+            ],
+            "grid": [
+              12,
+              16
+            ],
+            "kv_cache_used": false,
+            "last_tap_sha256": "7d5724c383a9957842165ff823cfe058981ec0eb33c272884fba8084445a3ffd",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 23,
+            "consumer": "driver",
+            "frame_index": 22,
+            "input_shape": [
+              1,
+              3,
+              192,
+              256
+            ],
+            "last_tap_shape": [
+              1,
+              192,
+              384
+            ],
+            "grid": [
+              12,
+              16
+            ],
+            "kv_cache_used": false,
+            "last_tap_sha256": "050513bc19d07b4e96d1f12854aa358b2679578feeee7760a8d981575507c39e",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 24,
+            "consumer": "driver",
+            "frame_index": 32,
+            "input_shape": [
+              1,
+              3,
+              192,
+              256
+            ],
+            "last_tap_shape": [
+              1,
+              192,
+              384
+            ],
+            "grid": [
+              12,
+              16
+            ],
+            "kv_cache_used": false,
+            "last_tap_sha256": "b470ef7e5193585ebf9817523c97a6375946f920efdecc64d2d1c8867445228d",
+            "encoder_object_id": 268935849298016
+          }
+        ],
+        "shared_encoder_object": true,
+        "shared_features": false,
+        "video_consumer": "MiniWorld: latest streaming feature repeated over forecast latent slots",
+        "driver_consumer": "RoadNavDP: four separate independent taps pooled to 2x4 grid",
+        "video_condition_shape": [
+          1,
+          3,
+          1105,
+          16,
+          28
+        ],
+        "video_condition_sha256": "8aeb66d5db95074f63bed5aad0ed9b1ffb97e8199a650b6fe4cc29d9d78d19c6",
+        "driver_feature_shape": [
+          1,
+          4,
+          8,
+          384
+        ],
+        "driver_input": {
+          "shape": [
+            1,
+            4,
+            8,
+            384
+          ],
+          "sha256": "53e38084824b1ac4f0bbd0e70fd466a13a14fe763bace471c82c959f0a26b970",
+          "producer_call_ids": [
+            21,
+            22,
+            23,
+            24
+          ],
+          "consumer": "RoadNavDP.sample batch.rgb"
+        },
+        "trace_seconds": 0.0064628649852238595,
+        "trace_overhead_included_in_inference": true,
+        "joint_training": false,
+        "planned_trajectory_controls_video": false,
+        "video_pose_condition": "past CAN constant straight motion; not selected driving trajectory"
+      },
+      "same_encode": false,
+      "fresh_encoding": true,
+      "precomputed_outputs_used": false,
+      "video_status": "paired",
+      "trajectory_status": "paired",
+      "metadata_trace_verified": true,
+      "pixels_recomputed_by_this_record": false
+    },
+    {
+      "selection": "每个clip按文件名排序的首个双分支已配对记录，不按分数选择",
+      "id": "e00003-s000086",
+      "clip": "night",
+      "route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "epoch": 3,
+      "anchor_frame_index": 32,
+      "prediction_file": "runs/miniworld-verified-online-20261208/predictions/e00003-s000086.json",
+      "prediction_sha256": "01277bf323e5080f06c44538c58e4b48d82d56e99ff7bb0bb762a9d944a40b03",
+      "evaluation_file": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000086.json",
+      "evaluation_sha256": "e62d077085892db1195ea08a88356a3959861c9a9cf51ead70473705d9cc9735",
+      "publication_file": "runs/miniworld-verified-online-20261208/publication/e00003-s000086.json",
+      "publication_sha256": "fb167ce2a7d4881d40ee1e3258f26b3a42e81e79b48edb158f146d655b29ef41",
+      "feature_trace": {
+        "calls": [
+          {
+            "call_id": 705,
+            "consumer": "video",
+            "frame_index": 26,
+            "input_shape": [
+              1,
+              3,
+              256,
+              448
+            ],
+            "last_tap_shape": [
+              1,
+              448,
+              384
+            ],
+            "grid": [
+              16,
+              28
+            ],
+            "kv_cache_used": true,
+            "last_tap_sha256": "05b9a4efae48b761a4154742788101c5a7024981ca66469e4b1d164d7f75b220",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 706,
+            "consumer": "video",
+            "frame_index": 28,
+            "input_shape": [
+              1,
+              3,
+              256,
+              448
+            ],
+            "last_tap_shape": [
+              1,
+              448,
+              384
+            ],
+            "grid": [
+              16,
+              28
+            ],
+            "kv_cache_used": true,
+            "last_tap_sha256": "5b1ee3253fe4d865806f7f77938af317472c4ceb41f16bc6f286397e150122ea",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 707,
+            "consumer": "video",
+            "frame_index": 30,
+            "input_shape": [
+              1,
+              3,
+              256,
+              448
+            ],
+            "last_tap_shape": [
+              1,
+              448,
+              384
+            ],
+            "grid": [
+              16,
+              28
+            ],
+            "kv_cache_used": true,
+            "last_tap_sha256": "82f5615cde95e0ddf12fe27b252845d032d554498a2600e733bac72eb5047b5d",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 708,
+            "consumer": "video",
+            "frame_index": 32,
+            "input_shape": [
+              1,
+              3,
+              256,
+              448
+            ],
+            "last_tap_shape": [
+              1,
+              448,
+              384
+            ],
+            "grid": [
+              16,
+              28
+            ],
+            "kv_cache_used": true,
+            "last_tap_sha256": "4faa54640a7af20d0308e2013d3dbf1ed718860fd1635a609ffaeccbf8cc1a7b",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 709,
+            "consumer": "driver",
+            "frame_index": 2,
+            "input_shape": [
+              1,
+              3,
+              192,
+              256
+            ],
+            "last_tap_shape": [
+              1,
+              192,
+              384
+            ],
+            "grid": [
+              12,
+              16
+            ],
+            "kv_cache_used": false,
+            "last_tap_sha256": "2044ec490d3c49084fb65de89b5c0e36856e9d85becbab40bfee88efe52629ed",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 710,
+            "consumer": "driver",
+            "frame_index": 12,
+            "input_shape": [
+              1,
+              3,
+              192,
+              256
+            ],
+            "last_tap_shape": [
+              1,
+              192,
+              384
+            ],
+            "grid": [
+              12,
+              16
+            ],
+            "kv_cache_used": false,
+            "last_tap_sha256": "0828d2418204293be93d73bf3d5d8834f4151310ec68a7c50247616be369bca2",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 711,
+            "consumer": "driver",
+            "frame_index": 22,
+            "input_shape": [
+              1,
+              3,
+              192,
+              256
+            ],
+            "last_tap_shape": [
+              1,
+              192,
+              384
+            ],
+            "grid": [
+              12,
+              16
+            ],
+            "kv_cache_used": false,
+            "last_tap_sha256": "42d891c7775c3030642dd9ddefeb585c6f0e3f52bd0adec8782e470f57eaf212",
+            "encoder_object_id": 268935849298016
+          },
+          {
+            "call_id": 712,
+            "consumer": "driver",
+            "frame_index": 32,
+            "input_shape": [
+              1,
+              3,
+              192,
+              256
+            ],
+            "last_tap_shape": [
+              1,
+              192,
+              384
+            ],
+            "grid": [
+              12,
+              16
+            ],
+            "kv_cache_used": false,
+            "last_tap_sha256": "4a8f076824390ca40cf87dfbea6350673837f713470d6d5b97de09e548131ebb",
+            "encoder_object_id": 268935849298016
+          }
+        ],
+        "shared_encoder_object": true,
+        "shared_features": false,
+        "video_consumer": "MiniWorld: latest streaming feature repeated over forecast latent slots",
+        "driver_consumer": "RoadNavDP: four separate independent taps pooled to 2x4 grid",
+        "video_condition_shape": [
+          1,
+          3,
+          1105,
+          16,
+          28
+        ],
+        "video_condition_sha256": "7d7f699ade469eedb3fed65be427b2d2f54946ee4f12f030232c95a9f8977fe5",
+        "driver_feature_shape": [
+          1,
+          4,
+          8,
+          384
+        ],
+        "driver_input": {
+          "shape": [
+            1,
+            4,
+            8,
+            384
+          ],
+          "sha256": "dcbfcdd8c4cf3fbabba654c4e2848ecb4ada0cf2b2d8d97b0cbdb3449a985e50",
+          "producer_call_ids": [
+            709,
+            710,
+            711,
+            712
+          ],
+          "consumer": "RoadNavDP.sample batch.rgb"
+        },
+        "trace_seconds": 0.020297911949455738,
+        "trace_overhead_included_in_inference": true,
+        "joint_training": false,
+        "planned_trajectory_controls_video": false,
+        "video_pose_condition": "past CAN constant straight motion; not selected driving trajectory"
+      },
+      "same_encode": false,
+      "fresh_encoding": true,
+      "precomputed_outputs_used": false,
+      "video_status": "paired",
+      "trajectory_status": "paired",
+      "metadata_trace_verified": true,
+      "pixels_recomputed_by_this_record": false
+    }
+  ],
+  "same_encode": false,
+  "shared_features": false,
+  "shared_encoder_object": true,
+  "joint_training": false,
+  "planned_trajectory_controls_video": false,
+  "comparisons": [
+    {
+      "id": "structure",
+      "original_disclosure": "图解引用Tesla共享特征原帖，本次不可访问，待核实。",
+      "local_implementation": "同一冻结DepthPro2对象按各自规格重编码；视频每预测重置UVE后只在四帧窗口内用KV，驾驶四帧独立无KV。",
+      "runtime_evidence": "真实两样本各8调用，网格16×28与12×16，驾驶batch.rgb hook为[1,4,8,384]。",
+      "current_status": "同权重已核实；same_encode=false。",
+      "limitations": "没有同次特征复用或跨整段视频连续共享UVE流，没有联合训练；驾驶首选轨迹不控制视频。"
+    },
+    {
+      "id": "video_quality",
+      "original_disclosure": "MiniWorld/SSIM/LPIPS作者来源见原evidence.json。",
+      "local_implementation": "当前帧静态先验＋确定性残差预测；未来1..8与同epoch原帧配对，重复当前帧基线、路线等权。",
+      "runtime_evidence": "真实day/night配对evaluation及独立CPU2线程scorer已存在。",
+      "current_status": "只描述当前配对诊断，均值与样本数读取动态summary。",
+      "limitations": "未实现官方跨段滚动生成KV或条件均值流；视频条件只用过去CAN直行假设；图像分数不是运动正确性证明。"
+    },
+    {
+      "id": "trajectory",
+      "original_disclosure": "comma2k19相机融合定位估计，不是Tesla车辆标签。",
+      "local_implementation": "首选ADE/FDE与过去CAN恒速同窗比较，oracle与actual-dt另列。",
+      "runtime_evidence": "未来4秒全部到达后CPU读取pose，实际evaluation含参考及来源hash。",
+      "current_status": "已接通延后评分，未验证车辆闭环。",
+      "limitations": "坐标是相机/设备原点；融合定位不是独立物理真值。"
+    },
+    {
+      "id": "timeliness",
+      "original_disclosure": "本地时间记录，不从Tesla或AI4性能外推。",
+      "local_implementation": "20Hz原帧抽为10Hz；输入时钟、计算、原子发布与逐帧浏览器回执分别记录。",
+      "runtime_evidence": "warmups/publication/arrivals/scorer及当前summary均有实测记录。",
+      "current_status": "当前只描述实时记录，不因1×播放或0.8秒段长宣布达标。",
+      "limitations": "暂停后的目标排除及时率；浏览器回执是校准后的估计，不是物理屏幕扫描。"
+    },
+    {
+      "id": "independence",
+      "original_disclosure": "本地comma2k19快照。",
+      "local_implementation": "按完整路线/日追踪训练、选择、祖先及历史评估曝光。",
+      "runtime_evidence": "data-independence证明driver train+val覆盖178路线89天。",
+      "current_status": "双分支共同独立路线/日期0；两演示为video dev/driver train。",
+      "limitations": "原视频test64结论不能移作整体系统独立测试。"
+    }
+  ],
+  "dynamic_summary": {
+    "path": "runs/miniworld-verified-online-20261208/evaluation-summary.json",
+    "mutable": true,
+    "final_metrics_frozen_here": false,
+    "status_dimensions": [
+      "video_quality",
+      "trajectory_quality",
+      "timeliness",
+      "architecture"
+    ]
+  },
+  "data_independence": {
+    "path": "runs/miniworld-verified-online-20261208/data-independence.json",
+    "sha256": "32b4ca42e9098cad64efba051813e74e60285cd8d48a9656986a5d2a5c9b6157",
+    "common_unexposed_routes": 0,
+    "common_unexposed_days": 0
+  },
+  "original_evidence": {
+    "path": "runs/miniworld-verified-online-20261208/evidence.json",
+    "sha256": "fb721caa2c71f2a2565951e7d33652e4a1c308b8bbd5731d933100ddace17738",
+    "unchanged": true
+  },
+  "documentation": {
+    "path": "docs/miniworld-online-verification.md",
+    "sha256": "a76bb6df5bbabd54adee41c01f3591780fe15e0213abd0f0d4d995ccc79acf56"
+  },
+  "limitations": [
+    "样本级hook证明实际调用身份、形状及hash；此记录未从保存tensor重跑encoder。",
+    "没有Tesla原始权重或量产软件；原文不可访问只表示待核实。",
+    "运行汇总继续变化，本快照不是最终全量评分。",
+    "新GPU进程必须使用新run；不覆盖旧launch或正式检查点。"
+  ],
+  "temporal_execution": {
+    "uve_reset_per_prediction": true,
+    "video_uve_kv_scope": "仅本次四个已观测历史帧，预测窗口开始时重置",
+    "driver_encoding": "同权重对象，按原192×256四帧独立编码；无KV，非复用视频特征",
+    "continuous_uve_stream_across_prediction_windows": false,
+    "video_initialization": "当前观测RGB单帧独立seed，加当前RGB重复九帧编码的静态先验；确定性残差预测",
+    "official_rolling_generation_kv_implemented": false,
+    "conditional_mean_flow_implemented": false,
+    "selected_driver_trajectory_used_by_video": false,
+    "video_motion_condition": "过去CAN速度下直行假设；不读取未来轨迹或驾驶首选轨迹",
+    "source_evidence": "scripts/run_miniworld_verified_online.py 中每预测uve.reset(sid)、四次uve.step和condition_for_motion；原源码已由launch绑定"
+  },
+  "scorer_contract_tests": {
+    "status": "passed",
+    "tests": 18,
+    "elapsed_seconds": 0.114,
+    "command": "docker exec -e CUDA_VISIBLE_DEVICES= -w /work fsd-miniworld-single-20261207 .venvs/depth/bin/python -m unittest discover -s tests -p test_miniworld_verified_scoring.py -v",
+    "test_path": "tests/test_miniworld_verified_scoring.py",
+    "test_sha256": "40758c5a8c90ddf53f6840843f8498c9fd80c2a5581dd8d237700aaa78f03bc2",
+    "scorer_source_sha256": "730ae65285d92d7d9691d5d3b37657a31045dbdd049384cacbfd54d68473bbf0",
+    "scope": "纯CPU合同测试；未来精确配对、缺失/关闭/epoch/时间戳、暂停排除、逐帧显示ACK、路线等权与重复排除、轨迹逐时域曲线/失败次数/最差窗口排序；未加载GPU模型，不代替完整运行画质审计。",
+    "tests_sha256": "714421260515b999dbbbc87be4d8c76566e022aa80783cd1e42293142d155c14"
+  },
+  "display_measurement_revision": "All display aggregates now exclude legacy preload acknowledgements without a valid future_frame_index. The paired image/trajectory formulas and GPU runtime are unchanged. Earlier snapshot preserved."
+}

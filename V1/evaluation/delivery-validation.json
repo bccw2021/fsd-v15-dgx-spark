@@ -1,0 +1,83 @@
+{
+  "schema": "miniworld-verified-delivery-validation-v1",
+  "created_utc": "2026-12-08T02:30:34.655571+00:00",
+  "scope": "Evaluation and display only. Existing weights preserved; no retraining.",
+  "source_snapshot": {
+    "files": 101,
+    "working_sources_match": true,
+    "archived_sources_match": true
+  },
+  "tests": {
+    "total_passed": 47,
+    "groups": [
+      {
+        "file": "tests/test_miniworld_verified_io.py",
+        "passed": 7
+      },
+      {
+        "file": "tests/test_miniworld_verified_scoring.py",
+        "passed": 18
+      },
+      {
+        "file": "tests/test_miniworld_online_ground_truth.py",
+        "passed": 5
+      },
+      {
+        "file": "tests/test_miniworld_online_evidence.py",
+        "passed": 7
+      },
+      {
+        "file": "tests/test_serve_miniworld_verified.py",
+        "passed": 10
+      }
+    ],
+    "note": "Consolidates completed test runs; no additional test run was performed while writing this record."
+  },
+  "independent_audit": {
+    "file": "independent-audit-final.json",
+    "status": "passed",
+    "checks": 1293,
+    "windows": 4,
+    "limitations": [
+      "Each exposed dev clip: first paired window plus worst model-minus-repeat LPIPS window at selection time; diagnostic selection, not aggregate quality evidence",
+      "Same metric definitions independently implemented; not independent physical measurements",
+      "LPIPS uses the same official weights, batch1 instead of scorer batch4",
+      "Trace tensor hashes attest recorded runtime calls; this audit does not rerun either learned model",
+      "No independent-test, driving safety, real-time or FSD equivalence conclusion"
+    ]
+  },
+  "browser": {
+    "url": "http://127.0.0.1:8780/#evaluation",
+    "verified_via": "CUA browser UI",
+    "selected_prediction": "e00001-s000019",
+    "frame": 8,
+    "all_four_images_loaded": true,
+    "slider": true,
+    "synchronous_zoom": true,
+    "fixed_history_survives_live_clip_switch": true,
+    "missing_reference_shows_no_numeric_score": true,
+    "architecture_and_curves_visible": true,
+    "console_errors": [],
+    "live_state": "在线推理中",
+    "final_state": "预测已过期，正在事后核验。画面与轨迹均已配对。"
+  },
+  "control_validation_file": "control-validation.json",
+  "http_status_endpoint_reachable": true,
+  "artifact_sha256": {
+    "delivery-summary.json": "d1d4645ee7cf1ffb228ad243eab64fc2a76e3b77a4ad6606e7d19616c478bd72",
+    "independent-audit-final.json": "a794f75fd48ceac4b316e01f0ac42b178e51206ae2a53de369e9536c37d9fbb7",
+    "independent-audit.json": "12aab3b59e1b43810e4b210494c4a9406121401106e97b7defde0db506827042",
+    "evaluation-plan.json": "8824f94ac0cd58912c0e042e2b1a0eb6c90ee20e5ab4414404c7ab203b383336",
+    "runtime-evidence.json": "501589dd524d9071ece137bf719e38373ce7ce6d6e0b3e9ccc9f1ae6c36e6d39",
+    "source-snapshot-sha256.json": "9a8de032bd6f3b638e033295a407d984834ce683b49df4e28f8126eb11961e66",
+    "server-tests.log": "be7920c8c26091c153fbb15399839c1fe385a440790bcfe3891dbacf35fc113a",
+    "control-validation.json": "f3615ccaa3349ba3a78de2e5fea6e20306f7ad19680e570ff16272e1c4a6d926"
+  },
+  "conclusions": {
+    "independent_joint_test_routes": 0,
+    "quality_generalization_passed": false,
+    "video_real_time_passed": false,
+    "same_encoded_features_shared": false,
+    "production_fsd_equivalence": false
+  }
+}

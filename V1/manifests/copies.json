@@ -1,0 +1,3474 @@
+[
+  {
+    "archive": "code/docs/miniworld-online-verification.md",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/docs/miniworld-online-verification.md",
+    "restore": "docs/miniworld-online-verification.md",
+    "bytes": 7664,
+    "sha256": "a76bb6df5bbabd54adee41c01f3591780fe15e0213abd0f0d4d995ccc79acf56"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_compiled_residual_forward.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/audit_miniworld_compiled_residual_forward.py",
+    "restore": "scripts/audit_miniworld_compiled_residual_forward.py",
+    "bytes": 18929,
+    "sha256": "dae27ed1dfe87eda11ee82aa5a0935c5cdcc566a22407f62957b8ac704290231"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_deterministic_residual_evaluation.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/audit_miniworld_deterministic_residual_evaluation.py",
+    "restore": "scripts/audit_miniworld_deterministic_residual_evaluation.py",
+    "bytes": 27656,
+    "sha256": "18ceb1e36b5e160064e3b4a14bdf1c727bfe21ec34dd4cbcd90477eddf480cad"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_deterministic_residual_training.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/audit_miniworld_deterministic_residual_training.py",
+    "restore": "scripts/audit_miniworld_deterministic_residual_training.py",
+    "bytes": 22887,
+    "sha256": "a6fe4e84c74b12c7bc52239c737dfe98380fd030bbc5578f5ed79bd9ae764eba"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_image_strong_evaluation.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/audit_miniworld_image_strong_evaluation.py",
+    "restore": "scripts/audit_miniworld_image_strong_evaluation.py",
+    "bytes": 26403,
+    "sha256": "3217859fdc39d8530fca3df991db5938d8bbd2fb7e7ccf81fdd8b382b22fd0be"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_image_strong_training.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/audit_miniworld_image_strong_training.py",
+    "restore": "scripts/audit_miniworld_image_strong_training.py",
+    "bytes": 17300,
+    "sha256": "0dd252ec9e1abc4be7f4d19b463f3ae76bbddfdd1b63fc6f3a87fc311d79c6a0"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_lora_common.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/audit_miniworld_lora_common.py",
+    "restore": "scripts/audit_miniworld_lora_common.py",
+    "bytes": 9593,
+    "sha256": "e899fa14dc1e964720e6b4a0d5d2eeab7a13b4050429bf042623f8011cd62da0"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_matched_evaluation.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/audit_miniworld_matched_evaluation.py",
+    "restore": "scripts/audit_miniworld_matched_evaluation.py",
+    "bytes": 14691,
+    "sha256": "a302661fffdb826338f21dc187b9180c0e886e76cfe259d11d766c21eab61c5b"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_perceptual4_compiled.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/audit_miniworld_perceptual4_compiled.py",
+    "restore": "scripts/audit_miniworld_perceptual4_compiled.py",
+    "bytes": 23626,
+    "sha256": "c69c7430ea01f3b2da6b784212aa105319b1f99ba1c4b5302afd6e201aa14cb4"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_prior_bridge_evaluation.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/audit_miniworld_prior_bridge_evaluation.py",
+    "restore": "scripts/audit_miniworld_prior_bridge_evaluation.py",
+    "bytes": 15285,
+    "sha256": "e9b59827409c0c48feb37c8c7b1243b60d480880b881b8c10d2c03c732874b40"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_residual_perceptual_pilot_evaluation.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/audit_miniworld_residual_perceptual_pilot_evaluation.py",
+    "restore": "scripts/audit_miniworld_residual_perceptual_pilot_evaluation.py",
+    "bytes": 18557,
+    "sha256": "b1654422d752fd5b249fb0fdbe152d33c7409c050e34580b46c05d5b81734f50"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_residual_perceptual_pilot_training.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/audit_miniworld_residual_perceptual_pilot_training.py",
+    "restore": "scripts/audit_miniworld_residual_perceptual_pilot_training.py",
+    "bytes": 32168,
+    "sha256": "8c4fe07608c902aab8290bedc0504cc2bc52948b2a9cfdf3e89c7397ecb1eab4"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_verified_online.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/audit_miniworld_verified_online.py",
+    "restore": "scripts/audit_miniworld_verified_online.py",
+    "bytes": 21856,
+    "sha256": "937e460d26859de555a8d8895d11e81179cbacf2b1ce7a465bebb453d2f78762"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_warm_start.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/audit_miniworld_warm_start.py",
+    "restore": "scripts/audit_miniworld_warm_start.py",
+    "bytes": 31837,
+    "sha256": "9359eabe9e91b4683f7184f7ae279b6e8f802c4a99b643db8fc20a4821899bab"
+  },
+  {
+    "archive": "code/scripts/benchmark_miniworld_compiled_residual_forward.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/benchmark_miniworld_compiled_residual_forward.py",
+    "restore": "scripts/benchmark_miniworld_compiled_residual_forward.py",
+    "bytes": 13129,
+    "sha256": "3f56a2e564d37c14981dcd87a2c3ff40623df3b83494f5303fad7de918ff97d8"
+  },
+  {
+    "archive": "code/scripts/benchmark_miniworld_decoder.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/benchmark_miniworld_decoder.py",
+    "restore": "scripts/benchmark_miniworld_decoder.py",
+    "bytes": 9761,
+    "sha256": "e22fc2f1b952c2bbb06ba2c0d545e659c52ed6cc2b121d58156a2ece9e96f251"
+  },
+  {
+    "archive": "code/scripts/benchmark_miniworld_decoder_precision.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/benchmark_miniworld_decoder_precision.py",
+    "restore": "scripts/benchmark_miniworld_decoder_precision.py",
+    "bytes": 18780,
+    "sha256": "81f93f3d354379a46781038940e0627f492c17831bb257d5a29eb16634abbae8"
+  },
+  {
+    "archive": "code/scripts/benchmark_miniworld_decoder_rms_compile.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/benchmark_miniworld_decoder_rms_compile.py",
+    "restore": "scripts/benchmark_miniworld_decoder_rms_compile.py",
+    "bytes": 18331,
+    "sha256": "85af0ac17c53653f94bea4203997f2ae9e0b72b25691fa7563142d8d74279acc"
+  },
+  {
+    "archive": "code/scripts/benchmark_miniworld_fast_residual.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/benchmark_miniworld_fast_residual.py",
+    "restore": "scripts/benchmark_miniworld_fast_residual.py",
+    "bytes": 22282,
+    "sha256": "068dda0eb656df84500847114cfda08ab79f3914de320a066530bf5c6953f913"
+  },
+  {
+    "archive": "code/scripts/benchmark_miniworld_lora_merge.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/benchmark_miniworld_lora_merge.py",
+    "restore": "scripts/benchmark_miniworld_lora_merge.py",
+    "bytes": 9427,
+    "sha256": "8734e85638dd205b8d80effebe8b16ae3ed88301a1161399011c07fcadf1707a"
+  },
+  {
+    "archive": "code/scripts/build_miniworld_online_evidence.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/build_miniworld_online_evidence.py",
+    "restore": "scripts/build_miniworld_online_evidence.py",
+    "bytes": 24729,
+    "sha256": "f21d48f6228f54b253ab2546d675fb37af0a74adff64fa578cb51dba2b49bda1"
+  },
+  {
+    "archive": "code/scripts/diagnose_miniworld_partition_parity.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/diagnose_miniworld_partition_parity.py",
+    "restore": "scripts/diagnose_miniworld_partition_parity.py",
+    "bytes": 4602,
+    "sha256": "3493944d072a47f63eb2205e843571d7e66e0ef1010da1c52f218cb91169be67"
+  },
+  {
+    "archive": "code/scripts/diagnose_miniworld_quality.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/diagnose_miniworld_quality.py",
+    "restore": "scripts/diagnose_miniworld_quality.py",
+    "bytes": 7292,
+    "sha256": "bee980b0876a2c4a3ccfc844c839318a2a358c5159477c8bedbd124d0b89be92"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_deterministic_residual.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_deterministic_residual.py",
+    "restore": "scripts/evaluate_miniworld_deterministic_residual.py",
+    "bytes": 24738,
+    "sha256": "6d27538fb0910de23db575e7499107af1a9fd00c0f76de20de03eee1897a0aaf"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_expanded.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_expanded.py",
+    "restore": "scripts/evaluate_miniworld_expanded.py",
+    "bytes": 25523,
+    "sha256": "37b9dfd074c1f2f3d151d7667f31c5605c1130050f46c514d2e568307e5bd7ff"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_image_auxiliary.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_image_auxiliary.py",
+    "restore": "scripts/evaluate_miniworld_image_auxiliary.py",
+    "bytes": 27580,
+    "sha256": "d070ffe4db72a35f85b90c71bcd76d7dfe617e3d9b190a0566468614a737c466"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_image_strong.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_image_strong.py",
+    "restore": "scripts/evaluate_miniworld_image_strong.py",
+    "bytes": 34609,
+    "sha256": "fbebabd567273519d2997e1bb9d9a3c1916099303fb883674654c6ad82a01c16"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_image_strong_ablations.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_image_strong_ablations.py",
+    "restore": "scripts/evaluate_miniworld_image_strong_ablations.py",
+    "bytes": 29007,
+    "sha256": "1dfeafcaed394f417dfbb0ce7b842cbd15540d9b67af0285fd2abf74d2ca2211"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_image_strong_steps.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_image_strong_steps.py",
+    "restore": "scripts/evaluate_miniworld_image_strong_steps.py",
+    "bytes": 20141,
+    "sha256": "a795c5ebf702646b75b335c4a05336437548cfd1754ecc5c0d3592df9e29d6fc"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_lora.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_lora.py",
+    "restore": "scripts/evaluate_miniworld_lora.py",
+    "bytes": 12786,
+    "sha256": "a39b2fbbe68bde3908f4d841d077482ec5e1ad63fe6a5957796ecd80e1ae4f22"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_lora_ablations.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_lora_ablations.py",
+    "restore": "scripts/evaluate_miniworld_lora_ablations.py",
+    "bytes": 23211,
+    "sha256": "92872b97d1a9243d9724f64672b1d84b4fc601e5d90587a14220a1fb4a78eba0"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_lora_extension.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_lora_extension.py",
+    "restore": "scripts/evaluate_miniworld_lora_extension.py",
+    "bytes": 19949,
+    "sha256": "dd6c9ce50d64bbb8e1a86749926cc3bfd8437e627f9a8bf0df8133aad1eeafdf"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_lora_speed.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_lora_speed.py",
+    "restore": "scripts/evaluate_miniworld_lora_speed.py",
+    "bytes": 23031,
+    "sha256": "a6e1589e4123bd9ea0c802be44047751530baa246b70f8cb5b718d587888ef6d"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_lora_warm_start.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_lora_warm_start.py",
+    "restore": "scripts/evaluate_miniworld_lora_warm_start.py",
+    "bytes": 28178,
+    "sha256": "b009f2be51cfe064bd454e66ed1645c0a455f7eaf4b2deec8b1a2422f10b224a"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_motion.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_motion.py",
+    "restore": "scripts/evaluate_miniworld_motion.py",
+    "bytes": 17854,
+    "sha256": "5ca4b656722f93862a5dc207fed37f87d09294b98dd0fe4bd392afab2d3f81a9"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_perceptual4_compiled.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_perceptual4_compiled.py",
+    "restore": "scripts/evaluate_miniworld_perceptual4_compiled.py",
+    "bytes": 29592,
+    "sha256": "b4f8e9a86b1f873de97ba44fcee8909be358412e1f8538f30cad28e91fa7c91e"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_perceptual4_fast.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_perceptual4_fast.py",
+    "restore": "scripts/evaluate_miniworld_perceptual4_fast.py",
+    "bytes": 27245,
+    "sha256": "decac22087225ddb7abcefeb1c72aff51ada5357f126baa481f7b91508fb617c"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_prior_bridge.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_prior_bridge.py",
+    "restore": "scripts/evaluate_miniworld_prior_bridge.py",
+    "bytes": 30158,
+    "sha256": "97a518e55f4f138f5daec556b0dac10adadcbf59c9d110a62e03e9dd069b8ed0"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_residual_perceptual_pilot.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_residual_perceptual_pilot.py",
+    "restore": "scripts/evaluate_miniworld_residual_perceptual_pilot.py",
+    "bytes": 19634,
+    "sha256": "fd0e623060704ed62e1091557803a7ecd3e01f55f1136f45ff1bee6a86106976"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_sealed_test.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/evaluate_miniworld_sealed_test.py",
+    "restore": "scripts/evaluate_miniworld_sealed_test.py",
+    "bytes": 21409,
+    "sha256": "0cfa5c0515d956188e07a6583483c72177ec053e770b21a2adc46c0503841430"
+  },
+  {
+    "archive": "code/scripts/freeze_miniworld_compiler_retry.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/freeze_miniworld_compiler_retry.py",
+    "restore": "scripts/freeze_miniworld_compiler_retry.py",
+    "bytes": 8460,
+    "sha256": "f2743ed81290bc6c02937afd61dbc06155617435b7e939ed4413d2699c5451ee"
+  },
+  {
+    "archive": "code/scripts/inspect_miniworld_sealed_test_metadata.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/inspect_miniworld_sealed_test_metadata.py",
+    "restore": "scripts/inspect_miniworld_sealed_test_metadata.py",
+    "bytes": 8986,
+    "sha256": "edfaa2c18fb60788701287ff8fede7f99d8eba98810d093f7d9a4fc1b114771d"
+  },
+  {
+    "archive": "code/scripts/measure_miniworld_perceptual.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/measure_miniworld_perceptual.py",
+    "restore": "scripts/measure_miniworld_perceptual.py",
+    "bytes": 14429,
+    "sha256": "c82eb45df675f2ed29172fa21c2a7bdb8a8034e1375f0ea9ba1fe658056729ea"
+  },
+  {
+    "archive": "code/scripts/miniworld_causal_training.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_causal_training.py",
+    "restore": "scripts/miniworld_causal_training.py",
+    "bytes": 7283,
+    "sha256": "fbf3b3ad34def479a57c7c3a217f467b1645610a9af2f8063fe10308032c7451"
+  },
+  {
+    "archive": "code/scripts/miniworld_causal_warm_start.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_causal_warm_start.py",
+    "restore": "scripts/miniworld_causal_warm_start.py",
+    "bytes": 6101,
+    "sha256": "a25911201a53d986b0233b016e2d3e52adc09c52efa4bc77c35f2efa37b95673"
+  },
+  {
+    "archive": "code/scripts/miniworld_compiled_residual_forward.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_compiled_residual_forward.py",
+    "restore": "scripts/miniworld_compiled_residual_forward.py",
+    "bytes": 6799,
+    "sha256": "bdd9bae2079ef75791facf88afb7b84d5ede0540197e2712e5dbf9e3778e6ca9"
+  },
+  {
+    "archive": "code/scripts/miniworld_conditioned.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_conditioned.py",
+    "restore": "scripts/miniworld_conditioned.py",
+    "bytes": 7672,
+    "sha256": "0ba221cf904386da7311e3b8681d943b8316e1153b8adf4f987819eb125db3f8"
+  },
+  {
+    "archive": "code/scripts/miniworld_deterministic_residual.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_deterministic_residual.py",
+    "restore": "scripts/miniworld_deterministic_residual.py",
+    "bytes": 10733,
+    "sha256": "3c971f9f94b07ebb1812d33bef4b296baa870bd6a339aadf23e9dcc4d681e526"
+  },
+  {
+    "archive": "code/scripts/miniworld_experiment_condition.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_experiment_condition.py",
+    "restore": "scripts/miniworld_experiment_condition.py",
+    "bytes": 9089,
+    "sha256": "09805543ec601b1684113a6e06a3140e2c356e4785d76265de2c43eccf13788e"
+  },
+  {
+    "archive": "code/scripts/miniworld_fast_residual_decoder.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_fast_residual_decoder.py",
+    "restore": "scripts/miniworld_fast_residual_decoder.py",
+    "bytes": 5038,
+    "sha256": "e50d5cc17e744c7a8179575784fc18511689e49702fc98faefb4ee0ba624b899"
+  },
+  {
+    "archive": "code/scripts/miniworld_fast_warm_decoder.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_fast_warm_decoder.py",
+    "restore": "scripts/miniworld_fast_warm_decoder.py",
+    "bytes": 9266,
+    "sha256": "f25a9ab0efc06ce116cc782ae3dbb50d582427710680e29d956acd6257e6aff9"
+  },
+  {
+    "archive": "code/scripts/miniworld_image_auxiliary_training.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_image_auxiliary_training.py",
+    "restore": "scripts/miniworld_image_auxiliary_training.py",
+    "bytes": 12984,
+    "sha256": "0a5651b673c9bea17a00f12600378278fae42ac04e02974169a7bdb62a68ade7"
+  },
+  {
+    "archive": "code/scripts/miniworld_live_driver.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_live_driver.py",
+    "restore": "scripts/miniworld_live_driver.py",
+    "bytes": 12462,
+    "sha256": "5304fa1f0894c97bc4c94754267da44b4a3aa18b1c5960e3a088e58c5e8c85b1"
+  },
+  {
+    "archive": "code/scripts/miniworld_lora.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_lora.py",
+    "restore": "scripts/miniworld_lora.py",
+    "bytes": 7122,
+    "sha256": "fa729db6ef4fb773a77b16f252366c03f45f85ebf7fa96df7dc47c5c34218066"
+  },
+  {
+    "archive": "code/scripts/miniworld_lora_inference.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_lora_inference.py",
+    "restore": "scripts/miniworld_lora_inference.py",
+    "bytes": 4520,
+    "sha256": "9af5bf266ffad00b5c5ec9d1ca73406a3b6f379c590f4b8e369764ee38ff9477"
+  },
+  {
+    "archive": "code/scripts/miniworld_motion_condition.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_motion_condition.py",
+    "restore": "scripts/miniworld_motion_condition.py",
+    "bytes": 8690,
+    "sha256": "1946bf62b835346a31388906a3da77d6e108cd644fc73226dc1f424d8d9ce526"
+  },
+  {
+    "archive": "code/scripts/miniworld_online_ground_truth.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_online_ground_truth.py",
+    "restore": "scripts/miniworld_online_ground_truth.py",
+    "bytes": 12441,
+    "sha256": "dae0f12ceba6b2860c3dae80fa87084add81bc3d9348521702f6b40b637a3427"
+  },
+  {
+    "archive": "code/scripts/miniworld_online_source.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_online_source.py",
+    "restore": "scripts/miniworld_online_source.py",
+    "bytes": 10490,
+    "sha256": "517321eabd892f3b6b67b16ee6c5ad331b6d56c0216d8aaae9779088606d401a"
+  },
+  {
+    "archive": "code/scripts/miniworld_partitioned_residual_inference.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_partitioned_residual_inference.py",
+    "restore": "scripts/miniworld_partitioned_residual_inference.py",
+    "bytes": 6727,
+    "sha256": "280e25ea0f3f4dec251500b257ad2b3c38d33f2e1461d92e4144f5b30ceedcdc"
+  },
+  {
+    "archive": "code/scripts/miniworld_prior_bridge_training.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_prior_bridge_training.py",
+    "restore": "scripts/miniworld_prior_bridge_training.py",
+    "bytes": 8513,
+    "sha256": "86cb3d16217c5287d860c0aaeda2174de3baa1252a76416b767ce1c1c4b2e332"
+  },
+  {
+    "archive": "code/scripts/miniworld_rope_cache_v2.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_rope_cache_v2.py",
+    "restore": "scripts/miniworld_rope_cache_v2.py",
+    "bytes": 7950,
+    "sha256": "c425203db4280ab1217037ca75e9d4c8951430e45e839bcce8b839cc374690f9"
+  },
+  {
+    "archive": "code/scripts/miniworld_runtime.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_runtime.py",
+    "restore": "scripts/miniworld_runtime.py",
+    "bytes": 5129,
+    "sha256": "250d4a4aea9b8f655364e25e389625d1b3f551925707c16c25cd135b594435c4"
+  },
+  {
+    "archive": "code/scripts/miniworld_sealed_test_contract.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_sealed_test_contract.py",
+    "restore": "scripts/miniworld_sealed_test_contract.py",
+    "bytes": 5186,
+    "sha256": "71749af1949f9b223ba3253918d919a76fd70d6c24cd276ea1fe66974ccb398c"
+  },
+  {
+    "archive": "code/scripts/miniworld_sequential.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_sequential.py",
+    "restore": "scripts/miniworld_sequential.py",
+    "bytes": 6821,
+    "sha256": "2f7ab69ac4443d9076cb6f96b9e8e7581601cd4feb177ab43241682d0223ffdc"
+  },
+  {
+    "archive": "code/scripts/miniworld_sequential_fast.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_sequential_fast.py",
+    "restore": "scripts/miniworld_sequential_fast.py",
+    "bytes": 7233,
+    "sha256": "81b45c37a333e29adf455d8f44c4d172b80a6b6e5aedf072ca90185071c1a17a"
+  },
+  {
+    "archive": "code/scripts/miniworld_verified_io.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_verified_io.py",
+    "restore": "scripts/miniworld_verified_io.py",
+    "bytes": 9810,
+    "sha256": "c56ab72d58ad31339eca90c04845b0d1cd18eec3c096ff51e9451cf10da96caf"
+  },
+  {
+    "archive": "code/scripts/miniworld_verified_ui.html",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/miniworld_verified_ui.html",
+    "restore": "scripts/miniworld_verified_ui.html",
+    "bytes": 70686,
+    "sha256": "9b1668d452829bddbea466cbe716e119b8a0071c9ac41aa977d827f88b023dfa"
+  },
+  {
+    "archive": "code/scripts/preflight_miniworld_deterministic_residual.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/preflight_miniworld_deterministic_residual.py",
+    "restore": "scripts/preflight_miniworld_deterministic_residual.py",
+    "bytes": 20152,
+    "sha256": "439027c5f7999cfbc6f650e8ce7fa6dc6f63bd13b782d5159072d4056cf41187"
+  },
+  {
+    "archive": "code/scripts/preflight_miniworld_image_auxiliary.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/preflight_miniworld_image_auxiliary.py",
+    "restore": "scripts/preflight_miniworld_image_auxiliary.py",
+    "bytes": 10886,
+    "sha256": "0055e614569b4d95d26927f0e60add6c2e97c0171e126631151468b2b6b0e708"
+  },
+  {
+    "archive": "code/scripts/preflight_miniworld_residual_perceptual_pilot.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/preflight_miniworld_residual_perceptual_pilot.py",
+    "restore": "scripts/preflight_miniworld_residual_perceptual_pilot.py",
+    "bytes": 16648,
+    "sha256": "687cc23c57b135918e5dd97e1abc7017f96252c68b1a2cb62d57518029b64495"
+  },
+  {
+    "archive": "code/scripts/prepare_miniworld_optimize_cache.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/prepare_miniworld_optimize_cache.py",
+    "restore": "scripts/prepare_miniworld_optimize_cache.py",
+    "bytes": 27770,
+    "sha256": "90260a25678c6cdf9c9ee64b5c04aeb056ffeeaf9460970c94de185d322da8bb"
+  },
+  {
+    "archive": "code/scripts/prepare_miniworld_sealed_test_cache.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/prepare_miniworld_sealed_test_cache.py",
+    "restore": "scripts/prepare_miniworld_sealed_test_cache.py",
+    "bytes": 18306,
+    "sha256": "5e5b9e0d88b1f6be6381bf0ff9c885543468913687b468952ee4d8818fd472b5"
+  },
+  {
+    "archive": "code/scripts/prepare_miniworld_static_prior_cache.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/prepare_miniworld_static_prior_cache.py",
+    "restore": "scripts/prepare_miniworld_static_prior_cache.py",
+    "bytes": 19202,
+    "sha256": "b30de0affd0000c902860bf2f8e55ee5bc233334deb8cfa4831a4002f38d17a9"
+  },
+  {
+    "archive": "code/scripts/run_miniworld_deterministic_compile.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/run_miniworld_deterministic_compile.py",
+    "restore": "scripts/run_miniworld_deterministic_compile.py",
+    "bytes": 3434,
+    "sha256": "6ce218040f835d1496df07a3b43bbca67cb736b0bcaaeab20347f6f2283e3d14"
+  },
+  {
+    "archive": "code/scripts/run_miniworld_expanded.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/run_miniworld_expanded.py",
+    "restore": "scripts/run_miniworld_expanded.py",
+    "bytes": 14606,
+    "sha256": "9e0737fddd9a782c342a28f04d86399e2ff7098193b43a958f669e3af48eddd6"
+  },
+  {
+    "archive": "code/scripts/run_miniworld_motion.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/run_miniworld_motion.py",
+    "restore": "scripts/run_miniworld_motion.py",
+    "bytes": 17353,
+    "sha256": "de6f4759d6d4e314d423ad75d636bdbe0f14753cd3f593e70c1c093ba441630b"
+  },
+  {
+    "archive": "code/scripts/run_miniworld_online.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/run_miniworld_online.py",
+    "restore": "scripts/run_miniworld_online.py",
+    "bytes": 23318,
+    "sha256": "ad024ef82280193cf170b883990e7d94ee1e0f0ac76475632b18105ab632731d"
+  },
+  {
+    "archive": "code/scripts/run_miniworld_single.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/run_miniworld_single.py",
+    "restore": "scripts/run_miniworld_single.py",
+    "bytes": 17787,
+    "sha256": "7039e91a844af5f283958b73b7fbebb333a84835792c97c0f9cbeeb175eebe3e"
+  },
+  {
+    "archive": "code/scripts/run_miniworld_verified_online.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/run_miniworld_verified_online.py",
+    "restore": "scripts/run_miniworld_verified_online.py",
+    "bytes": 28131,
+    "sha256": "b97441ad93a0b2e1689b640ab3c3265e34bd9676e01c5470b4bc5d69c535fe56"
+  },
+  {
+    "archive": "code/scripts/score_miniworld_verified_online.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/score_miniworld_verified_online.py",
+    "restore": "scripts/score_miniworld_verified_online.py",
+    "bytes": 27154,
+    "sha256": "cf2d6f6c815ab07945e44365acb52e0537c4cb1e1094819a5d261b9f1f387c36"
+  },
+  {
+    "archive": "code/scripts/serve_miniworld_verified.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/serve_miniworld_verified.py",
+    "restore": "scripts/serve_miniworld_verified.py",
+    "bytes": 18617,
+    "sha256": "ab9eddee46844423e33bbc0b639f2e64dfb5fe2b722d509beff469d3d1229b02"
+  },
+  {
+    "archive": "code/scripts/snapshot_miniworld_verified_report.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/snapshot_miniworld_verified_report.py",
+    "restore": "scripts/snapshot_miniworld_verified_report.py",
+    "bytes": 6688,
+    "sha256": "b2d88d28bdcedc67c4ea79d4c5df936f88dd4db12d73dd4cf315b688c71c62c4"
+  },
+  {
+    "archive": "code/scripts/summarize_miniworld_expanded.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/summarize_miniworld_expanded.py",
+    "restore": "scripts/summarize_miniworld_expanded.py",
+    "bytes": 16354,
+    "sha256": "2c58ab6400f79aa6486eff40a985eeb13e9262ff1e107905d4960bf437e753c3"
+  },
+  {
+    "archive": "code/scripts/train_miniworld_deterministic_residual.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/train_miniworld_deterministic_residual.py",
+    "restore": "scripts/train_miniworld_deterministic_residual.py",
+    "bytes": 19759,
+    "sha256": "965cb212e5c2f5c05f52a70d8cfdd53f87870a413e56c4a7777ef61f09cc6e7b"
+  },
+  {
+    "archive": "code/scripts/train_miniworld_image_auxiliary.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/train_miniworld_image_auxiliary.py",
+    "restore": "scripts/train_miniworld_image_auxiliary.py",
+    "bytes": 12449,
+    "sha256": "b2d28c42816277377ff9b1f83efa4791173b06931defe5a46905a8faf81f701e"
+  },
+  {
+    "archive": "code/scripts/train_miniworld_image_strong.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/train_miniworld_image_strong.py",
+    "restore": "scripts/train_miniworld_image_strong.py",
+    "bytes": 14122,
+    "sha256": "eff0d35d07cc2e204b5d50efafd242481fa26d09fb517998ea81017b30fa19c1"
+  },
+  {
+    "archive": "code/scripts/train_miniworld_lora.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/train_miniworld_lora.py",
+    "restore": "scripts/train_miniworld_lora.py",
+    "bytes": 16939,
+    "sha256": "095d0abf3a122196d5fa077be35e29a201b7903472cab94aa15f0ce4ac2914fb"
+  },
+  {
+    "archive": "code/scripts/train_miniworld_matched.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/train_miniworld_matched.py",
+    "restore": "scripts/train_miniworld_matched.py",
+    "bytes": 9406,
+    "sha256": "9f4fd1c1dd2248a775e9a784bd72fce1f2f0615c4925bdb585fdb70d35a83f06"
+  },
+  {
+    "archive": "code/scripts/train_miniworld_prior_bridge.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/train_miniworld_prior_bridge.py",
+    "restore": "scripts/train_miniworld_prior_bridge.py",
+    "bytes": 11235,
+    "sha256": "4f087a534692dc75ec04e28419282bb0c52758944cca4a9105086d87503802fe"
+  },
+  {
+    "archive": "code/scripts/train_miniworld_residual_perceptual_pilot.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/scripts/train_miniworld_residual_perceptual_pilot.py",
+    "restore": "scripts/train_miniworld_residual_perceptual_pilot.py",
+    "bytes": 20181,
+    "sha256": "6360553f9b343b36919a95ba813f94f77be3871b06a0bf8cc2e86e3828855d69"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/conditioning/actions.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/source/MiniWorld/miniworld/conditioning/actions.py",
+    "restore": "source/MiniWorld/miniworld/conditioning/actions.py",
+    "bytes": 2134,
+    "sha256": "fc5829e96faa754b62fdc541961c833315ac24ce0096e6c85c66a6d03af2ff37"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/conditioning/poses.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/source/MiniWorld/miniworld/conditioning/poses.py",
+    "restore": "source/MiniWorld/miniworld/conditioning/poses.py",
+    "bytes": 8854,
+    "sha256": "c1402acf93f35873ea982f3a1e18234b4b571f1636c668cb70d32c87c53a6a6d"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/denoiser.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/source/MiniWorld/miniworld/denoiser.py",
+    "restore": "source/MiniWorld/miniworld/denoiser.py",
+    "bytes": 48616,
+    "sha256": "1dca51f52bce35f71018130ccea56714dd98a61a9abad3b85b6804bde5e7287e"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/miniworld.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/source/MiniWorld/miniworld/miniworld.py",
+    "restore": "source/MiniWorld/miniworld/miniworld.py",
+    "bytes": 44223,
+    "sha256": "0469446f4c54b51440842d7984e073fcb4ba90b4127bf9264403a807be0cfe92"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/vae/codec.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/source/MiniWorld/miniworld/vae/codec.py",
+    "restore": "source/MiniWorld/miniworld/vae/codec.py",
+    "bytes": 3136,
+    "sha256": "b1094338b400a54d3d4e61fdd3f60ff6a13ad9a9df69c0f5b8dccb57ce094e46"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/vae/wan22_vae.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/source/MiniWorld/miniworld/vae/wan22_vae.py",
+    "restore": "source/MiniWorld/miniworld/vae/wan22_vae.py",
+    "bytes": 33665,
+    "sha256": "82cd86ec904f3d50a39a40d98e46f3bc1dd656ff37c978ec8dfb3aceffed74d9"
+  },
+  {
+    "archive": "code/tests/test_miniworld_online_evidence.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/tests/test_miniworld_online_evidence.py",
+    "restore": "tests/test_miniworld_online_evidence.py",
+    "bytes": 2573,
+    "sha256": "f9b9ba9e2a2b77f14d9d3149642e7e323e755d6d632b2da78e12863213c9cb08"
+  },
+  {
+    "archive": "code/tests/test_miniworld_online_ground_truth.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/tests/test_miniworld_online_ground_truth.py",
+    "restore": "tests/test_miniworld_online_ground_truth.py",
+    "bytes": 7563,
+    "sha256": "e03b008bb2cdf10af3a7bacf008167d6353f7d0822452b6e2e427659f864c401"
+  },
+  {
+    "archive": "code/tests/test_miniworld_verified_io.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/tests/test_miniworld_verified_io.py",
+    "restore": "tests/test_miniworld_verified_io.py",
+    "bytes": 11430,
+    "sha256": "71a5a556e6fa22141f52ae0f8381e54c2892fcbc6268ea443a12e7adf1912c70"
+  },
+  {
+    "archive": "code/tests/test_miniworld_verified_scoring.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/tests/test_miniworld_verified_scoring.py",
+    "restore": "tests/test_miniworld_verified_scoring.py",
+    "bytes": 17029,
+    "sha256": "714421260515b999dbbbc87be4d8c76566e022aa80783cd1e42293142d155c14"
+  },
+  {
+    "archive": "code/tests/test_serve_miniworld_verified.py",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot/tests/test_serve_miniworld_verified.py",
+    "restore": "tests/test_serve_miniworld_verified.py",
+    "bytes": 20862,
+    "sha256": "397245032bac8203e5d41ce953baeab22cb27a893d734560730288a5cb23b2d6"
+  },
+  {
+    "archive": "code/scripts/depthpro2_streaming_uve.py",
+    "source": "scripts/depthpro2_streaming_uve.py",
+    "restore": "scripts/depthpro2_streaming_uve.py",
+    "bytes": 10210,
+    "sha256": "80d0c20f11b0aaea8ef9a99079fdec2d1e52faf514897e843f349fda5c31e5cc"
+  },
+  {
+    "archive": "code/scripts/prepare_miniworld_single.py",
+    "source": "scripts/prepare_miniworld_single.py",
+    "restore": "scripts/prepare_miniworld_single.py",
+    "bytes": 17959,
+    "sha256": "eeb8d285b6696bb17917a450714c35a648bb7d873a2270d8bac98762b9b4b5e3"
+  },
+  {
+    "archive": "code/scripts/navdp_depthpro2_road.py",
+    "source": "scripts/navdp_depthpro2_road.py",
+    "restore": "scripts/navdp_depthpro2_road.py",
+    "bytes": 4532,
+    "sha256": "790ec155bfb37f09181f9c548f85a63e75ed01dfb8eb16295022feaaa3374d83"
+  },
+  {
+    "archive": "code/depth_bev_network.py",
+    "source": "depth_bev_network.py",
+    "restore": "depth_bev_network.py",
+    "bytes": 17739,
+    "sha256": "216e55173495c36548af6c0f74e6fa76917398b5154c2b5702ae80bb373697ed"
+  },
+  {
+    "archive": "code/depthpro2_reference_depth.py",
+    "source": "depthpro2_reference_depth.py",
+    "restore": "depthpro2_reference_depth.py",
+    "bytes": 4047,
+    "sha256": "b88158bf674802350b94b4a7da5b70861ea2b37bccb4202c34ac8f42eeb9395c"
+  },
+  {
+    "archive": "code/scripts/evaluate_miniworld_bridge_ablations.py",
+    "source": "scripts/evaluate_miniworld_bridge_ablations.py",
+    "restore": "scripts/evaluate_miniworld_bridge_ablations.py",
+    "bytes": 24615,
+    "sha256": "0fc694ee36be4995280b7f212c323de4bcb07ab1fb377afde6a5ccb4c9a744c6"
+  },
+  {
+    "archive": "code/scripts/prepare_comma_pilot.py",
+    "source": "scripts/prepare_comma_pilot.py",
+    "restore": "scripts/prepare_comma_pilot.py",
+    "bytes": 19020,
+    "sha256": "7e1de24ef8571f3d39e3530bce2763e1faa454dd5efe2b6fc22443f7fa28c22d"
+  },
+  {
+    "archive": "code/scripts/navdp_intern_model.py",
+    "source": "scripts/navdp_intern_model.py",
+    "restore": "scripts/navdp_intern_model.py",
+    "bytes": 7591,
+    "sha256": "878ba91b963f2764986767aed7d46ebb5ff2391970994992c19e52dc5bf505e7"
+  },
+  {
+    "archive": "code/scripts/train_comma_pilot.py",
+    "source": "scripts/train_comma_pilot.py",
+    "restore": "scripts/train_comma_pilot.py",
+    "bytes": 18935,
+    "sha256": "ccbbb3b5ebc924b8498b73686377e52b66d67a575dc48be9ca667fa4fbe27a42"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_matched_training.py",
+    "source": "scripts/audit_miniworld_matched_training.py",
+    "restore": "scripts/audit_miniworld_matched_training.py",
+    "bytes": 13311,
+    "sha256": "4630e2007919f1e5f3f191ca68b8fc8ef0eaee8f020e7e4a680a1ec624e71be9"
+  },
+  {
+    "archive": "code/scripts/navdp_intern_data.py",
+    "source": "scripts/navdp_intern_data.py",
+    "restore": "scripts/navdp_intern_data.py",
+    "bytes": 6002,
+    "sha256": "d13bc51edc0dea62d0e6b7da7dae5671b52989e3d4d1c33e0ccd6437d258c889"
+  },
+  {
+    "archive": "code/scripts/navdp_depthpro2_model.py",
+    "source": "scripts/navdp_depthpro2_model.py",
+    "restore": "scripts/navdp_depthpro2_model.py",
+    "bytes": 3320,
+    "sha256": "5ce80642bf1c220584fcb6be5bc776de09e959c80b1f44cfa1e36c5491267d8d"
+  },
+  {
+    "archive": "code/scripts/train_depthpro2_navdp.py",
+    "source": "scripts/train_depthpro2_navdp.py",
+    "restore": "scripts/train_depthpro2_navdp.py",
+    "bytes": 16413,
+    "sha256": "6f5d686079db884b50358176beef6a9d481024d669a960b7ea0f7b49a15e2d0c"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_fast_residual.py",
+    "source": "scripts/audit_miniworld_fast_residual.py",
+    "restore": "scripts/audit_miniworld_fast_residual.py",
+    "bytes": 23650,
+    "sha256": "2807d6cb4041f929f35f149703fa2c1d6e47015f01d1da97967c1b0ed825d928"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_perceptual4_fast.py",
+    "source": "scripts/audit_miniworld_perceptual4_fast.py",
+    "restore": "scripts/audit_miniworld_perceptual4_fast.py",
+    "bytes": 19900,
+    "sha256": "77661b997d329d234e6301f292ecf3d2fe0c007724cc629aedf95ff85ef731f3"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_fast_warm.py",
+    "source": "scripts/audit_miniworld_fast_warm.py",
+    "restore": "scripts/audit_miniworld_fast_warm.py",
+    "bytes": 19084,
+    "sha256": "d2961f18fc12e98fc3294859596c818713992fa325131b99126290a18967d96e"
+  },
+  {
+    "archive": "code/scripts/audit_miniworld_image_strong_steps.py",
+    "source": "scripts/audit_miniworld_image_strong_steps.py",
+    "restore": "scripts/audit_miniworld_image_strong_steps.py",
+    "bytes": 27508,
+    "sha256": "f185f17988f80d11ab4df7cda52b4f7784a1f2eac17518b76879aa60cac057ed"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/__init__.py",
+    "source": "source/MiniWorld/miniworld/__init__.py",
+    "restore": "source/MiniWorld/miniworld/__init__.py",
+    "bytes": 147,
+    "sha256": "ef5efa46f7f473b34c6df63f7f737532a34092fa3b2cd4215b4e219bbe4cc960"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/conditioning/__init__.py",
+    "source": "source/MiniWorld/miniworld/conditioning/__init__.py",
+    "restore": "source/MiniWorld/miniworld/conditioning/__init__.py",
+    "bytes": 256,
+    "sha256": "91dfb0542a62e954bdb6283371b87d0913a58d1013ffa0e4dff9b28d385a9592"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/conditioning/trajectories.py",
+    "source": "source/MiniWorld/miniworld/conditioning/trajectories.py",
+    "restore": "source/MiniWorld/miniworld/conditioning/trajectories.py",
+    "bytes": 10323,
+    "sha256": "fb0a1faeac49bb1f6f2e71d2fe651e5065c37011655ac4055f85736ae001e251"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/data/__init__.py",
+    "source": "source/MiniWorld/miniworld/data/__init__.py",
+    "restore": "source/MiniWorld/miniworld/data/__init__.py",
+    "bytes": 207,
+    "sha256": "989db5522812c32682a11bdedccb8e51e80dd2a9e1b5d4bf928e07eb96258569"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/data/droid.py",
+    "source": "source/MiniWorld/miniworld/data/droid.py",
+    "restore": "source/MiniWorld/miniworld/data/droid.py",
+    "bytes": 11438,
+    "sha256": "50ddd9b0a753a09dea211c13fded4010bcd58574f628d4ae29621d9165195248"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/data/re10k.py",
+    "source": "source/MiniWorld/miniworld/data/re10k.py",
+    "restore": "source/MiniWorld/miniworld/data/re10k.py",
+    "bytes": 6721,
+    "sha256": "970033e68c02e42d95fc72c0c0f73051f8567d37629643fc99dc2b92d5a32d02"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/muon.py",
+    "source": "source/MiniWorld/miniworld/muon.py",
+    "restore": "source/MiniWorld/miniworld/muon.py",
+    "bytes": 11329,
+    "sha256": "baa16ab66747301c9416b65b936f41ad3822b4d8f8c2702d6ca82d17bb1a5e37"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/sample.py",
+    "source": "source/MiniWorld/miniworld/sample.py",
+    "restore": "source/MiniWorld/miniworld/sample.py",
+    "bytes": 18717,
+    "sha256": "c8c0b588e0cd9a34f77b5e2fbeb706bbccd86a774988af0f3d7ef70367b4c7e5"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/train.py",
+    "source": "source/MiniWorld/miniworld/train.py",
+    "restore": "source/MiniWorld/miniworld/train.py",
+    "bytes": 25169,
+    "sha256": "d04775fab8059bacaaba18562a981089a94e5cf41f07f7ebb15ac28a5dab3c2b"
+  },
+  {
+    "archive": "code/source/MiniWorld/miniworld/vae/__init__.py",
+    "source": "source/MiniWorld/miniworld/vae/__init__.py",
+    "restore": "source/MiniWorld/miniworld/vae/__init__.py",
+    "bytes": 208,
+    "sha256": "366c2e62360326a8d134126cdb5de515da83facbbce20eda6cdb4054a84b4a1c"
+  },
+  {
+    "archive": "code/Depth Pro 2/code/src/depth_pro_2/__init__.py",
+    "source": "Depth Pro 2/code/src/depth_pro_2/__init__.py",
+    "restore": "Depth Pro 2/code/src/depth_pro_2/__init__.py",
+    "bytes": 383,
+    "sha256": "ba4a7dd8d6fcfe3d32260f1d55d411fccce98ed5b2c713f924d75c83e56e981b"
+  },
+  {
+    "archive": "code/Depth Pro 2/code/src/depth_pro_2/cli.py",
+    "source": "Depth Pro 2/code/src/depth_pro_2/cli.py",
+    "restore": "Depth Pro 2/code/src/depth_pro_2/cli.py",
+    "bytes": 15820,
+    "sha256": "17f95a3f21ed94379e51a121dbcd9b99416f62e2a7b1d321947b4c0a5bbf5751"
+  },
+  {
+    "archive": "code/Depth Pro 2/code/src/depth_pro_2/model.py",
+    "source": "Depth Pro 2/code/src/depth_pro_2/model.py",
+    "restore": "Depth Pro 2/code/src/depth_pro_2/model.py",
+    "bytes": 16251,
+    "sha256": "0c97c9731679814a5c7150bf358ec41e33358339800152a9f6bff0a2786098cd"
+  },
+  {
+    "archive": "code/Depth Pro 2/code/src/depth_pro_2/network/__init__.py",
+    "source": "Depth Pro 2/code/src/depth_pro_2/network/__init__.py",
+    "restore": "Depth Pro 2/code/src/depth_pro_2/network/__init__.py",
+    "bytes": 104,
+    "sha256": "8ca8ed7f11eb9ee6d627843d7e4610d0d679c7ecccc6a0e426645e6040982eba"
+  },
+  {
+    "archive": "code/Depth Pro 2/code/src/depth_pro_2/network/decoder.py",
+    "source": "Depth Pro 2/code/src/depth_pro_2/network/decoder.py",
+    "restore": "Depth Pro 2/code/src/depth_pro_2/network/decoder.py",
+    "bytes": 3499,
+    "sha256": "0fa27e03db7cdb8721a0131e0cebe1d6c6971af83b1f90c575a6fecd9bfc0dda"
+  },
+  {
+    "archive": "code/Depth Pro 2/code/src/depth_pro_2/network/encoder.py",
+    "source": "Depth Pro 2/code/src/depth_pro_2/network/encoder.py",
+    "restore": "Depth Pro 2/code/src/depth_pro_2/network/encoder.py",
+    "bytes": 11534,
+    "sha256": "c4b467b484d12c988422d2e5d8e25bf445c8c332657735030fed16736c93a2b6"
+  },
+  {
+    "archive": "code/Depth Pro 2/code/src/depth_pro_2/network/fov.py",
+    "source": "Depth Pro 2/code/src/depth_pro_2/network/fov.py",
+    "restore": "Depth Pro 2/code/src/depth_pro_2/network/fov.py",
+    "bytes": 8213,
+    "sha256": "fab6732b293403f7eadff32710bf14311dd957513042eaaac73b915d49d19dfb"
+  },
+  {
+    "archive": "code/Depth Pro 2/code/src/depth_pro_2/streaming.py",
+    "source": "Depth Pro 2/code/src/depth_pro_2/streaming.py",
+    "restore": "Depth Pro 2/code/src/depth_pro_2/streaming.py",
+    "bytes": 6027,
+    "sha256": "f6feb102911221161fbf15576c983b7bc07449e9a3a620e3f7f4c32d602415c2"
+  },
+  {
+    "archive": "code/Depth Pro 2/code/src/depth_pro_2/utils.py",
+    "source": "Depth Pro 2/code/src/depth_pro_2/utils.py",
+    "restore": "Depth Pro 2/code/src/depth_pro_2/utils.py",
+    "bytes": 2822,
+    "sha256": "eb459fd736e9e8a9287985b3d33ccca9e18d126ab2b5eb27c41d37a6dd1be19b"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips/__init__.py",
+    "source": ".deps/miniworld/lpips/__init__.py",
+    "restore": ".deps/miniworld/lpips/__init__.py",
+    "bytes": 4846,
+    "sha256": "36ee004a45e2cc2c5ab47fa3955f00c0e41f6a151ef0249fb6f362533ed58b22"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips/lpips.py",
+    "source": ".deps/miniworld/lpips/lpips.py",
+    "restore": ".deps/miniworld/lpips/lpips.py",
+    "bytes": 10101,
+    "sha256": "780d09b907cb9b661e0ae28b2d163ddfba92f9e870d7feba34d4790cc6590658"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips/pretrained_networks.py",
+    "source": ".deps/miniworld/lpips/pretrained_networks.py",
+    "restore": ".deps/miniworld/lpips/pretrained_networks.py",
+    "bytes": 6507,
+    "sha256": "6a27f714c51796db466e86bebba6a617c1bfc4d566f3a1756497629c1248686e"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips/trainer.py",
+    "source": ".deps/miniworld/lpips/trainer.py",
+    "restore": ".deps/miniworld/lpips/trainer.py",
+    "bytes": 11421,
+    "sha256": "c44726c274bd31ff20cc1491375a3dc930e61e5dc2660a63e863ce607ceac213"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips/weights/v0.0/alex.pth",
+    "source": ".deps/miniworld/lpips/weights/v0.0/alex.pth",
+    "restore": ".deps/miniworld/lpips/weights/v0.0/alex.pth",
+    "bytes": 5455,
+    "sha256": "18720f55913d0af89042f13faa7e536a6ce1444a0914e6db9461355ece1e8cd5"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips/weights/v0.0/squeeze.pth",
+    "source": ".deps/miniworld/lpips/weights/v0.0/squeeze.pth",
+    "restore": ".deps/miniworld/lpips/weights/v0.0/squeeze.pth",
+    "bytes": 10057,
+    "sha256": "c27abd3a0145541baa50990817df58d3759c3f8154949f42af3b59b4e042d0bf"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips/weights/v0.0/vgg.pth",
+    "source": ".deps/miniworld/lpips/weights/v0.0/vgg.pth",
+    "restore": ".deps/miniworld/lpips/weights/v0.0/vgg.pth",
+    "bytes": 6735,
+    "sha256": "b9e4236260c3dd988fc79d2a48d645d885afcbb21f9fd595e6744cf7419b582c"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips/weights/v0.1/alex.pth",
+    "source": ".deps/miniworld/lpips/weights/v0.1/alex.pth",
+    "restore": ".deps/miniworld/lpips/weights/v0.1/alex.pth",
+    "bytes": 6009,
+    "sha256": "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips/weights/v0.1/squeeze.pth",
+    "source": ".deps/miniworld/lpips/weights/v0.1/squeeze.pth",
+    "restore": ".deps/miniworld/lpips/weights/v0.1/squeeze.pth",
+    "bytes": 10811,
+    "sha256": "4a5350f23600cb79923ce65bb07cbf57dca461329894153e05a1346bd531cf76"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips/weights/v0.1/vgg.pth",
+    "source": ".deps/miniworld/lpips/weights/v0.1/vgg.pth",
+    "restore": ".deps/miniworld/lpips/weights/v0.1/vgg.pth",
+    "bytes": 7289,
+    "sha256": "a78928a0af1e5f0fcb1f3b9e8f8c3a2a5a3de244d830ad5c1feddc79b8432868"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips-0.1.4.dist-info/INSTALLER",
+    "source": ".deps/miniworld/lpips-0.1.4.dist-info/INSTALLER",
+    "restore": ".deps/miniworld/lpips-0.1.4.dist-info/INSTALLER",
+    "bytes": 4,
+    "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips-0.1.4.dist-info/LICENSE",
+    "source": ".deps/miniworld/lpips-0.1.4.dist-info/LICENSE",
+    "restore": ".deps/miniworld/lpips-0.1.4.dist-info/LICENSE",
+    "bytes": 1357,
+    "sha256": "59d091d66b48f09a8a5107216f2007d9e775ffb4cc467a25733ec25f7c5c8fa1"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips-0.1.4.dist-info/METADATA",
+    "source": ".deps/miniworld/lpips-0.1.4.dist-info/METADATA",
+    "restore": ".deps/miniworld/lpips-0.1.4.dist-info/METADATA",
+    "bytes": 10852,
+    "sha256": "cbd4a3730b2c9390741cdbad69661a87cabdc2796f1efc530bc46b738745b9b5"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips-0.1.4.dist-info/RECORD",
+    "source": ".deps/miniworld/lpips-0.1.4.dist-info/RECORD",
+    "restore": ".deps/miniworld/lpips-0.1.4.dist-info/RECORD",
+    "bytes": 1569,
+    "sha256": "2c0f64520fcaad0d6217b0e88e14edf21e0306a13fd71e385001e3dbe13258d8"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips-0.1.4.dist-info/REQUESTED",
+    "source": ".deps/miniworld/lpips-0.1.4.dist-info/REQUESTED",
+    "restore": ".deps/miniworld/lpips-0.1.4.dist-info/REQUESTED",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips-0.1.4.dist-info/WHEEL",
+    "source": ".deps/miniworld/lpips-0.1.4.dist-info/WHEEL",
+    "restore": ".deps/miniworld/lpips-0.1.4.dist-info/WHEEL",
+    "bytes": 92,
+    "sha256": "3aa464174798e461ecb0ca2b16395b4c8ab4ef6be91e917ad1f21003a952f710"
+  },
+  {
+    "archive": "code/.deps/miniworld/lpips-0.1.4.dist-info/top_level.txt",
+    "source": ".deps/miniworld/lpips-0.1.4.dist-info/top_level.txt",
+    "restore": ".deps/miniworld/lpips-0.1.4.dist-info/top_level.txt",
+    "bytes": 6,
+    "sha256": "00707937b7ddbfdc2e03a40114a60c2150e0d3258541e72d9a5b8e7335a3528a"
+  },
+  {
+    "archive": "code/.deps/miniworld/torch-cache/checkpoints/squeezenet1_1-b8a52dc0.pth",
+    "source": ".deps/miniworld/torch-cache/checkpoints/squeezenet1_1-b8a52dc0.pth",
+    "restore": ".deps/miniworld/torch-cache/checkpoints/squeezenet1_1-b8a52dc0.pth",
+    "bytes": 4958839,
+    "sha256": "b8a52dc049b60e4b6ab68ad0df457362afab8b6304b2febdc1650a5dab4d7e7b"
+  },
+  {
+    "archive": "code/patches/miniworld-bare-checkpoint.patch",
+    "source": "patches/miniworld-bare-checkpoint.patch",
+    "restore": "patches/miniworld-bare-checkpoint.patch",
+    "bytes": 796,
+    "sha256": "12f02ac5a6f3a5e431e3f63653b69dc3040755c7ec85518a654669c836fe2dd4"
+  },
+  {
+    "archive": "code/patches/miniworld-optional-decord.patch",
+    "source": "patches/miniworld-optional-decord.patch",
+    "restore": "patches/miniworld-optional-decord.patch",
+    "bytes": 1750,
+    "sha256": "42ff31a0802578d9c517eef02d7041a1b2be297d4cc15091654b01e809cfcb0d"
+  },
+  {
+    "archive": "code/source/MiniWorld/README.md",
+    "source": "source/MiniWorld/README.md",
+    "restore": "source/MiniWorld/README.md",
+    "bytes": 17350,
+    "sha256": "cf3b61008a2e1d5930d73334750f0bbd18c306a23fe921edb5f76735ff15e912"
+  },
+  {
+    "archive": "code/source/MiniWorld/README_zh.md",
+    "source": "source/MiniWorld/README_zh.md",
+    "restore": "source/MiniWorld/README_zh.md",
+    "bytes": 16663,
+    "sha256": "4f4fe4aae7d2c7a576984e8ed153de4b8384fcbbe8fe967f8bf5850299daac66"
+  },
+  {
+    "archive": "code/source/MiniWorld/requirements.txt",
+    "source": "source/MiniWorld/requirements.txt",
+    "restore": "source/MiniWorld/requirements.txt",
+    "bytes": 129,
+    "sha256": "5e563c2fa393e22f52f4df132e66dc85e5f319eb8717c2a4d2bf9b0ebffcd20d"
+  },
+  {
+    "archive": "code/Depth Pro 2/code/pyproject.toml",
+    "source": "Depth Pro 2/code/pyproject.toml",
+    "restore": "Depth Pro 2/code/pyproject.toml",
+    "bytes": 789,
+    "sha256": "dbac99bdf44d810fff9309630e8ccf2a9cb709dd816cddd2f263a16e28651cc8"
+  },
+  {
+    "archive": "code/Depth Pro 2/code/README.md",
+    "source": "Depth Pro 2/code/README.md",
+    "restore": "Depth Pro 2/code/README.md",
+    "bytes": 10516,
+    "sha256": "77e9ce52bce90734a8c8ac5bd250872596ed5c772eef099889ea032761f3e2e6"
+  },
+  {
+    "archive": "code/Depth Pro 2/code/ACKNOWLEDGEMENTS",
+    "source": "Depth Pro 2/code/ACKNOWLEDGEMENTS",
+    "restore": "Depth Pro 2/code/ACKNOWLEDGEMENTS",
+    "bytes": 19678,
+    "sha256": "a90f9f0569f9be831e78db3ca9a339a855c2ed7dbf545e5fdc86fa8bc3702773"
+  },
+  {
+    "archive": "licenses/Depth Pro 2/code/LICENSE",
+    "source": "Depth Pro 2/code/LICENSE",
+    "restore": "Depth Pro 2/code/LICENSE",
+    "bytes": 2660,
+    "sha256": "aa9b979cc918cace3726031bb32dcde0f1d4666db65dbed1bbe19a7ac62d3f02"
+  },
+  {
+    "archive": "licenses/Depth Pro 2/code/LICENSE_MODEL",
+    "source": "Depth Pro 2/code/LICENSE_MODEL",
+    "restore": "Depth Pro 2/code/LICENSE_MODEL",
+    "bytes": 5815,
+    "sha256": "343c50837f76e2536440b8fd0faf5038cf75e883b49334b79a2f826f55510c5b"
+  },
+  {
+    "archive": "licenses/Depth Pro 2/models/DepthPro2-S/LICENSE",
+    "source": "Depth Pro 2/models/DepthPro2-S/LICENSE",
+    "restore": "Depth Pro 2/models/DepthPro2-S/LICENSE",
+    "bytes": 5815,
+    "sha256": "343c50837f76e2536440b8fd0faf5038cf75e883b49334b79a2f826f55510c5b"
+  },
+  {
+    "archive": "licenses/.deps/miniworld/lpips-0.1.4.dist-info/LICENSE",
+    "source": ".deps/miniworld/lpips-0.1.4.dist-info/LICENSE",
+    "restore": ".deps/miniworld/lpips-0.1.4.dist-info/LICENSE",
+    "bytes": 1357,
+    "sha256": "59d091d66b48f09a8a5107216f2007d9e775ffb4cc467a25733ec25f7c5c8fa1"
+  },
+  {
+    "archive": "licenses/miniworld-hf.json",
+    "source": "runs/miniworld-single-20261207/miniworld-hf.json",
+    "restore": "runs/miniworld-single-20261207/miniworld-hf.json",
+    "bytes": 1310,
+    "sha256": "106519ed2a2a5e4b18dcf9a361b690718342f72b408abf90467bd57a266a9ba6"
+  },
+  {
+    "archive": "licenses/wan-hf.json",
+    "source": "runs/miniworld-single-20261207/wan-hf.json",
+    "restore": "runs/miniworld-single-20261207/wan-hf.json",
+    "bytes": 4823,
+    "sha256": "45d8f322f6f05b573ae5848cb5a05063cd9e0886cbeef26c915cc39907230505"
+  },
+  {
+    "archive": "configs/DepthPro2-S/config.json",
+    "source": "Depth Pro 2/models/DepthPro2-S/config.json",
+    "restore": "Depth Pro 2/models/DepthPro2-S/config.json",
+    "bytes": 268,
+    "sha256": "42e0a8202b5260a1acbf4e8924745edf96feb0ebff75455c1e291e10505e8c04"
+  },
+  {
+    "archive": "configs/DepthPro2-S/README.md",
+    "source": "Depth Pro 2/models/DepthPro2-S/README.md",
+    "restore": "Depth Pro 2/models/DepthPro2-S/README.md",
+    "bytes": 4171,
+    "sha256": "33bd227a88cd40099758ba46ea8e3430d60843afb1ab600d793e486a786d585d"
+  },
+  {
+    "archive": "configs/sealed-final-recipe-deterministic.json",
+    "source": "runs/miniworld-optimize-20261207/sealed-final-recipe-deterministic.json",
+    "restore": "runs/miniworld-optimize-20261207/sealed-final-recipe-deterministic.json",
+    "bytes": 14837,
+    "sha256": "b7fd5b12c3aa805ab2cfee17b847d95ddbfd36c0035777eabd3accade0436865"
+  },
+  {
+    "archive": "evaluation/launch.json",
+    "source": "runs/miniworld-verified-online-20261208/launch.json",
+    "restore": "runs/miniworld-verified-online-20261208/launch.json",
+    "bytes": 5963,
+    "sha256": "71bd82693ea00e206541c943e6011e90929e9ea3288cb479fa951e9aac5b630f"
+  },
+  {
+    "archive": "evaluation/scorer-launch.json",
+    "source": "runs/miniworld-verified-online-20261208/scorer-launch.json",
+    "restore": "runs/miniworld-verified-online-20261208/scorer-launch.json",
+    "bytes": 3082,
+    "sha256": "3f668c3a4ba4f6704839789e1aa271165e95a2415c3666ae957dc0967e733bea"
+  },
+  {
+    "archive": "evaluation/evaluation-plan.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluation-plan.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluation-plan.json",
+    "bytes": 2514,
+    "sha256": "8824f94ac0cd58912c0e042e2b1a0eb6c90ee20e5ab4414404c7ab203b383336"
+  },
+  {
+    "archive": "evaluation/runtime-evidence.json",
+    "source": "runs/miniworld-verified-online-20261208/runtime-evidence.json",
+    "restore": "runs/miniworld-verified-online-20261208/runtime-evidence.json",
+    "bytes": 27198,
+    "sha256": "501589dd524d9071ece137bf719e38373ce7ce6d6e0b3e9ccc9f1ae6c36e6d39"
+  },
+  {
+    "archive": "evaluation/source-day.json",
+    "source": "runs/miniworld-verified-online-20261208/source-day.json",
+    "restore": "runs/miniworld-verified-online-20261208/source-day.json",
+    "bytes": 3895,
+    "sha256": "e0c4bfbd522ccde6380292490b832f4efaef08eb9240738e3e60de3cdb806a8a"
+  },
+  {
+    "archive": "evaluation/source-night.json",
+    "source": "runs/miniworld-verified-online-20261208/source-night.json",
+    "restore": "runs/miniworld-verified-online-20261208/source-night.json",
+    "bytes": 3901,
+    "sha256": "38fe7c26992eac43a0746e3f598b0eca4c37236087ab3d37ff975426fcafaf19"
+  },
+  {
+    "archive": "evaluation/data-independence.json",
+    "source": "runs/miniworld-verified-online-20261208/data-independence.json",
+    "restore": "runs/miniworld-verified-online-20261208/data-independence.json",
+    "bytes": 120465,
+    "sha256": "32b4ca42e9098cad64efba051813e74e60285cd8d48a9656986a5d2a5c9b6157"
+  },
+  {
+    "archive": "evaluation/delivery-summary.json",
+    "source": "runs/miniworld-verified-online-20261208/delivery-summary.json",
+    "restore": "runs/miniworld-verified-online-20261208/delivery-summary.json",
+    "bytes": 37837,
+    "sha256": "d1d4645ee7cf1ffb228ad243eab64fc2a76e3b77a4ad6606e7d19616c478bd72"
+  },
+  {
+    "archive": "evaluation/delivery-validation.json",
+    "source": "runs/miniworld-verified-online-20261208/delivery-validation.json",
+    "restore": "runs/miniworld-verified-online-20261208/delivery-validation.json",
+    "bytes": 3369,
+    "sha256": "4a0462a73a7ff392b49a6114d8189c0f3e917569519a87e3719a16ca6ab6ec88"
+  },
+  {
+    "archive": "evaluation/independent-audit-final.json",
+    "source": "runs/miniworld-verified-online-20261208/independent-audit-final.json",
+    "restore": "runs/miniworld-verified-online-20261208/independent-audit-final.json",
+    "bytes": 17617,
+    "sha256": "a794f75fd48ceac4b316e01f0ac42b178e51206ae2a53de369e9536c37d9fbb7"
+  },
+  {
+    "archive": "evaluation/independent-audit-final.log",
+    "source": "runs/miniworld-verified-online-20261208/independent-audit-final.log",
+    "restore": "runs/miniworld-verified-online-20261208/independent-audit-final.log",
+    "bytes": 1484,
+    "sha256": "cb521d334e9fb1190b29ed7b851528c585a60c2a6d7f4068080c2288f372e6dc"
+  },
+  {
+    "archive": "evaluation/independent-audit-plan.json",
+    "source": "runs/miniworld-verified-online-20261208/independent-audit-plan.json",
+    "restore": "runs/miniworld-verified-online-20261208/independent-audit-plan.json",
+    "bytes": 1055,
+    "sha256": "b02ad36b5f47f495008320f164ceae48e4c5d3520f73038590a3895b733705c1"
+  },
+  {
+    "archive": "evaluation/evidence.json",
+    "source": "runs/miniworld-verified-online-20261208/evidence.json",
+    "restore": "runs/miniworld-verified-online-20261208/evidence.json",
+    "bytes": 20345,
+    "sha256": "fb721caa2c71f2a2565951e7d33652e4a1c308b8bbd5731d933100ddace17738"
+  },
+  {
+    "archive": "evaluation/source-snapshot-sha256.json",
+    "source": "runs/miniworld-verified-online-20261208/source-snapshot-sha256.json",
+    "restore": "runs/miniworld-verified-online-20261208/source-snapshot-sha256.json",
+    "bytes": 11746,
+    "sha256": "9a8de032bd6f3b638e033295a407d984834ce683b49df4e28f8126eb11961e66"
+  },
+  {
+    "archive": "evaluation/warmups.jsonl",
+    "source": "runs/miniworld-verified-online-20261208/warmups.jsonl",
+    "restore": "runs/miniworld-verified-online-20261208/warmups.jsonl",
+    "bytes": 426,
+    "sha256": "f33eec9019f37846cee637aa6ff9237be649c018d01cecc65efb4f69be44f70c"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000001.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000001.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000001.json",
+    "bytes": 26848,
+    "sha256": "31eccd3b2ab970a670814f129fdbd5b237558930f60a6660ad6ef019a53e8d32"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000003.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000003.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000003.json",
+    "bytes": 26747,
+    "sha256": "d73163bfca8fd90685ee2fa2f163e9d7bf16cbdacd0b32a7e851630140677d54"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000007.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000007.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000007.json",
+    "bytes": 26928,
+    "sha256": "ba1207f1a164589f67d72b61ec0466084e1ecf053d0409fa1849b7e84ff73782"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000010.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000010.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000010.json",
+    "bytes": 26895,
+    "sha256": "1b5e9f8a76fe261b537bf9d157d7a5b4701375c3e1d8395c66b9c67b4a13d6fe"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000013.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000013.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000013.json",
+    "bytes": 26910,
+    "sha256": "0719c96009e096af6bd225a08f047eecec7eea63e1a3a9ad0e35ec64ce68775d"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000016.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000016.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000016.json",
+    "bytes": 26910,
+    "sha256": "bd2b4128cb9f13601de8c34a6be1592fd79201025ddb1b83fcfeee215ad3df7f"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000019.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000019.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000019.json",
+    "bytes": 26951,
+    "sha256": "8d0fab9759fe90a31cfa48aa553bf184521bfc42c72a27885fa4cccce3f8b35d"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000022.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000022.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000022.json",
+    "bytes": 26877,
+    "sha256": "1873b3a7b9250c1dbbfc20ccef1cbab1712dfc9404789b9439630ec25b7739f0"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000025.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000025.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000025.json",
+    "bytes": 26849,
+    "sha256": "1228f4f3416dde1317ed4812c33ba0903a33fee0f3bd3cd8b1c87e29587d7b03"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000029.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000029.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000029.json",
+    "bytes": 26880,
+    "sha256": "97be49e9fb542094edebde0d1d809786b992802d9bb2b8e4028999b5852b20df"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000032.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000032.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000032.json",
+    "bytes": 26855,
+    "sha256": "0e58391d3aaa5f43d0af22e8acb28321fadef3684a5bdbc14a99a1742dcf204d"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000035.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000035.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000035.json",
+    "bytes": 26874,
+    "sha256": "2d79cf0ea6fb0f4cf2393b0bc2dada9bbc8369db0828a2696462b8cf9589f0a7"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000038.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000038.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000038.json",
+    "bytes": 26875,
+    "sha256": "d78ac00186ce1133d55a6a95f4f095e24af394dd871bd8c70e92e6d59b56947f"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000041.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000041.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000041.json",
+    "bytes": 26909,
+    "sha256": "9d95f77b9065393b52fa0114ba19c8c0772bbd9f4a24515cc358fc3d3658e6b6"
+  },
+  {
+    "archive": "evaluation/evaluations/e00001-s000044.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000044.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00001-s000044.json",
+    "bytes": 17323,
+    "sha256": "ff0ce70751e1a5206d6abcfa9fecd1e4a4de04ac4e273f41baffa13d03b8c3b9"
+  },
+  {
+    "archive": "evaluation/evaluations/e00002-s000049.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000049.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000049.json",
+    "bytes": 26865,
+    "sha256": "c618dd7fe390e8af2c8e26ede4a4db063a3afba176c9861e2f14d1ac44135721"
+  },
+  {
+    "archive": "evaluation/evaluations/e00002-s000052.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000052.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000052.json",
+    "bytes": 26865,
+    "sha256": "935012dfadee4298c395dc49cdc6e15e098d24fc3d1936827293dc6b7339926f"
+  },
+  {
+    "archive": "evaluation/evaluations/e00002-s000055.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000055.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000055.json",
+    "bytes": 26754,
+    "sha256": "432430e52eb921719446648e53c788aeee27252f267334731591e33dfcda79fd"
+  },
+  {
+    "archive": "evaluation/evaluations/e00002-s000058.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000058.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000058.json",
+    "bytes": 26849,
+    "sha256": "b8da9cbf69f329eb25b6ee8bcf993a99d053d214ae7a4df0cd178556cd34ba44"
+  },
+  {
+    "archive": "evaluation/evaluations/e00002-s000061.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000061.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000061.json",
+    "bytes": 26896,
+    "sha256": "68d37f290a44d371d6f020d095a2cf32e34c515b06fd5c0beedf8a7129f07d50"
+  },
+  {
+    "archive": "evaluation/evaluations/e00002-s000064.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000064.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000064.json",
+    "bytes": 26895,
+    "sha256": "5fdf1685f5fc11d7572e3ce783444482ada59e30436c836ab25a3fc1d445c8f1"
+  },
+  {
+    "archive": "evaluation/evaluations/e00002-s000068.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000068.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000068.json",
+    "bytes": 26873,
+    "sha256": "d68e390a53412ecaa6500d6a5cd5a9fb6cf2e15ce0f249047f99cd660e5ab1fd"
+  },
+  {
+    "archive": "evaluation/evaluations/e00002-s000071.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000071.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000071.json",
+    "bytes": 26883,
+    "sha256": "f8af46bd152b62ecf203825b372ed0cf0f369fcb2dadb465d5393c11be53738b"
+  },
+  {
+    "archive": "evaluation/evaluations/e00002-s000074.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000074.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000074.json",
+    "bytes": 26885,
+    "sha256": "0351f968a49eca59e7ec67c22641854a8cb1fe26016a74ebc836082380fd2037"
+  },
+  {
+    "archive": "evaluation/evaluations/e00002-s000077.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000077.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000077.json",
+    "bytes": 26840,
+    "sha256": "ed08205a215b7efb512ed8899f9e474040775e67e4293392d351392104e89170"
+  },
+  {
+    "archive": "evaluation/evaluations/e00002-s000080.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000080.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000080.json",
+    "bytes": 26788,
+    "sha256": "023d2c6c5c6b7363b40dccd58ab878835f3ce77d9079af92723538e513fe2919"
+  },
+  {
+    "archive": "evaluation/evaluations/e00002-s000083.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000083.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00002-s000083.json",
+    "bytes": 17291,
+    "sha256": "699df427c95b4c18ab822674375aaf01345cd9296c5ed17cd1477dac03185910"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000086.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000086.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000086.json",
+    "bytes": 26751,
+    "sha256": "e62d077085892db1195ea08a88356a3959861c9a9cf51ead70473705d9cc9735"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000088.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000088.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000088.json",
+    "bytes": 26945,
+    "sha256": "4f8a378d6f644a810fc261d8654d469a1ab1e52f6a5a6c98422ffead7a33ab65"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000092.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000092.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000092.json",
+    "bytes": 26925,
+    "sha256": "729e8317948cf16f80d4e8af1c7488020a854965c5f8a65a45887e7f1deec769"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000095.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000095.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000095.json",
+    "bytes": 26956,
+    "sha256": "69b3d2e646c743b36b02aafb132a39ca1089a1243e25b67ed8e92c0ff83218a8"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000098.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000098.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000098.json",
+    "bytes": 26941,
+    "sha256": "ebd0a414629a1e7f4f263693df8087182e942cd4197812f3e5b4d6f6c425db0c"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000101.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000101.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000101.json",
+    "bytes": 26981,
+    "sha256": "4faccfc28daefe62b31edbe6d19bb3f0f6db14ef54fcd2ad5f7de92795c49e4f"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000104.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000104.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000104.json",
+    "bytes": 26794,
+    "sha256": "206e8173e15525db8876bb3c861b620bebf4445c64a35527b176f055e1443925"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000107.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000107.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000107.json",
+    "bytes": 26903,
+    "sha256": "7c4aeafcad128c836d8beaea79df8faaccef44e18f09ebbbf841b2eac9fb1d51"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000110.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000110.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000110.json",
+    "bytes": 26852,
+    "sha256": "05ec9b3ae811d054dcff83f1742f90542a870adae487c4802411d2fa74b835ca"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000114.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000114.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000114.json",
+    "bytes": 26819,
+    "sha256": "07bf58e4edd8d57694bc28f1125157b5b953a60ad0c8d0e81b470787c532ec0b"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000117.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000117.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000117.json",
+    "bytes": 26886,
+    "sha256": "8769e06759d3566ae3e040dc6b8fa9d58f7b8f399f20017230acf58b02787dfd"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000120.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000120.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000120.json",
+    "bytes": 26893,
+    "sha256": "71915b7d5b586b76fd4f954f0b7ed1083024a66bc2a909d0c165f16c06615d44"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000123.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000123.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000123.json",
+    "bytes": 26897,
+    "sha256": "dc638adb66c3d16d9d7e2adeb2731a4820afea011c1c1abaac3d7dfe8695efc5"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000126.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000126.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000126.json",
+    "bytes": 26953,
+    "sha256": "7d5a7b348c6214caddc075f075db7aca820cb732375b593bc6c478bf6f5b030a"
+  },
+  {
+    "archive": "evaluation/evaluations/e00003-s000129.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000129.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00003-s000129.json",
+    "bytes": 17372,
+    "sha256": "b0eff2396116fafa5aa73f65035c32b75df8f79e172baf0f206f01ea70adcf21"
+  },
+  {
+    "archive": "evaluation/evaluations/e00004-s000134.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000134.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000134.json",
+    "bytes": 27741,
+    "sha256": "538926b72b37a38856159b65ac372cd2759d0bfbe2232336c3bc0ea3f41e3cad"
+  },
+  {
+    "archive": "evaluation/evaluations/e00004-s000140.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000140.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000140.json",
+    "bytes": 27710,
+    "sha256": "6ad96ed8fd01267188a1f3384e213c571cfd84e20ecbd930e44c31d046d97bdc"
+  },
+  {
+    "archive": "evaluation/evaluations/e00004-s000143.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000143.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000143.json",
+    "bytes": 27762,
+    "sha256": "a8af73ac58a79682603fb00566ca6d9cc68d29e380d38580f0e5e091aa139aa4"
+  },
+  {
+    "archive": "evaluation/evaluations/e00004-s000146.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000146.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000146.json",
+    "bytes": 27749,
+    "sha256": "dd2dffb1060616cd2699471ca791ecfcc01a992ffa7040ae7dac10356ceac469"
+  },
+  {
+    "archive": "evaluation/evaluations/e00004-s000149.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000149.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000149.json",
+    "bytes": 27699,
+    "sha256": "9959b0a2cabb8b201aecd02924238a1ad7cb5cd07cf1cc73382fdf1cbad4d46f"
+  },
+  {
+    "archive": "evaluation/evaluations/e00004-s000153.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000153.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000153.json",
+    "bytes": 27734,
+    "sha256": "fcca9deee0c4216424f05c4bf6bfe27c2dedfb808fd4d8d16c0adaf646030859"
+  },
+  {
+    "archive": "evaluation/evaluations/e00004-s000156.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000156.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000156.json",
+    "bytes": 27720,
+    "sha256": "e86e7f10526652262dc35efd53f06d0fdfe1fd1098541b2163a0c52ab3245274"
+  },
+  {
+    "archive": "evaluation/evaluations/e00004-s000159.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000159.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000159.json",
+    "bytes": 27645,
+    "sha256": "9679228eb4e081884b302df5a4971438802356acb77abdfa0f7f539d4b919a0c"
+  },
+  {
+    "archive": "evaluation/evaluations/e00004-s000162.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000162.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000162.json",
+    "bytes": 27738,
+    "sha256": "a604d77c8d2fec4a18995f71bb58fbb20bb9764bf5f10aae8fa0796fb53805ad"
+  },
+  {
+    "archive": "evaluation/evaluations/e00004-s000165.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000165.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000165.json",
+    "bytes": 27666,
+    "sha256": "cb53172b1329eca6b156c0afd8b9ee27e8554ebfe4cc7efa110f71f877e3132a"
+  },
+  {
+    "archive": "evaluation/evaluations/e00004-s000168.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000168.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000168.json",
+    "bytes": 27722,
+    "sha256": "89097cd927f2f5e05da5fc14d4909daa6c857a57f1c94811ed9ffd21078cddfc"
+  },
+  {
+    "archive": "evaluation/evaluations/e00004-s000172.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000172.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000172.json",
+    "bytes": 27731,
+    "sha256": "fd109c9f665d0a2d74cb22cc3a3a8b581faa305a3bac2dc854bdf8b6d82965aa"
+  },
+  {
+    "archive": "evaluation/evaluations/e00004-s000175.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000175.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00004-s000175.json",
+    "bytes": 17769,
+    "sha256": "693b28a2fdfe8b85421dc58198f86de95e2f2f27c38c0058b0e77ccdd2a30489"
+  },
+  {
+    "archive": "evaluation/evaluations/e00005-s000183.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000183.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000183.json",
+    "bytes": 27675,
+    "sha256": "50ac3faa790c03af03134ebbe1c813c0f5c36abf641705575523a87f405b577d"
+  },
+  {
+    "archive": "evaluation/evaluations/e00005-s000189.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000189.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000189.json",
+    "bytes": 27612,
+    "sha256": "50da09d552432c91aefb3e53172a15584c5344d17229bec563a873331cd81756"
+  },
+  {
+    "archive": "evaluation/evaluations/e00005-s000192.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000192.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000192.json",
+    "bytes": 27634,
+    "sha256": "18223e8efef4ee31c0115d4cf79cda9fcd0a45b1e8d4c6570f53aced787b39ff"
+  },
+  {
+    "archive": "evaluation/evaluations/e00005-s000196.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000196.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000196.json",
+    "bytes": 27722,
+    "sha256": "e6758ea4f027b05b533388da4e8e7a276696e30bad387e68b7013e7e23dccb96"
+  },
+  {
+    "archive": "evaluation/evaluations/e00005-s000199.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000199.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000199.json",
+    "bytes": 27766,
+    "sha256": "25aca7ff5bd241ef65c8e2c425445d9a22a38407d729ab903a942357d50f966f"
+  },
+  {
+    "archive": "evaluation/evaluations/e00005-s000202.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000202.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000202.json",
+    "bytes": 27717,
+    "sha256": "d5d013331ec9563f6cf0f86542a31a4740d9b501102cf35dd0241b6aa569bc76"
+  },
+  {
+    "archive": "evaluation/evaluations/e00005-s000205.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000205.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000205.json",
+    "bytes": 27722,
+    "sha256": "4a675fc911477f077ef5736d1b505fa8673821fd4e1fcd223d3fa3fea7dd1112"
+  },
+  {
+    "archive": "evaluation/evaluations/e00005-s000208.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000208.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000208.json",
+    "bytes": 27726,
+    "sha256": "9c3a415a7df6e5a4ac898f8bcf5149d4ea2b5da4df372657a74622ae6656738d"
+  },
+  {
+    "archive": "evaluation/evaluations/e00005-s000211.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000211.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000211.json",
+    "bytes": 27747,
+    "sha256": "6aa450135fc9d32ee2cffdec0787882d19a919b7cdcceb550df821ff38b163f5"
+  },
+  {
+    "archive": "evaluation/evaluations/e00005-s000215.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000215.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000215.json",
+    "bytes": 27728,
+    "sha256": "2ae420e0e7240edf854bd4727c5d1d6ecb37336968d678a4509218c65aad1549"
+  },
+  {
+    "archive": "evaluation/evaluations/e00005-s000218.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000218.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000218.json",
+    "bytes": 27747,
+    "sha256": "1324d715ddb4f0ee4286056574f6ed990b6542d7995efd6abe8c1e187911841f"
+  },
+  {
+    "archive": "evaluation/evaluations/e00005-s000221.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000221.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00005-s000221.json",
+    "bytes": 17782,
+    "sha256": "51a02d0585e977b8edfd471a22c327c7573a8e62b6a87000707c319f419d5a0a"
+  },
+  {
+    "archive": "evaluation/evaluations/e00006-s000232.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000232.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000232.json",
+    "bytes": 27766,
+    "sha256": "bb45a9070e365e87f5d93c79a64e51d6cad273d3c3ea5a8863fcc30cb08c0b13"
+  },
+  {
+    "archive": "evaluation/evaluations/e00006-s000239.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000239.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000239.json",
+    "bytes": 27775,
+    "sha256": "63eefd9cf74bbec3ed5684677e3eb074e0438ee28240f3d879e3751474e67234"
+  },
+  {
+    "archive": "evaluation/evaluations/e00006-s000242.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000242.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000242.json",
+    "bytes": 27735,
+    "sha256": "e7a4ab398c74c5d24c4f43e0316d1fcfc0d8dcc0082a89377bfbb0199eb40a19"
+  },
+  {
+    "archive": "evaluation/evaluations/e00006-s000245.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000245.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000245.json",
+    "bytes": 27731,
+    "sha256": "a8d06f813a803c7108922aab93556e205c53dd9e9607bef7270e0036ac3f84a5"
+  },
+  {
+    "archive": "evaluation/evaluations/e00006-s000248.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000248.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000248.json",
+    "bytes": 27727,
+    "sha256": "89b1118b17b125110aa690d1b57aed056a1491f86e66b3e05da47c16a313bde0"
+  },
+  {
+    "archive": "evaluation/evaluations/e00006-s000251.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000251.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000251.json",
+    "bytes": 27730,
+    "sha256": "1723d3a60a23e10856aac679baba09d2793ab7f2bf4b25e04d12e62d00f44db9"
+  },
+  {
+    "archive": "evaluation/evaluations/e00006-s000254.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000254.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000254.json",
+    "bytes": 27716,
+    "sha256": "2abebbb04c9192eebe5163b1bfd728e5ba35d2241b636010a77330621cc552a3"
+  },
+  {
+    "archive": "evaluation/evaluations/e00006-s000257.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000257.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000257.json",
+    "bytes": 27693,
+    "sha256": "99c5ce45ab77db86d0de36ad508cc0a8f94fa27b9dfa44bf0332393aa17054d0"
+  },
+  {
+    "archive": "evaluation/evaluations/e00006-s000261.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000261.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000261.json",
+    "bytes": 27710,
+    "sha256": "ff72f9b63ec72104ab7b7a735c3fffccec45c0461b54c2d7c20e95f9f8363b56"
+  },
+  {
+    "archive": "evaluation/evaluations/e00006-s000264.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000264.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000264.json",
+    "bytes": 27795,
+    "sha256": "408df24b32eaa1a3fec87ad337874826ebb34deedc6b7e669ca0ae12eac9619f"
+  },
+  {
+    "archive": "evaluation/evaluations/e00006-s000267.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000267.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00006-s000267.json",
+    "bytes": 17791,
+    "sha256": "72da35d289644c2010ac2d7dd241bc47f077a7eeb87b793dae248c72bc7a7e9d"
+  },
+  {
+    "archive": "evaluation/evaluations/e00007-s000272.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000272.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000272.json",
+    "bytes": 27772,
+    "sha256": "18d48358dbca1c9e630fd14bc3ff4074ff9cd4e39a49aa9bb7b99c0d94425f48"
+  },
+  {
+    "archive": "evaluation/evaluations/e00007-s000278.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000278.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000278.json",
+    "bytes": 27725,
+    "sha256": "4859e02c66b4b94d89fa94a1f9243f82c4357906bbebcc00c78e2e6ca882a82a"
+  },
+  {
+    "archive": "evaluation/evaluations/e00007-s000281.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000281.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000281.json",
+    "bytes": 27736,
+    "sha256": "eec8672196f8e108277bac4e00292ff663f51e0e55179b2e71ff193bac6323da"
+  },
+  {
+    "archive": "evaluation/evaluations/e00007-s000284.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000284.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000284.json",
+    "bytes": 27761,
+    "sha256": "db6dfc17a2b5bc091a66dd0754a049ef0f37318f4845b74f43723ecfe5e2eaa0"
+  },
+  {
+    "archive": "evaluation/evaluations/e00007-s000287.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000287.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000287.json",
+    "bytes": 27736,
+    "sha256": "a77e2167137018e8e167ab8d68e2287446d6b6e189ab8f58be273c3e9b4ba5d9"
+  },
+  {
+    "archive": "evaluation/evaluations/e00007-s000291.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000291.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000291.json",
+    "bytes": 27674,
+    "sha256": "178b3231fb5e8304372f3c417588a6b7a63a3ceccc951778a9815d8e33ed51d5"
+  },
+  {
+    "archive": "evaluation/evaluations/e00007-s000294.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000294.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000294.json",
+    "bytes": 27734,
+    "sha256": "b35ba8e359074132dcde1f9d6b92e87febc4a737ba61ac16a7b43a3fee7ff1c1"
+  },
+  {
+    "archive": "evaluation/evaluations/e00007-s000297.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000297.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000297.json",
+    "bytes": 27766,
+    "sha256": "ead795a849a6436845b8603e5add6cbc4a3db413cb194920c9c2df8e6493ed11"
+  },
+  {
+    "archive": "evaluation/evaluations/e00007-s000300.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000300.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000300.json",
+    "bytes": 27751,
+    "sha256": "6f9b8f05756e3fc760f873af73f708eb9a64ed495c7ac1943eadedcda0aedd85"
+  },
+  {
+    "archive": "evaluation/evaluations/e00007-s000313.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000313.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00007-s000313.json",
+    "bytes": 17773,
+    "sha256": "85f30cdf007fbb6eb311e2b64996af7a7b5930d5c129edfe001fb48e5fdabe0b"
+  },
+  {
+    "archive": "evaluation/evaluations/e00008-s000321.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000321.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000321.json",
+    "bytes": 27740,
+    "sha256": "72f90e4e4762ce43b7ee30068c3f3d7ae92625862bc6aefb3d339643bda33893"
+  },
+  {
+    "archive": "evaluation/evaluations/e00008-s000324.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000324.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000324.json",
+    "bytes": 27783,
+    "sha256": "df1ee2bd3deae2ea3ee77da2d1489f191124d98fdb8b80f8e313b739bf85390b"
+  },
+  {
+    "archive": "evaluation/evaluations/e00008-s000327.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000327.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000327.json",
+    "bytes": 27771,
+    "sha256": "3977926f0366e23fe5eb170aee45baf172a0fe81fe55b5988ab30d28b49c7e45"
+  },
+  {
+    "archive": "evaluation/evaluations/e00008-s000337.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000337.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000337.json",
+    "bytes": 27747,
+    "sha256": "17de829ba8d1038b6300ac4082b4b246d8393e50fa41a4ed8cf7ebe2a00f7b0a"
+  },
+  {
+    "archive": "evaluation/evaluations/e00008-s000340.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000340.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000340.json",
+    "bytes": 27749,
+    "sha256": "ea9f88836c8b633bcba20168d3ca11d5bd604255c1b3e5fb5bd60371f3733378"
+  },
+  {
+    "archive": "evaluation/evaluations/e00008-s000343.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000343.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000343.json",
+    "bytes": 27713,
+    "sha256": "499020588e2636b4ceaa94d75ea1033e42c3383bcf8e166825eb973ad70c06d4"
+  },
+  {
+    "archive": "evaluation/evaluations/e00008-s000347.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000347.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000347.json",
+    "bytes": 27752,
+    "sha256": "a747f7acce63b51cdd98b435735701293cd9888776d48b18be9664383b44539e"
+  },
+  {
+    "archive": "evaluation/evaluations/e00008-s000350.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000350.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000350.json",
+    "bytes": 27706,
+    "sha256": "6cb5585633cfe639cbe510340f5d0bdab8ba2555d69c43dbc42ad5cb107b064e"
+  },
+  {
+    "archive": "evaluation/evaluations/e00008-s000353.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000353.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000353.json",
+    "bytes": 27708,
+    "sha256": "aa466c7ddd9dbd515a15cc5c216bc9ae33e7108138e79dcc53f697f90eb650fb"
+  },
+  {
+    "archive": "evaluation/evaluations/e00008-s000356.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000356.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00008-s000356.json",
+    "bytes": 27746,
+    "sha256": "51e594ff49217c3d5851307b5264d90276207bec1c834668744da2ea28cef613"
+  },
+  {
+    "archive": "evaluation/evaluations/e00009-s000367.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000367.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000367.json",
+    "bytes": 27772,
+    "sha256": "4d21852ccb55d8acc33514363cbb83289d17055447b5628c3b4c96cdd200e514"
+  },
+  {
+    "archive": "evaluation/evaluations/e00009-s000370.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000370.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000370.json",
+    "bytes": 27748,
+    "sha256": "322798eb213e95ae7f71ad43457cc242e6f30fa170b8f418f61ebf906c89a296"
+  },
+  {
+    "archive": "evaluation/evaluations/e00009-s000373.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000373.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000373.json",
+    "bytes": 27723,
+    "sha256": "25641ea143630052345b4389604fc654a87adc9e5973c500186ec9574f46db69"
+  },
+  {
+    "archive": "evaluation/evaluations/e00009-s000376.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000376.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000376.json",
+    "bytes": 27749,
+    "sha256": "9e617d7fc82157959f9f17c65212bb6e3b32b37d5bfea8b6b05b822cda92a633"
+  },
+  {
+    "archive": "evaluation/evaluations/e00009-s000379.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000379.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000379.json",
+    "bytes": 27736,
+    "sha256": "46bfcda1468941ea2151c963f40b01a218a1b880347efdf9ffad62144530a60d"
+  },
+  {
+    "archive": "evaluation/evaluations/e00009-s000382.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000382.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000382.json",
+    "bytes": 27739,
+    "sha256": "98e51463f5021fd2328a4bfafaa16a9e928db5ea14cde32d9439b4082e16f138"
+  },
+  {
+    "archive": "evaluation/evaluations/e00009-s000385.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000385.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000385.json",
+    "bytes": 27725,
+    "sha256": "22d524156fc54d326f0d15550c2f12b1fe2a71f38752530ecaef5db0387dc818"
+  },
+  {
+    "archive": "evaluation/evaluations/e00009-s000389.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000389.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000389.json",
+    "bytes": 27765,
+    "sha256": "135384a494f1c97dda083a9f7e4bc225aea05fe37f8f62b70373ccf637d3c8e4"
+  },
+  {
+    "archive": "evaluation/evaluations/e00009-s000392.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000392.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000392.json",
+    "bytes": 27717,
+    "sha256": "d7ca56cd9faf139144c15f199566862bf97f7756076e4d8e775de8ceb2b0db47"
+  },
+  {
+    "archive": "evaluation/evaluations/e00009-s000395.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000395.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000395.json",
+    "bytes": 27714,
+    "sha256": "614ce6130ee5d44f8d9d005e43f001ea3f5018a5184c45c46c0acd1b89a2fea5"
+  },
+  {
+    "archive": "evaluation/evaluations/e00009-s000398.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000398.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000398.json",
+    "bytes": 27696,
+    "sha256": "cd3eae747723574d7d263088ccb3d35bdb99e91725783cbe5889b2ac69d7485e"
+  },
+  {
+    "archive": "evaluation/evaluations/e00009-s000405.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000405.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00009-s000405.json",
+    "bytes": 17767,
+    "sha256": "afc830e7673dcf9faf2eeeb976f02cd039c055ee9f0e27556ffe756b30615d93"
+  },
+  {
+    "archive": "evaluation/evaluations/e00010-s000419.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000419.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000419.json",
+    "bytes": 27792,
+    "sha256": "0927ffd64ba9d5187a777f4495d5c854f96467ca8880916cfcaf32ef1a4ee39b"
+  },
+  {
+    "archive": "evaluation/evaluations/e00010-s000423.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000423.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000423.json",
+    "bytes": 27749,
+    "sha256": "6feae03c675564a02c41e36476a6277bfa7f7015a3dd4e558481b89545bce296"
+  },
+  {
+    "archive": "evaluation/evaluations/e00010-s000429.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000429.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000429.json",
+    "bytes": 27752,
+    "sha256": "c45e64409502452b41a961662d58666bec45d610500ac6441a5ae64a453d889e"
+  },
+  {
+    "archive": "evaluation/evaluations/e00010-s000435.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000435.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000435.json",
+    "bytes": 27660,
+    "sha256": "b578e3a7b22b3a9c654d95dbd43869192b260f5b7786d12f23005b2f68541559"
+  },
+  {
+    "archive": "evaluation/evaluations/e00010-s000439.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000439.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000439.json",
+    "bytes": 27722,
+    "sha256": "afcb3018302f7000ff08082442bd1fdc813f39d0254f6cee45136c7506653fa8"
+  },
+  {
+    "archive": "evaluation/evaluations/e00010-s000442.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000442.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000442.json",
+    "bytes": 27717,
+    "sha256": "9d558a910aec5d1a2d20f09c57accc532407b71e1a2427b1e05c29630e02516b"
+  },
+  {
+    "archive": "evaluation/evaluations/e00010-s000445.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000445.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000445.json",
+    "bytes": 27721,
+    "sha256": "f6a4edb63cf4f681185c08a1ad5989d10209487f756854e47701ff30d58e721f"
+  },
+  {
+    "archive": "evaluation/evaluations/e00010-s000448.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000448.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000448.json",
+    "bytes": 27769,
+    "sha256": "f56b6d45418017ccf1ed9ad71e9d17c4d1093afdea621f138068750f5cb37327"
+  },
+  {
+    "archive": "evaluation/evaluations/e00010-s000451.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000451.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00010-s000451.json",
+    "bytes": 17768,
+    "sha256": "d50d0b45dfc9d990110da46425a925f88721241dd8c2cdd6add0d3910b8254f3"
+  },
+  {
+    "archive": "evaluation/evaluations/e00011-s000472.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00011-s000472.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00011-s000472.json",
+    "bytes": 27651,
+    "sha256": "eadac20002f366ff615bcddf49f4f0fe65a2439cfab63751dcaecd2fd5e96747"
+  },
+  {
+    "archive": "evaluation/evaluations/e00011-s000478.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00011-s000478.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00011-s000478.json",
+    "bytes": 27740,
+    "sha256": "2e49f9b193e47700a6f6d77aadfe61ff4b2929590ebc90f15cd0c67238ff964a"
+  },
+  {
+    "archive": "evaluation/evaluations/e00011-s000488.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00011-s000488.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00011-s000488.json",
+    "bytes": 27709,
+    "sha256": "1996406a62dfa53b8bf4fb03ba9a039b9d1167dabb1ccde4a36129fbd598db50"
+  },
+  {
+    "archive": "evaluation/evaluations/e00011-s000491.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00011-s000491.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00011-s000491.json",
+    "bytes": 27758,
+    "sha256": "e6a2e07c27f42ff4d081824b44dc94c5aa14d9f3c3ee22ff74d1b651b42946ee"
+  },
+  {
+    "archive": "evaluation/evaluations/e00011-s000494.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00011-s000494.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00011-s000494.json",
+    "bytes": 27768,
+    "sha256": "c0af068c2aa0fa4e4aab0f398306dc9eb95fec835441783486a11c81b0f8cd8e"
+  },
+  {
+    "archive": "evaluation/evaluations/e00011-s000498.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00011-s000498.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00011-s000498.json",
+    "bytes": 17790,
+    "sha256": "1efcea75877d292f2d1f007545fd770da32c968a3fef4d47a940b1cf77d5c9a2"
+  },
+  {
+    "archive": "evaluation/evaluations/e00012-s000515.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00012-s000515.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00012-s000515.json",
+    "bytes": 27757,
+    "sha256": "af3b5a3e3715f84ace6f9972f1d04a6b08c7b825cbad03ade363b673f7417c91"
+  },
+  {
+    "archive": "evaluation/evaluations/e00012-s000518.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00012-s000518.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00012-s000518.json",
+    "bytes": 27709,
+    "sha256": "3dceed5bde0687d2063a2434697b3fd9f30628b0af50987c4239489171ba78dd"
+  },
+  {
+    "archive": "evaluation/evaluations/e00012-s000531.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00012-s000531.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00012-s000531.json",
+    "bytes": 27729,
+    "sha256": "74a3b7570f7ee7642c5027c9d73e8f6964af5a2c5c5ff9b2ad29922465916dc1"
+  },
+  {
+    "archive": "evaluation/evaluations/e00013-s000568.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00013-s000568.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00013-s000568.json",
+    "bytes": 27728,
+    "sha256": "749e25268992f3f22b876b4c12ee389e046c9cb3b4698fe393a4340a7f1f48db"
+  },
+  {
+    "archive": "evaluation/evaluations/e00013-s000575.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00013-s000575.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00013-s000575.json",
+    "bytes": 27758,
+    "sha256": "6a5bf695e724254d22c6925f482eefa50ef6eefdb26ab6b46e8cb06b304877f0"
+  },
+  {
+    "archive": "evaluation/evaluations/e00013-s000581.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00013-s000581.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00013-s000581.json",
+    "bytes": 27704,
+    "sha256": "acd14adbeaacb76927afd6f510ddbd69daef33b47246a4e10a2ffb4f9fcdf77c"
+  },
+  {
+    "archive": "evaluation/evaluations/e00013-s000588.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00013-s000588.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00013-s000588.json",
+    "bytes": 27767,
+    "sha256": "cf208d47161af5a94c87551cf7e9ee1abf96530719ac11c7f69efc59f7439f1e"
+  },
+  {
+    "archive": "evaluation/evaluations/e00014-s000602.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00014-s000602.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00014-s000602.json",
+    "bytes": 27752,
+    "sha256": "8947679aaa456e95a3f1a4d56086e818ee0b67ca56c4c251d3fb73f4d938522e"
+  },
+  {
+    "archive": "evaluation/evaluations/e00014-s000605.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00014-s000605.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00014-s000605.json",
+    "bytes": 27749,
+    "sha256": "4d1f5072d1702ce0cd8524922d3c32d49882a576e58c41e8eeabab1d137b147f"
+  },
+  {
+    "archive": "evaluation/evaluations/e00015-s000616.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000616.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000616.json",
+    "bytes": 27703,
+    "sha256": "8ff29f4de6c64de2450f75755d85b9c7c51a62e4a980c29f18b0172c5fdadaf9"
+  },
+  {
+    "archive": "evaluation/evaluations/e00015-s000619.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000619.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000619.json",
+    "bytes": 27702,
+    "sha256": "19a4f35c69bb06f6a7d132afcb4a5192975e1eda5abfd3aeb1d32025110c8edf"
+  },
+  {
+    "archive": "evaluation/evaluations/e00015-s000625.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000625.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000625.json",
+    "bytes": 27719,
+    "sha256": "04a50be98f8eb36aa3bb1dbc5364236733d52fcd14a3d64b3d3a8b923cd0dc5b"
+  },
+  {
+    "archive": "evaluation/evaluations/e00015-s000629.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000629.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000629.json",
+    "bytes": 27744,
+    "sha256": "d780946ebbf235ae00dd8f7ed6187284726e598916184ffb4fca12e0cd6bd851"
+  },
+  {
+    "archive": "evaluation/evaluations/e00015-s000632.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000632.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000632.json",
+    "bytes": 27711,
+    "sha256": "0994fcc8abe2fa534717fc86d806bbece42a7fee3d8fff663d4df8fa1506b651"
+  },
+  {
+    "archive": "evaluation/evaluations/e00015-s000635.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000635.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000635.json",
+    "bytes": 27704,
+    "sha256": "c31a00b0bcdf5f31b9929dfda86fb8521bb95663b5d953d79c708bb7d734ac6b"
+  },
+  {
+    "archive": "evaluation/evaluations/e00015-s000638.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000638.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000638.json",
+    "bytes": 27714,
+    "sha256": "761d6569a36b6e90c674fa595b4f95cbf64bd934981f31b3cc66838e648fe674"
+  },
+  {
+    "archive": "evaluation/evaluations/e00015-s000641.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000641.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000641.json",
+    "bytes": 27560,
+    "sha256": "3bc8419ec161d73bb6af80fa51b13afb437739f6801bde10f8b9fbee80db18ce"
+  },
+  {
+    "archive": "evaluation/evaluations/e00015-s000644.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000644.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000644.json",
+    "bytes": 27695,
+    "sha256": "589faa0f34b3d91b8fd1f4eba9e07e58937724e073a4a35e05c96d82a2cbe825"
+  },
+  {
+    "archive": "evaluation/evaluations/e00015-s000647.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000647.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000647.json",
+    "bytes": 27683,
+    "sha256": "052e63f507cb32678c6e519c5dda7819372bc7a49a769be5f0847ec007ce04cd"
+  },
+  {
+    "archive": "evaluation/evaluations/e00015-s000650.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000650.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000650.json",
+    "bytes": 27627,
+    "sha256": "e2b9ad56f04b0ce9f8a15bbb00cf5c014ef8d3a71c2c405c64ff1b974178abd9"
+  },
+  {
+    "archive": "evaluation/evaluations/e00015-s000654.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000654.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00015-s000654.json",
+    "bytes": 17763,
+    "sha256": "acb6628bad1a9a73ff4c01d0d8acf1da99acc1750c84c914ce3b81c99eea0571"
+  },
+  {
+    "archive": "evaluation/evaluations/e00016-s000662.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000662.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000662.json",
+    "bytes": 27667,
+    "sha256": "ff2f57a8d9e8ee88c0744a62032b7e5a52251f8f90a9ffaf060b8507261ba954"
+  },
+  {
+    "archive": "evaluation/evaluations/e00016-s000665.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000665.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000665.json",
+    "bytes": 27684,
+    "sha256": "5e07dbbe7ed5f459f3d3dc8403d682b110b547aa50b238c8b5630ee56d1dd1c2"
+  },
+  {
+    "archive": "evaluation/evaluations/e00016-s000668.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000668.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000668.json",
+    "bytes": 27608,
+    "sha256": "0dc92c8759176134e5707f75a609d2c6e330b937873854ce28b18fa1d776cf48"
+  },
+  {
+    "archive": "evaluation/evaluations/e00016-s000675.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000675.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000675.json",
+    "bytes": 27735,
+    "sha256": "9906985e820ed2e88702a7f6df3ef16d8b960ad5a9ce1802bcfa6964dce37fc7"
+  },
+  {
+    "archive": "evaluation/evaluations/e00016-s000678.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000678.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000678.json",
+    "bytes": 27707,
+    "sha256": "db8c3bb4e5e765cd30428da17cfb0e15c7a4c47c0e46002218073958fc05d355"
+  },
+  {
+    "archive": "evaluation/evaluations/e00016-s000681.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000681.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000681.json",
+    "bytes": 27721,
+    "sha256": "3acdea4f84573b2918cc44083be1751e171e44c6213ae1908539ab34665f8002"
+  },
+  {
+    "archive": "evaluation/evaluations/e00016-s000684.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000684.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000684.json",
+    "bytes": 27670,
+    "sha256": "19a698f15f909325ec56f9b46e5a18ea7ef596a0fc3922d6aa1ac395bfed3b6e"
+  },
+  {
+    "archive": "evaluation/evaluations/e00016-s000687.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000687.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000687.json",
+    "bytes": 27655,
+    "sha256": "56aaf8fedc3f503ed71b04c2dccb67795a1faf11a98a0b77166b59ca79222935"
+  },
+  {
+    "archive": "evaluation/evaluations/e00016-s000690.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000690.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000690.json",
+    "bytes": 27727,
+    "sha256": "41b1afc40ddb5b360095176acf4294fcf5e9407793f78c0089843e26f3696f6b"
+  },
+  {
+    "archive": "evaluation/evaluations/e00016-s000694.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000694.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000694.json",
+    "bytes": 27705,
+    "sha256": "b9901bb52b80c0d9c7abc4e6047497f6a142cada75cfd33c7ffc9e0955d2a01c"
+  },
+  {
+    "archive": "evaluation/evaluations/e00016-s000697.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000697.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000697.json",
+    "bytes": 27762,
+    "sha256": "a64450acdfa40c1e4e1a9f99017bce3c7f8cdb769b8afe857eee7468a9a7e0da"
+  },
+  {
+    "archive": "evaluation/evaluations/e00016-s000700.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000700.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00016-s000700.json",
+    "bytes": 17747,
+    "sha256": "7c7cf1e5f1a3cb90b3f67d151bf6f1399c307b05b82561f2327e962b5055cd2f"
+  },
+  {
+    "archive": "evaluation/evaluations/e00017-s000711.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000711.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000711.json",
+    "bytes": 27671,
+    "sha256": "4ee48e1d3a2b768824ed42a8d949bfc05911d38e81f4b9670301c926babe0b18"
+  },
+  {
+    "archive": "evaluation/evaluations/e00017-s000714.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000714.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000714.json",
+    "bytes": 27616,
+    "sha256": "74ef1c3787fce171ee2b03fb0e227248de5b6485292d3d14cf9682a14d9d63f0"
+  },
+  {
+    "archive": "evaluation/evaluations/e00017-s000717.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000717.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000717.json",
+    "bytes": 27661,
+    "sha256": "890052aef7132677720ffa2f07854a623b058ac2c614e96544ec6684fd13fb9a"
+  },
+  {
+    "archive": "evaluation/evaluations/e00017-s000724.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000724.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000724.json",
+    "bytes": 27708,
+    "sha256": "aa766a7dd9a862a42d73b05f22bd995ab3adf4be7a6349eb7fb1d55ef3c62d1b"
+  },
+  {
+    "archive": "evaluation/evaluations/e00017-s000730.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000730.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000730.json",
+    "bytes": 27736,
+    "sha256": "27b6a84f0994bb360c245b3561a3e272ca662983e2d3372aa54d689ff71ff7a3"
+  },
+  {
+    "archive": "evaluation/evaluations/e00017-s000733.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000733.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000733.json",
+    "bytes": 27567,
+    "sha256": "4a10644108e8ac9f9b04fe1ae1ef50b42c5c52399c95ca0a10f2d7e2a233150d"
+  },
+  {
+    "archive": "evaluation/evaluations/e00017-s000737.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000737.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000737.json",
+    "bytes": 27682,
+    "sha256": "e6ab47c07c8a16ea09f4e341bfa468d3b5296bab09ab0fac2ba23ebafac833cb"
+  },
+  {
+    "archive": "evaluation/evaluations/e00017-s000740.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000740.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000740.json",
+    "bytes": 27718,
+    "sha256": "df11486cc115aea76c7cfe980295ea37df6048d81964f7e75c8460ad3ba2ad35"
+  },
+  {
+    "archive": "evaluation/evaluations/e00017-s000743.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000743.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000743.json",
+    "bytes": 27754,
+    "sha256": "4462ff068324e2c7f78b9bfb612ee38bc57215186be732572a2cdb99e2d45d96"
+  },
+  {
+    "archive": "evaluation/evaluations/e00017-s000746.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000746.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00017-s000746.json",
+    "bytes": 17766,
+    "sha256": "87de02b388d9647d9efe52cda6e2f3e51adb1c71eda3080d0a6e66f943c07aa8"
+  },
+  {
+    "archive": "evaluation/evaluations/e00018-s000760.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000760.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000760.json",
+    "bytes": 27482,
+    "sha256": "e5ff365655b9a5a47ef1a190644fbbed6afd60d235c277569cce5eda09d33045"
+  },
+  {
+    "archive": "evaluation/evaluations/e00018-s000764.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000764.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000764.json",
+    "bytes": 27704,
+    "sha256": "277c4008a6971cf70f74ed3726875df9a2e91258ecf5cbcc04e994112d15532c"
+  },
+  {
+    "archive": "evaluation/evaluations/e00018-s000767.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000767.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000767.json",
+    "bytes": 27741,
+    "sha256": "b07e12d278c707dbfa3689930ccde4ad5b275c8983818e46a8e7030d065f7ecc"
+  },
+  {
+    "archive": "evaluation/evaluations/e00018-s000770.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000770.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000770.json",
+    "bytes": 27615,
+    "sha256": "471a58ccf5d3c555c976ed5e6cc1e3ac7b186cb777e430b9cf5468281e859d63"
+  },
+  {
+    "archive": "evaluation/evaluations/e00018-s000773.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000773.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000773.json",
+    "bytes": 27712,
+    "sha256": "91fea6753c323e5148b0458de3be08cf0a73c45a224edde29cdfe3ca286ea511"
+  },
+  {
+    "archive": "evaluation/evaluations/e00018-s000780.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000780.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000780.json",
+    "bytes": 27759,
+    "sha256": "923af59bba021eab42ba08c357f20d76020f452e805e9683ece97021ee77e887"
+  },
+  {
+    "archive": "evaluation/evaluations/e00018-s000783.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000783.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000783.json",
+    "bytes": 27714,
+    "sha256": "587628a57621d824946266b403c177663336b893081d09afd3f119f132f03743"
+  },
+  {
+    "archive": "evaluation/evaluations/e00018-s000786.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000786.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000786.json",
+    "bytes": 27547,
+    "sha256": "e6892873b7e58d98e6505d3fd5cd8c1acb9aeb7849169dacd3a46013867d07af"
+  },
+  {
+    "archive": "evaluation/evaluations/e00018-s000789.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000789.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000789.json",
+    "bytes": 27744,
+    "sha256": "79db0e6bb477ca36a6fa9dfebbbfc58d54bea0916272035b8028a4b0811b5806"
+  },
+  {
+    "archive": "evaluation/evaluations/e00018-s000792.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000792.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00018-s000792.json",
+    "bytes": 17769,
+    "sha256": "21c76a1d4bafce2825308a2e8148cea83ca82d6100f5e21aec5dab8681da8f2a"
+  },
+  {
+    "archive": "evaluation/evaluations/e00019-s000797.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00019-s000797.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00019-s000797.json",
+    "bytes": 27696,
+    "sha256": "f022ebd0161d4120ec54f17e3defd3404016ffeacd4814a85dc2fe17d47c2ffb"
+  },
+  {
+    "archive": "evaluation/evaluations/e00019-s000800.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00019-s000800.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00019-s000800.json",
+    "bytes": 27681,
+    "sha256": "8ee642c3407f70cc7a7330d1ac39bd9cb6c0bdee50688ae3a1200d3e423bd281"
+  },
+  {
+    "archive": "evaluation/evaluations/e00019-s000809.json",
+    "source": "runs/miniworld-verified-online-20261208/evaluations/e00019-s000809.json",
+    "restore": "runs/miniworld-verified-online-20261208/evaluations/e00019-s000809.json",
+    "bytes": 27679,
+    "sha256": "18f486f1a0b9ed213f052785b80b50c80a1426f97adad2f0073be9b41160cf79"
+  },
+  {
+    "archive": "evaluation/independent-audit.json",
+    "source": "runs/miniworld-verified-online-20261208/independent-audit.json",
+    "restore": "runs/miniworld-verified-online-20261208/independent-audit.json",
+    "bytes": 17495,
+    "sha256": "12aab3b59e1b43810e4b210494c4a9406121401106e97b7defde0db506827042"
+  },
+  {
+    "archive": "evaluation/control-validation.json",
+    "source": "runs/miniworld-verified-online-20261208/control-validation.json",
+    "restore": "runs/miniworld-verified-online-20261208/control-validation.json",
+    "bytes": 552,
+    "sha256": "f3615ccaa3349ba3a78de2e5fea6e20306f7ad19680e570ff16272e1c4a6d926"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000034.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000034.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000034.json",
+    "bytes": 612,
+    "sha256": "608bef2ea32d2865a28282460da134f8ff444aac6a2f8b62ac5ffea483d78281"
+  },
+  {
+    "archive": "evaluation/observations/day/000034.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000034.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000034.npy",
+    "bytes": 344192,
+    "sha256": "4ad5aa192c2cac651ba85666c36b0e422a26ce4a27be9731020b66491b05198f"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000036.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000036.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000036.json",
+    "bytes": 615,
+    "sha256": "1e9e41048fe1664856afc6b5e8922d69ac1416fadc11417fc5d73a33953dcbb2"
+  },
+  {
+    "archive": "evaluation/observations/day/000036.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000036.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000036.npy",
+    "bytes": 344192,
+    "sha256": "fcffa67b449af021ac8e34266b12e14f4841ed0b3c5713ddfbcd33980173bf71"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000038.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000038.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000038.json",
+    "bytes": 615,
+    "sha256": "a5d7b852db12c26def0a45552936bee7e124be94f697210b5ae83a429517be43"
+  },
+  {
+    "archive": "evaluation/observations/day/000038.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000038.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000038.npy",
+    "bytes": 344192,
+    "sha256": "291bfa76a3489fb5952affb69a5f3d739b2bfa8b3bbd1d9109fea87b69b5794d"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000040.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000040.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000040.json",
+    "bytes": 613,
+    "sha256": "55d9d8263ae9769958f729337929bbf70ea53fd6b4966fc3cbb5830bc2d3cd45"
+  },
+  {
+    "archive": "evaluation/observations/day/000040.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000040.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000040.npy",
+    "bytes": 344192,
+    "sha256": "58b6313ca229846ec9c9cd94df188bf47436bc17664b1629098d2bea7807b7ca"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000042.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000042.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000042.json",
+    "bytes": 617,
+    "sha256": "754a41bd34aaf13e5e321e780c60ba295e527aedd493a801dbdc8174d23abd94"
+  },
+  {
+    "archive": "evaluation/observations/day/000042.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000042.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000042.npy",
+    "bytes": 344192,
+    "sha256": "7c69814d6fafd762af8c2e2af0b0029cb85c81e96c9800f730be1343b81899ce"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000044.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000044.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000044.json",
+    "bytes": 612,
+    "sha256": "3f22adf60df82647d6e10fc2dccaa0d15112092f0ec6c570e4a6f14e51c16f71"
+  },
+  {
+    "archive": "evaluation/observations/day/000044.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000044.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000044.npy",
+    "bytes": 344192,
+    "sha256": "c5f88b1b91bcb49e19eb2c5596435bb3678a2b3bbabd8c5d05871e772cf14d51"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000046.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000046.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000046.json",
+    "bytes": 612,
+    "sha256": "dc4ac0e8ee498fd35d1771e783211a747b84037b4fbe0da3378e1fcd9d2adabe"
+  },
+  {
+    "archive": "evaluation/observations/day/000046.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000046.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000046.npy",
+    "bytes": 344192,
+    "sha256": "295c132ca422ba9b5bd023cc0c7d4848a8ca13852cf286aafb0138df1cfe71e1"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000048.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000048.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000048.json",
+    "bytes": 613,
+    "sha256": "99cbc722764784a6f0a572c1345ca452f48cc98bd1c2925af348c292193bc1a4"
+  },
+  {
+    "archive": "evaluation/observations/day/000048.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000048.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000048.npy",
+    "bytes": 344192,
+    "sha256": "822d704d5108cf34c61f854a71e1de6019167978364e8821a064f0d228b7173a"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000052.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000052.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000052.json",
+    "bytes": 617,
+    "sha256": "25d75a0df6959b33121f2f5de11680707fde649ff53a387820328800d60bb0e8"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000062.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000062.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000062.json",
+    "bytes": 616,
+    "sha256": "161b9c38ef5cd982f413cd55d8c5b7b3fafc73229b22739d10256f35e7e24672"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000072.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000072.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000072.json",
+    "bytes": 619,
+    "sha256": "60f919f31479f57a4f88127a4ecfdaab67ce65dc5848b676ad8accd3214fc6ec"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000082.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000082.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000082.json",
+    "bytes": 610,
+    "sha256": "41f28cc471d1c3537e7f18d3f2b8b1ff4fd0e66b3d85da3329f3347c5c96ac0d"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000092.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000092.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000092.json",
+    "bytes": 607,
+    "sha256": "0658903b9fb7f3cad27c5d0d63554d2bc54897fb00d8dc2e4b55a890593cee49"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000102.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000102.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000102.json",
+    "bytes": 609,
+    "sha256": "f11605b5cf9e22af2d6fb0bed4fd1fdc44bc2b5dcf1cef23b1334529ec0ad06b"
+  },
+  {
+    "archive": "evaluation/arrivals/e00001/000112.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00001/000112.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00001/000112.json",
+    "bytes": 613,
+    "sha256": "5462c1ea82a32183a181f5724642534e79114d900cee942417f4b046e64407af"
+  },
+  {
+    "archive": "evaluation/predictions/e00001-s000001.json",
+    "source": "runs/miniworld-verified-online-20261208/predictions/e00001-s000001.json",
+    "restore": "runs/miniworld-verified-online-20261208/predictions/e00001-s000001.json",
+    "bytes": 12695,
+    "sha256": "0258ffdef9ad9206e548bcfa4c6152b8373453a2cf39d37abd59ed4b1f5905cc"
+  },
+  {
+    "archive": "evaluation/raw-predictions/e00001-s000001.npz",
+    "source": "runs/miniworld-verified-online-20261208/raw-predictions/e00001-s000001.npz",
+    "restore": "runs/miniworld-verified-online-20261208/raw-predictions/e00001-s000001.npz",
+    "bytes": 2563005,
+    "sha256": "c5de1db07c488b9e65e1f7b7d397d4983c8a8130535bb9e9258a2405e40ff3b7"
+  },
+  {
+    "archive": "evaluation/references/e00001-s000001.npz",
+    "source": "runs/miniworld-verified-online-20261208/references/e00001-s000001.npz",
+    "restore": "runs/miniworld-verified-online-20261208/references/e00001-s000001.npz",
+    "bytes": 2219348,
+    "sha256": "80c5fab7aba9def98c2a5f0ebdecd969547936a196cd0415dd56245407b07d1b"
+  },
+  {
+    "archive": "evaluation/publication/e00001-s000001.json",
+    "source": "runs/miniworld-verified-online-20261208/publication/e00001-s000001.json",
+    "restore": "runs/miniworld-verified-online-20261208/publication/e00001-s000001.json",
+    "bytes": 371,
+    "sha256": "0c485bd654f2e3f7e3230298dd4166fcd562bfc893a64b2531efbb0431c70b76"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000486.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000486.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000486.json",
+    "bytes": 619,
+    "sha256": "58916ff8006697dc0013cfeb24e32463e771ef68f9c63f193ef32c5d491be1d1"
+  },
+  {
+    "archive": "evaluation/observations/day/000486.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000486.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000486.npy",
+    "bytes": 344192,
+    "sha256": "ab2b0037977b249ae2e93fd71d949da42478ce6d5786e0c85d7d1d8c075c3b8d"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000488.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000488.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000488.json",
+    "bytes": 615,
+    "sha256": "1b859954c6cc4f444bdc9aeda9dd4dff71120068f147d86618385f428775d101"
+  },
+  {
+    "archive": "evaluation/observations/day/000488.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000488.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000488.npy",
+    "bytes": 344192,
+    "sha256": "11a90dca5d2ef026d675e64312d1fa083829484195285159d4c2cbf85aa391d3"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000490.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000490.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000490.json",
+    "bytes": 614,
+    "sha256": "952a51ca82ec292a144383db4e692a859c898f77ca6c5ac2819dc1a1821f779e"
+  },
+  {
+    "archive": "evaluation/observations/day/000490.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000490.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000490.npy",
+    "bytes": 344192,
+    "sha256": "4c56e658854517520f0c09ac03bd70d18260eeaf8af59879b214d381b470dbba"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000492.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000492.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000492.json",
+    "bytes": 616,
+    "sha256": "e5407d0e0fe1bb9d5efbc5bb1598bd05f0558e6ad05b119a8836c5ee279a5d0b"
+  },
+  {
+    "archive": "evaluation/observations/day/000492.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000492.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000492.npy",
+    "bytes": 344192,
+    "sha256": "a9d96def3dbb945ca0f330e53ea8b65a8d48a34c6fdfb34715cb61bbcf425556"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000494.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000494.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000494.json",
+    "bytes": 617,
+    "sha256": "0b6febb6a643c6e809827addb1401e00d0a74db1138a14c43d1822108f6ca460"
+  },
+  {
+    "archive": "evaluation/observations/day/000494.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000494.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000494.npy",
+    "bytes": 344192,
+    "sha256": "b6aaa584f6274fc7773d509a5fa0be268851a9df490d3e92935aaf839f6b3c73"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000496.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000496.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000496.json",
+    "bytes": 615,
+    "sha256": "6ca6cc45005b904546b67820ef7991bc7495f102e3230e327dee12823b0ef8a0"
+  },
+  {
+    "archive": "evaluation/observations/day/000496.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000496.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000496.npy",
+    "bytes": 344192,
+    "sha256": "5af5f53e0ab85714fb6c9986d79ed052526be6e842ffde0c48e7360166e9f50b"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000498.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000498.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000498.json",
+    "bytes": 613,
+    "sha256": "087cf154f7b9623ca5451e153648c427f6c8565e337166c84daf5e0477625956"
+  },
+  {
+    "archive": "evaluation/observations/day/000498.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000498.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000498.npy",
+    "bytes": 344192,
+    "sha256": "d963be654eefa7fd89f45575e462ba7f50a03bcb6f14fc82518f79c0928e7127"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000500.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000500.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000500.json",
+    "bytes": 620,
+    "sha256": "53aef6a7f43e689785a51d7b5dd3f89c487d8c9317c1c0926a42b275ef4bfacd"
+  },
+  {
+    "archive": "evaluation/observations/day/000500.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/day/000500.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/day/000500.npy",
+    "bytes": 344192,
+    "sha256": "570cabe2096e84ada38bf81014b5e311823b708eb3a7413af47404727c7f1caa"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000504.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000504.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000504.json",
+    "bytes": 616,
+    "sha256": "34eed5b5955e791a664aa267f6be7270abb8c3b2782d6df6da95248b3600e284"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000514.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000514.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000514.json",
+    "bytes": 620,
+    "sha256": "0a502d387e5dedacba14e985c6f8d81c22437725f672668fd11d71941b6e522a"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000524.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000524.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000524.json",
+    "bytes": 616,
+    "sha256": "a1e0cb96cabb0cbfcb87f5492c0eb159f7bba750af6ea2ec0bf276afd0eaae6f"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000534.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000534.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000534.json",
+    "bytes": 614,
+    "sha256": "45c2062f6f858136b71ff8c8f1b99dc9ae60121fb1a02f5ccf81c6dadcfe0114"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000544.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000544.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000544.json",
+    "bytes": 620,
+    "sha256": "f7a1c885a89dfd647b93ca7f2831f06f33971ceef2bbd2b2801c384a29dfbe26"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000554.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000554.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000554.json",
+    "bytes": 617,
+    "sha256": "c74d774f20cbf9850596524fe078ec500b022695d98027990ba730228e77703a"
+  },
+  {
+    "archive": "evaluation/arrivals/e00002/000564.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00002/000564.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00002/000564.json",
+    "bytes": 614,
+    "sha256": "f3e19c6120c20897e71d6ebba221d83e47495fec3bbbb07db9ce4fa0d26f6d4c"
+  },
+  {
+    "archive": "evaluation/predictions/e00002-s000064.json",
+    "source": "runs/miniworld-verified-online-20261208/predictions/e00002-s000064.json",
+    "restore": "runs/miniworld-verified-online-20261208/predictions/e00002-s000064.json",
+    "bytes": 12709,
+    "sha256": "9dabdb327643453511a8e170718ff3d4789095c9550911bd15465de324ae8a9e"
+  },
+  {
+    "archive": "evaluation/raw-predictions/e00002-s000064.npz",
+    "source": "runs/miniworld-verified-online-20261208/raw-predictions/e00002-s000064.npz",
+    "restore": "runs/miniworld-verified-online-20261208/raw-predictions/e00002-s000064.npz",
+    "bytes": 2079269,
+    "sha256": "536609dd120583d653b84490d074716fe2f9b615dc25dca85d72305ea72000db"
+  },
+  {
+    "archive": "evaluation/references/e00002-s000064.npz",
+    "source": "runs/miniworld-verified-online-20261208/references/e00002-s000064.npz",
+    "restore": "runs/miniworld-verified-online-20261208/references/e00002-s000064.npz",
+    "bytes": 1737377,
+    "sha256": "0d0b67f2c2dc1d95845fbf02f989248c9603ae785b86c8b51ccb303f960ced26"
+  },
+  {
+    "archive": "evaluation/publication/e00002-s000064.json",
+    "source": "runs/miniworld-verified-online-20261208/publication/e00002-s000064.json",
+    "restore": "runs/miniworld-verified-online-20261208/publication/e00002-s000064.json",
+    "bytes": 372,
+    "sha256": "57caf3d5ead911348341290662803a0a156a8fb59e14c2bc30dc2095bdf3fe49"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000034.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000034.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000034.json",
+    "bytes": 622,
+    "sha256": "93de94eb04451ee7636b400770b4b607564d69fcbecb776097459a4b3b84a0ac"
+  },
+  {
+    "archive": "evaluation/observations/night/000034.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/000034.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/000034.npy",
+    "bytes": 344192,
+    "sha256": "b021ab23ed1633d2a0b7ea91ac4aa8a375d6aa39c265023387a6056bd4d02f16"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000036.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000036.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000036.json",
+    "bytes": 614,
+    "sha256": "dd33cabbe2f1fa8adeacce5a59ca80d0bfabd266ccae893e96bbf128701cc7cb"
+  },
+  {
+    "archive": "evaluation/observations/night/000036.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/000036.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/000036.npy",
+    "bytes": 344192,
+    "sha256": "f19a4b2d6ed756af22f0f1384c8b18046f2e2d136dcdc01777b24be086c4fadc"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000038.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000038.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000038.json",
+    "bytes": 623,
+    "sha256": "239c14c03ad014e0fe8bbdbf5f3e88d036b682d935691d8b5610999f3a119cde"
+  },
+  {
+    "archive": "evaluation/observations/night/000038.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/000038.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/000038.npy",
+    "bytes": 344192,
+    "sha256": "d9454acca4cded9de07a8b01834275bc0eee48f35cc3a831c6ddba53803faee9"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000040.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000040.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000040.json",
+    "bytes": 623,
+    "sha256": "4d63fca0c2f763626686d8a29c0a3538b58a830a8aa53f1bfc11bfd087be45ad"
+  },
+  {
+    "archive": "evaluation/observations/night/000040.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/000040.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/000040.npy",
+    "bytes": 344192,
+    "sha256": "8bb658855bbb02c794d3dd71ac57f53c259fa74fa799cad149a6f27eda5cb91b"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000042.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000042.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000042.json",
+    "bytes": 620,
+    "sha256": "467ac6291332ecd9e1f11dd89a33cc89b3e3b12a07948e3a3d901c4b3b4f796e"
+  },
+  {
+    "archive": "evaluation/observations/night/000042.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/000042.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/000042.npy",
+    "bytes": 344192,
+    "sha256": "ec0de4be0ac872e96bb034310e5c6fcc5c4f3412f9125eab441f7330f71c85d9"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000044.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000044.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000044.json",
+    "bytes": 624,
+    "sha256": "5062c902c184ba48ab9f71ccefd8d18b6c4b99e73e07c87f7076e3a7883d1c1a"
+  },
+  {
+    "archive": "evaluation/observations/night/000044.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/000044.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/000044.npy",
+    "bytes": 344192,
+    "sha256": "5c436bee7661c4ca2415ce90cab2f999cc6330d6c4b8a267c12b4d17d50c2a48"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000046.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000046.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000046.json",
+    "bytes": 618,
+    "sha256": "61e5a5568955911fe995d718071a829886aca0293d05afd34a64b83dc54902aa"
+  },
+  {
+    "archive": "evaluation/observations/night/000046.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/000046.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/000046.npy",
+    "bytes": 344192,
+    "sha256": "dcf0fe0c78e8ada76d3ce9c905ccf37abc910650ddd6323b866b5cae4779ee97"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000048.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000048.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000048.json",
+    "bytes": 616,
+    "sha256": "dd83b363259a0f857cb9f9624663d00bf5d13a3e1795bcfaf9c74aeac4e65665"
+  },
+  {
+    "archive": "evaluation/observations/night/000048.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/000048.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/000048.npy",
+    "bytes": 344192,
+    "sha256": "3670b37fd8eb43c25d6654c1329705f1cb4fdd646d3f126f135412d40fbb6764"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000052.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000052.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000052.json",
+    "bytes": 619,
+    "sha256": "7060ee93766b96d23e6c6b1128b02ee90033aed5f91f25355a6a43520e0336d9"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000062.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000062.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000062.json",
+    "bytes": 623,
+    "sha256": "92f1c5e1ad6d4911e8d0871be77b0323afff0dcfe1a8ca4f9534eca2f9c47872"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000072.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000072.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000072.json",
+    "bytes": 624,
+    "sha256": "30c34b0350cd28dcf1efbd56c1d0492773f30abcfc729c585758efc036ed66d8"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000082.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000082.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000082.json",
+    "bytes": 621,
+    "sha256": "b45d40250ccbcce883580ac5f9e699ae7515b116c536f75f15f3d9e3f5e39025"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000092.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000092.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000092.json",
+    "bytes": 618,
+    "sha256": "dbd3b7f5aea56d5c4fe666153059a47185c68eda753e19b0dda2271da745b5eb"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000102.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000102.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000102.json",
+    "bytes": 624,
+    "sha256": "7706dd42103f5c585a7fef6e9bbd3ead0a2d0ebec83cdf242b60b33235f04353"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/000112.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/000112.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/000112.json",
+    "bytes": 625,
+    "sha256": "0df7a0c3278f293969499a395d14a71d037cc110f84a7f303d0594ffc71eae0e"
+  },
+  {
+    "archive": "evaluation/predictions/e00003-s000086.json",
+    "source": "runs/miniworld-verified-online-20261208/predictions/e00003-s000086.json",
+    "restore": "runs/miniworld-verified-online-20261208/predictions/e00003-s000086.json",
+    "bytes": 12670,
+    "sha256": "01277bf323e5080f06c44538c58e4b48d82d56e99ff7bb0bb762a9d944a40b03"
+  },
+  {
+    "archive": "evaluation/raw-predictions/e00003-s000086.npz",
+    "source": "runs/miniworld-verified-online-20261208/raw-predictions/e00003-s000086.npz",
+    "restore": "runs/miniworld-verified-online-20261208/raw-predictions/e00003-s000086.npz",
+    "bytes": 3204149,
+    "sha256": "20d4133071a91249f5b59793ed4127b1ccaf87f8554e74560dfe6c3f97410d05"
+  },
+  {
+    "archive": "evaluation/references/e00003-s000086.npz",
+    "source": "runs/miniworld-verified-online-20261208/references/e00003-s000086.npz",
+    "restore": "runs/miniworld-verified-online-20261208/references/e00003-s000086.npz",
+    "bytes": 3383872,
+    "sha256": "60fade03c846b732cf10cb5b5652ad4ccd8fab4d7894fa3a09f2ae32b5dd185e"
+  },
+  {
+    "archive": "evaluation/publication/e00003-s000086.json",
+    "source": "runs/miniworld-verified-online-20261208/publication/e00003-s000086.json",
+    "restore": "runs/miniworld-verified-online-20261208/publication/e00003-s000086.json",
+    "bytes": 372,
+    "sha256": "fb167ce2a7d4881d40ee1e3258f26b3a42e81e79b48edb158f146d655b29ef41"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001050.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001050.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001050.json",
+    "bytes": 624,
+    "sha256": "ea0d191adcbcd9d962f956d22dfbd67911786fc100571d2a71bbece179370017"
+  },
+  {
+    "archive": "evaluation/observations/night/001050.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/001050.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/001050.npy",
+    "bytes": 344192,
+    "sha256": "f437e4a959a12ebcc0005a6a0d42b0b8934594ff5dfb10273356d8c77408d5fc"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001052.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001052.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001052.json",
+    "bytes": 625,
+    "sha256": "121a6788081d7e93b24140e273f540a25ed27400f1eb71077fc560c966345201"
+  },
+  {
+    "archive": "evaluation/observations/night/001052.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/001052.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/001052.npy",
+    "bytes": 344192,
+    "sha256": "0710e3b9622c202b459296b029ebaafef5f772ff4e9ba585b3d810d1afe0c40b"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001054.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001054.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001054.json",
+    "bytes": 626,
+    "sha256": "8f656e0482426c9d5325cc6d430a3cbe6b8be1eeb81ce82544bfbd8a373126af"
+  },
+  {
+    "archive": "evaluation/observations/night/001054.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/001054.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/001054.npy",
+    "bytes": 344192,
+    "sha256": "8e1b2828399d4b4e4f8aa6d5aa5a7ba291be0694f893431f93e50359cdd63714"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001056.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001056.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001056.json",
+    "bytes": 620,
+    "sha256": "622ba7f1b88b2adba86e523d3acfa24dad3e320a8cf0e35672261d877dde4039"
+  },
+  {
+    "archive": "evaluation/observations/night/001056.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/001056.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/001056.npy",
+    "bytes": 344192,
+    "sha256": "7cc0a3cd7c1368d86e9162c3d19e502c448f1ab5d6ca6da9c77177434ddaf79f"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001058.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001058.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001058.json",
+    "bytes": 623,
+    "sha256": "e537529397b383ea0bce3bccd8fb2feceef7dce0b05fa3420b258e2f731d28b8"
+  },
+  {
+    "archive": "evaluation/observations/night/001058.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/001058.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/001058.npy",
+    "bytes": 344192,
+    "sha256": "ca63b2465aea73462bd84a2dfb54e14edd641d8738c420a7776f308e36287409"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001060.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001060.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001060.json",
+    "bytes": 621,
+    "sha256": "5f7c6c7761cc118a4ed9d3297294dafe2201a5c7941cfe50baeaf9ec666eb0fc"
+  },
+  {
+    "archive": "evaluation/observations/night/001060.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/001060.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/001060.npy",
+    "bytes": 344192,
+    "sha256": "98b1b576a9dc9625f2ccec29f7d83feb3cb953ce6da5dbd4abc1f441f8152860"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001062.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001062.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001062.json",
+    "bytes": 623,
+    "sha256": "97fe0f8dd9165b3a3ab6ecbc894399027c4f5b6301b870f62088439777ab56f8"
+  },
+  {
+    "archive": "evaluation/observations/night/001062.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/001062.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/001062.npy",
+    "bytes": 344192,
+    "sha256": "35d93c9ffba9dbf1f6b705e843326393a23a4a0d84a3e53d1984503901f8252b"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001064.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001064.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001064.json",
+    "bytes": 618,
+    "sha256": "1ae789b66cf8e1be7976a20d51b3b7ccf8b46e5deee8da9d9cb53ecf0fbd1a0e"
+  },
+  {
+    "archive": "evaluation/observations/night/001064.npy",
+    "source": "runs/miniworld-verified-online-20261208/observations/night/001064.npy",
+    "restore": "runs/miniworld-verified-online-20261208/observations/night/001064.npy",
+    "bytes": 344192,
+    "sha256": "3ae2372851385f7f868908f188fd49de1192328bad114cde794483b43c150308"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001068.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001068.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001068.json",
+    "bytes": 622,
+    "sha256": "c48eb0cf10b2a2d9437472b2cc61a3fd94bb7ad988b9d322ed7536cf6da5aff6"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001078.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001078.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001078.json",
+    "bytes": 623,
+    "sha256": "622842e33e1f9aeff264bb4d5b88eae7dc22edf75f4b100599f76dbeef1554f9"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001088.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001088.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001088.json",
+    "bytes": 616,
+    "sha256": "7e0e512fc7accc8a18c21ed3cb5550abc59446246fe4aeab3eed120adffe0957"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001098.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001098.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001098.json",
+    "bytes": 623,
+    "sha256": "0a661f01e5234a8ae4f7e6462431206ed8883a854c84a3d945176fc38102199a"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001108.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001108.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001108.json",
+    "bytes": 616,
+    "sha256": "369ded96c5150552c24d70c9d53f3b40c4e23b226df69220fce9b1c2569431e6"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001118.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001118.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001118.json",
+    "bytes": 620,
+    "sha256": "bc7e8be51a30e015c60768635ca586ac04356c7901d9772afc13e8c812d5a782"
+  },
+  {
+    "archive": "evaluation/arrivals/e00003/001128.json",
+    "source": "runs/miniworld-verified-online-20261208/arrivals/e00003/001128.json",
+    "restore": "runs/miniworld-verified-online-20261208/arrivals/e00003/001128.json",
+    "bytes": 618,
+    "sha256": "59c7d6b57700d15122aff06b9fe4632feb9d8bb6ac25fc958015da2474551170"
+  },
+  {
+    "archive": "evaluation/predictions/e00003-s000126.json",
+    "source": "runs/miniworld-verified-online-20261208/predictions/e00003-s000126.json",
+    "restore": "runs/miniworld-verified-online-20261208/predictions/e00003-s000126.json",
+    "bytes": 12735,
+    "sha256": "db6ed65b78dfb24a7ec6b8cf244c575b4d10bf9f2bfe5c4936766436d0366db0"
+  },
+  {
+    "archive": "evaluation/raw-predictions/e00003-s000126.npz",
+    "source": "runs/miniworld-verified-online-20261208/raw-predictions/e00003-s000126.npz",
+    "restore": "runs/miniworld-verified-online-20261208/raw-predictions/e00003-s000126.npz",
+    "bytes": 3156915,
+    "sha256": "07dce5dcf6be4d0141180a6819a44220a70dd8071d94a3feb22a13185c094668"
+  },
+  {
+    "archive": "evaluation/references/e00003-s000126.npz",
+    "source": "runs/miniworld-verified-online-20261208/references/e00003-s000126.npz",
+    "restore": "runs/miniworld-verified-online-20261208/references/e00003-s000126.npz",
+    "bytes": 3394179,
+    "sha256": "b2bb494700b6f6e69a1d1fd9b8d71275941fbb9de112fb5dec658a78782f9d3e"
+  },
+  {
+    "archive": "evaluation/publication/e00003-s000126.json",
+    "source": "runs/miniworld-verified-online-20261208/publication/e00003-s000126.json",
+    "restore": "runs/miniworld-verified-online-20261208/publication/e00003-s000126.json",
+    "bytes": 373,
+    "sha256": "38f23805f463b11ca87d1d98a960386add786c84df49791fe28a425cd4dbbace"
+  },
+  {
+    "archive": "weights/depthpro2-s/model.safetensors",
+    "source": "Depth Pro 2/models/DepthPro2-S/model.safetensors",
+    "restore": "Depth Pro 2/models/DepthPro2-S/model.safetensors",
+    "bytes": 97264508,
+    "sha256": "583c4d630779fd231f969c738733624963ad34bd3c29f9c64088257e3436f97c"
+  },
+  {
+    "archive": "weights/video/checkpoint-2304.pt",
+    "source": "runs/miniworld-optimize-20261207/residual-perceptual-pilot-perceptual4/training/checkpoint-2304.pt",
+    "restore": "runs/miniworld-optimize-20261207/residual-perceptual-pilot-perceptual4/training/checkpoint-2304.pt",
+    "bytes": 24453643,
+    "sha256": "799123ff4da1f8baefa7fd39061127a97c058ce9d558e4e92a4e4762d1f9c657"
+  },
+  {
+    "archive": "weights/driver/last.pt",
+    "source": "runs/depthpro2-uve-20261203/road-navdp/last.pt",
+    "restore": "runs/depthpro2-uve-20261203/road-navdp/last.pt",
+    "bytes": 298073396,
+    "sha256": "e4283a602ef9973c9c48c7450a96a1c5a65e9e1836e2c82ca352377e52d1d22b"
+  },
+  {
+    "archive": "weights/miniworld/MiniWorld_0_5b_re10k.pt",
+    "source": "weights/miniworld/MiniWorld_0_5b_re10k.pt",
+    "restore": "weights/miniworld/MiniWorld_0_5b_re10k.pt",
+    "bytes": 2122945383,
+    "sha256": "184c135964a212907de77a4a00e6a9e7ca6bae0eb74377ee8cd68dfca0e3fc9d"
+  },
+  {
+    "archive": "weights/miniworld/Wan2.2_VAE.pth",
+    "source": "weights/miniworld/Wan2.2_VAE.pth",
+    "restore": "weights/miniworld/Wan2.2_VAE.pth",
+    "bytes": 2818839170,
+    "sha256": "20eb789667fa5e60e7516bf509512f6cb61f01b0aa0695eadaea930c13892b36"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/video.hevc",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/video.hevc",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/video.hevc",
+    "bytes": 37450910,
+    "sha256": "1c81c96ffebeddf47baa7594d104ffba641e0bd47c6e836e5438eaefebb55cee"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_times",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_times",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_times",
+    "bytes": 9720,
+    "sha256": "e60d0274be7b20fd0c7d140bda59070c87ae169cc33203aae37b395b1e3172bc"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_positions",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_positions",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_positions",
+    "bytes": 28904,
+    "sha256": "4a5b113987af66c7ba91b797394eebaec493835a81a41eab8b957a78013dbc8c"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_orientations",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_orientations",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_orientations",
+    "bytes": 38496,
+    "sha256": "519cbfdb3de1a1b141b00f3451226810624635a323790535a7db34084da1448e"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/processed_log/CAN/speed/t",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/processed_log/CAN/speed/t",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/processed_log/CAN/speed/t",
+    "bytes": 24080,
+    "sha256": "3b0b4e4d4810a5116dae2178a6ff8118249093bc261e0aa66908a55c7f4dd98c"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/processed_log/CAN/speed/value",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/processed_log/CAN/speed/value",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/processed_log/CAN/speed/value",
+    "bytes": 24080,
+    "sha256": "6e29d29a3fb210217cd0eef465df0779cd8e938143b57ad8154ee9dd9873760d"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/video.hevc",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/video.hevc",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/video.hevc",
+    "bytes": 37377018,
+    "sha256": "90dd9dde4f032fda09483c91de68f6f939eb7438430dc2d0cdfee12252327c62"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_times",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_times",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_times",
+    "bytes": 9728,
+    "sha256": "358c184752587e66d9f67f9c66c9b8b8f192c5344d7bb777f55d2dc556613e77"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_positions",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_positions",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_positions",
+    "bytes": 28928,
+    "sha256": "c84d4ea9c616ae9ada81e31decbb7c1a7a48cb7309ac47753f351e58f4de7d0b"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_orientations",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_orientations",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_orientations",
+    "bytes": 38528,
+    "sha256": "e1e7a7d46b92db45c55fbdca04c13c13622765bab14092e049d48d92facd4f01"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/processed_log/CAN/speed/t",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/processed_log/CAN/speed/t",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/processed_log/CAN/speed/t",
+    "bytes": 39920,
+    "sha256": "3c3c4e42204e0037582968a077a81b9cda50b6371476656477613137b49f762d"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/processed_log/CAN/speed/value",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/processed_log/CAN/speed/value",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/processed_log/CAN/speed/value",
+    "bytes": 39920,
+    "sha256": "6206e1764c321b05790b13ab2abee177596addb070f465620482229b3d5c164a"
+  },
+  {
+    "archive": "licenses/comma2k19-model-card.md",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/README.md",
+    "restore": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/README.md",
+    "bytes": 5009,
+    "sha256": "3835b02a571a0774917f3204941b83d090c41b727347fd37d63e4ae74d6a9bb4"
+  }
+]

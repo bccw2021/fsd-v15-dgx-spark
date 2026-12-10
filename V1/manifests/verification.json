@@ -1,0 +1,54 @@
+{
+  "at_Asia_Shanghai": "2026-12-08T13:23:51.774566+08:00",
+  "content_matched_source_sha256_files": 554,
+  "regular_files_only": true,
+  "package_index": "file-inventory.json；交付前另外以 sha256sum -c SHA256SUMS --quiet 读回所有列出文件",
+  "browser_check": {
+    "method": "独立 Chromium 无头浏览器，file URL，1280×900，点击数据章节并等待 load",
+    "sections": 5,
+    "all_images_loaded": [
+      "figures/architecture.svg",
+      "figures/video-training-flow.svg",
+      "figures/video-loss.svg",
+      "figures/video-training-pair.jpg",
+      "figures/driver-training-input.png",
+      "figures/driver-training.png",
+      "figures/data-timeline.png",
+      "figures/data-train-pair.png",
+      "figures/data-errors.png",
+      "figures/data-failure.png",
+      "figures/data-trajectory.png"
+    ],
+    "page_overflow": false,
+    "checked_local_references_across_authored_pages": 237,
+    "broken": 0
+  },
+  "gpu_recovery": {
+    "container_network": "none",
+    "port_publication": false,
+    "published_windows": 1,
+    "source": "白天，原始第32帧",
+    "result": {
+      "prediction": true,
+      "anchor_rgb": true,
+      "history_rgb": true,
+      "driver_history_rgb": true,
+      "trajectories": true,
+      "scores": true,
+      "selected": true
+    },
+    "exit_code": 0
+  },
+  "rechecked_metrics_windows": 4,
+  "previous_independent_audit": {
+    "windows": 4,
+    "checks": 1293,
+    "status": "passed"
+  },
+  "original_service_8780_at_start_and_delivery": "TCP connection refused; original container already exited; original service unchanged",
+  "limits": [
+    "恢复推理仅验证本机一窗，独立容器使用原机软件环境。",
+    "检查点与训练缓存的核对不等于从头重跑或增训。",
+    "重放与评分复核不能检验独立泛化或真实车控安全。"
+  ]
+}

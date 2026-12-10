@@ -1,0 +1,207 @@
+{
+  "segment": {
+    "split": "train",
+    "route": "b0c9d2329ad1606b|2018-07-27--06-03-57",
+    "archive": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1.zip",
+    "folder": "Chunk_1/b0c9d2329ad1606b|2018-07-27--06-03-57/4",
+    "key": "000a1f520065858f",
+    "decoded_frames": 1197,
+    "sampled_images": 120,
+    "native_hw": [
+      [
+        874,
+        1164
+      ]
+    ],
+    "windows": 77,
+    "rejected_windows": {
+      "no_recent_past_CAN": 1,
+      "native_gap": 31
+    },
+    "member_sha256": {
+      "global_pose/frame_times": "19ac4d3eafa006ccbca13eb92e05690eb6fcea7e9814c874f1a1590782ab0b17",
+      "global_pose/frame_positions": "cb94f87f3b985f3017ae59d187ec1adbd0fd0dc4cd3be6acfe674db58b47277d",
+      "global_pose/frame_orientations": "5e93b7af99ba0c991771122ee5256edcf28b5028ad81e1a854a2f25be1c00bd9",
+      "processed_log/CAN/speed/t": "65f93fb88ae98032414067da794b8c5ea3f1ab911c7cdb10e29969812f63edd4",
+      "processed_log/CAN/speed/value": "1c1c728e665288a50c052c67ff6d0a3c7ee197157e117789fc88614d0007f125",
+      "video.hevc": "98903f2fad6fa5d0afec0ec8c6ce68a880b229595952f33369043cd6955b8650"
+    },
+    "features_sha256": "109f2213bd2eb5248c59e1c1d79f6863428aa2d33d3be9c075a976a7b656aefe",
+    "rgb_sha256": "bd3a907947075563c351d76f230a12365f4ccc6f6b01d8c5e25edbb01a7baaab",
+    "forward_motion_fraction": 1.0,
+    "median_local_velocity_frd_mps": [
+      7.390021964464393,
+      0.029715132297162085,
+      -0.30840898878747874
+    ],
+    "encoder_sha256": "583c4d630779fd231f969c738733624963ad34bd3c29f9c64088257e3436f97c",
+    "preparation_code_sha256": {
+      "/work/scripts/prepare_comma_pilot.py": "7e1de24ef8571f3d39e3530bce2763e1faa454dd5efe2b6fc22443f7fa28c22d"
+    }
+  },
+  "window": {
+    "frame_index": 40,
+    "history": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "future_indices": [
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120
+    ],
+    "target_xy_m": [
+      [
+        0.40671767557168437,
+        0.0028481587533460456
+      ],
+      [
+        0.8120310724406913,
+        0.0049155622947078354
+      ],
+      [
+        1.2259949230308589,
+        0.010593759303692699
+      ],
+      [
+        1.7628869107715135,
+        0.013866357833521411
+      ],
+      [
+        2.610185064486409,
+        0.011394399050314512
+      ],
+      [
+        3.8766766919002698,
+        0.0007087328018045423
+      ],
+      [
+        5.557774164559709,
+        -0.0020837936900122275
+      ],
+      [
+        7.62997600764842,
+        0.0027926453782315805
+      ]
+    ],
+    "future_dt_s": [
+      0.5000090000012278,
+      0.9999920000009297,
+      1.4999989999996615,
+      1.9999920000009297,
+      2.5,
+      2.9999790000001667,
+      3.4999540000007983,
+      3.9999530000004597
+    ],
+    "history_dt_s": [
+      -1.4999769999994896,
+      -0.9999850000003789,
+      -0.4999919999991107,
+      0.0
+    ],
+    "speed_mps": [
+      1.1770833333333335,
+      1.0437500000000002,
+      0.9111111111111114,
+      0.7993055555555549
+    ],
+    "speed_timestamp_s": [
+      9374.581780953,
+      9375.087710797,
+      9375.586683848998,
+      9376.092656745
+    ],
+    "history_timestamp_s": [
+      9374.594084,
+      9375.094076,
+      9375.594069,
+      9376.094061
+    ],
+    "can_cv_xy_m": [
+      [
+        0.3996599715287589,
+        0.0
+      ],
+      [
+        0.7992991611118536,
+        0.0
+      ],
+      [
+        1.1989575340275063,
+        0.0
+      ],
+      [
+        1.5986047166674084,
+        0.0
+      ],
+      [
+        1.9982638888888873,
+        0.0
+      ],
+      [
+        2.3978998812501313,
+        0.0
+      ],
+      [
+        2.7975326763895247,
+        0.0
+      ],
+      [
+        3.197184654861476,
+        0.0
+      ]
+    ],
+    "offline_pose_cv_xy_m": [
+      [
+        0.44001639773955564,
+        0.008595554802465507
+      ],
+      [
+        0.8800099150369339,
+        0.017190662644100352
+      ],
+      [
+        1.3200245527403827,
+        0.02578618306492261
+      ],
+      [
+        1.760026870208691,
+        0.03438146281458608
+      ],
+      [
+        2.200042387929393,
+        0.04297700042621433
+      ],
+      [
+        2.6400323851593597,
+        0.05157203950465648
+      ],
+      [
+        3.0800188623219147,
+        0.06016700981990594
+      ],
+      [
+        3.52002645989054,
+        0.06876239271434281
+      ]
+    ],
+    "segment": "000a1f520065858f",
+    "route": "b0c9d2329ad1606b|2018-07-27--06-03-57",
+    "split": "train",
+    "token": "Chunk_1/b0c9d2329ad1606b|2018-07-27--06-03-57/4:40"
+  },
+  "redecode_input_max_abs_uint8": 0,
+  "redecode_input_mismatch_channels": 0,
+  "sample_source": "first matching window in full training manifest; used in every full training epoch",
+  "independent_geometry": "inverse quaternion-vector cross products on original archive members; y axis sign reversed",
+  "max_xy_error_m": 8.881784197001252e-16,
+  "cached_raw_rgb_sha256_verified": true
+}

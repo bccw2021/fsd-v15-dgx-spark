@@ -1,0 +1,20 @@
+{
+  "runs/depthpro2-uve-20261203/source/scripts/train_depthpro2_road.py": "V1/code/scripts/train_depthpro2_road.py",
+  "runs/depthpro2-uve-20261203/source/scripts/navdp_depthpro2_road.py": "V1/code/scripts/navdp_depthpro2_road.py",
+  "runs/depthpro2-uve-20261203/source/scripts/navdp_intern_model.py": "V1/code/scripts/navdp_intern_model.py",
+  "runs/depthpro2-uve-20261203/source/scripts/navdp_intern_data.py": "V1/code/scripts/navdp_intern_data.py",
+  "runs/depthpro2-uve-20261203/source/scripts/prepare_comma_pilot.py": "V1/code/scripts/prepare_comma_pilot.py",
+  "runs/depthpro2-uve-20261203/source/scripts/train_comma_pilot.py": "V1/code/scripts/train_comma_pilot.py",
+  "runs/depthpro2-uve-20261203/source/scripts/train_trajectory.py": "V1/code/scripts/train_trajectory.py",
+  "scripts/miniworld_live_driver.py": "V1/code/scripts/miniworld_live_driver.py",
+  "runs/depthpro2-uve-20261203/source/scripts/evaluate_depthpro2_experiment.py": "V1/code/scripts/evaluate_depthpro2_experiment.py",
+  "source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2.py": "V1/code/source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2.py",
+  "source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/__init__.py": "V1/code/source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/__init__.py",
+  "source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/attention.py": "V1/code/source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/attention.py",
+  "source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/block.py": "V1/code/source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/block.py",
+  "source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/drop_path.py": "V1/code/source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/drop_path.py",
+  "source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/layer_scale.py": "V1/code/source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/layer_scale.py",
+  "source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/mlp.py": "V1/code/source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/mlp.py",
+  "source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/patch_embed.py": "V1/code/source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/patch_embed.py",
+  "source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/swiglu_ffn.py": "V1/code/source/NavDP/baselines/navdp/depth_anything/depth_anything_v2/dinov2_layers/swiglu_ffn.py"
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/video.hevc",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/video.hevc",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/video.hevc",
+    "bytes": 37450910,
+    "sha256": "1c81c96ffebeddf47baa7594d104ffba641e0bd47c6e836e5438eaefebb55cee"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_times",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_times",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_times",
+    "bytes": 9720,
+    "sha256": "e60d0274be7b20fd0c7d140bda59070c87ae169cc33203aae37b395b1e3172bc"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_positions",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_positions",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_positions",
+    "bytes": 28904,
+    "sha256": "4a5b113987af66c7ba91b797394eebaec493835a81a41eab8b957a78013dbc8c"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_orientations",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_orientations",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/global_pose/frame_orientations",
+    "bytes": 38496,
+    "sha256": "519cbfdb3de1a1b141b00f3451226810624635a323790535a7db34084da1448e"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/processed_log/CAN/speed/t",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/processed_log/CAN/speed/t",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/processed_log/CAN/speed/t",
+    "bytes": 24080,
+    "sha256": "3b0b4e4d4810a5116dae2178a6ff8118249093bc261e0aa66908a55c7f4dd98c"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/processed_log/CAN/speed/value",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/processed_log/CAN/speed/value",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/processed_log/CAN/speed/value",
+    "bytes": 24080,
+    "sha256": "6e29d29a3fb210217cd0eef465df0779cd8e938143b57ad8154ee9dd9873760d"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/video.hevc",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/video.hevc",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/video.hevc",
+    "bytes": 37377018,
+    "sha256": "90dd9dde4f032fda09483c91de68f6f939eb7438430dc2d0cdfee12252327c62"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_times",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_times",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_times",
+    "bytes": 9728,
+    "sha256": "358c184752587e66d9f67f9c66c9b8b8f192c5344d7bb777f55d2dc556613e77"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_positions",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_positions",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_positions",
+    "bytes": 28928,
+    "sha256": "c84d4ea9c616ae9ada81e31decbb7c1a7a48cb7309ac47753f351e58f4de7d0b"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_orientations",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_orientations",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/global_pose/frame_orientations",
+    "bytes": 38528,
+    "sha256": "e1e7a7d46b92db45c55fbdca04c13c13622765bab14092e049d48d92facd4f01"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/processed_log/CAN/speed/t",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/processed_log/CAN/speed/t",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/processed_log/CAN/speed/t",
+    "bytes": 39920,
+    "sha256": "3c3c4e42204e0037582968a077a81b9cda50b6371476656477613137b49f762d"
+  },
+  {
+    "archive": "data/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/processed_log/CAN/speed/value",
+    "source": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/processed_log/CAN/speed/value",
+    "restore": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/processed_log/CAN/speed/value",
+    "bytes": 39920,
+    "sha256": "6206e1764c321b05790b13ab2abee177596addb070f465620482229b3d5c164a"
+  }
+]

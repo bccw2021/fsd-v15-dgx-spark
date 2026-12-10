@@ -1,0 +1,82 @@
+[
+  {
+    "path": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1.zip",
+    "bytes": 8731252405,
+    "central_directory_metadata_sha256": "dad955500aff47bd4da151eb0945f800a0ee4a731af400fc81a13f641459837e",
+    "sha256": "b7f18b77ca5980e36d536344995bcfaffd4cbe6b84fe43ca443ea20c26547e30",
+    "verification": "V1 归档时顺序读取 ZIP 全部字节",
+    "url": "https://huggingface.co/datasets/commaai/comma2k19/resolve/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1.zip"
+  },
+  {
+    "path": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_10.zip",
+    "bytes": 9901342289,
+    "central_directory_metadata_sha256": "d1e49ef220d59d1485054e4b6951e9770fff1490a5ef20b8a3a7bbd1ff47891e",
+    "sha256": "83228bc8ae378561e4bf8b5afdab35a55611fa5961c34a32891b848a2c98044d",
+    "verification": "V1 归档时顺序读取 ZIP 全部字节",
+    "url": "https://huggingface.co/datasets/commaai/comma2k19/resolve/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_10.zip"
+  },
+  {
+    "path": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_2.zip",
+    "bytes": 9054474112,
+    "central_directory_metadata_sha256": "5436ad7c1cdc63c97bc563a651f41d9e3093e004cf27d71dcfd838db6465be5a",
+    "sha256": "8a3f1272e3cce07cc7d9171e68311816aae4c13e70d010d1f0a2ec084abc3c45",
+    "verification": "V1 归档时顺序读取 ZIP 全部字节",
+    "url": "https://huggingface.co/datasets/commaai/comma2k19/resolve/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_2.zip"
+  },
+  {
+    "path": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_3.zip",
+    "bytes": 9412088454,
+    "central_directory_metadata_sha256": "343884562b5640d14ff975d2e28ac25cedd95c99e336233ebd83ce992861efff",
+    "sha256": "09f959b9ea2d98087ba84e8d356c7833bbc0a8b39de7f1878cf592caa48de636",
+    "verification": "V1 归档时顺序读取 ZIP 全部字节",
+    "url": "https://huggingface.co/datasets/commaai/comma2k19/resolve/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_3.zip"
+  },
+  {
+    "path": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_4.zip",
+    "bytes": 9490564706,
+    "central_directory_metadata_sha256": "e69893354ec3784604f28fe92c9699d106e30dce67bc8489322110e51c54808e",
+    "sha256": "36a71a1aa2b4d78070ef6ed4edb1422f6d79362a88857423fa01ad8d6b2996c7",
+    "verification": "V1 归档时顺序读取 ZIP 全部字节",
+    "url": "https://huggingface.co/datasets/commaai/comma2k19/resolve/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_4.zip"
+  },
+  {
+    "path": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_5.zip",
+    "bytes": 9812054419,
+    "central_directory_metadata_sha256": "740cd5cbcad2d18b7d8b82877c66e9b409e097cf685ed2c8afd6b89dc42de8e0",
+    "sha256": "8073883bff6d2c3159f24b9a82c259de729a5f7b2ff5da667104d6b5bcde8dd4",
+    "verification": "V1 归档时顺序读取 ZIP 全部字节",
+    "url": "https://huggingface.co/datasets/commaai/comma2k19/resolve/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_5.zip"
+  },
+  {
+    "path": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_6.zip",
+    "bytes": 9526597274,
+    "central_directory_metadata_sha256": "b605c6360da81c414614a8650ccdcd3b9d8888fbf2409e07d09cf92c8e789a2c",
+    "sha256": "355024fb361a8b50f6925a037d12d2e6f90934d8ed056dfff5e131c82889c497",
+    "verification": "V1 归档时顺序读取 ZIP 全部字节",
+    "url": "https://huggingface.co/datasets/commaai/comma2k19/resolve/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_6.zip"
+  },
+  {
+    "path": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_7.zip",
+    "bytes": 9286503359,
+    "central_directory_metadata_sha256": "64ebe1a1c67f988998f43f6de089fd8a1590142b8b4b882135f8eac462648a4a",
+    "sha256": "bc41711118d70eb924a417fa5f5f4856bb3e20833680d374aaec4b27683ab865",
+    "verification": "V1 归档时顺序读取 ZIP 全部字节",
+    "url": "https://huggingface.co/datasets/commaai/comma2k19/resolve/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_7.zip"
+  },
+  {
+    "path": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8.zip",
+    "bytes": 9634728776,
+    "central_directory_metadata_sha256": "a1d6f9543f7eb37888efcc4510880bd86540af51a1c6632f1d5d2b31138d5299",
+    "sha256": "3b7dd599681895815c8666838df580d37ae408a72bdc1fabe72e3e276ec8c323",
+    "verification": "V1 归档时顺序读取 ZIP 全部字节",
+    "url": "https://huggingface.co/datasets/commaai/comma2k19/resolve/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8.zip"
+  },
+  {
+    "path": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_9.zip",
+    "bytes": 9773161870,
+    "central_directory_metadata_sha256": "c20ddbb17de471b442037346d0ff5f75a892e95936f03e87a4b14e133487c739",
+    "sha256": "f7012bf0b16f2cda8385c87e3556f92c940ea451d8b809683ccf1b31828987f6",
+    "verification": "V1 归档时顺序读取 ZIP 全部字节",
+    "url": "https://huggingface.co/datasets/commaai/comma2k19/resolve/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_9.zip"
+  }
+]

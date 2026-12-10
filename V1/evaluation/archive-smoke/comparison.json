@@ -1,0 +1,39 @@
+{
+  "replay_equal": {
+    "prediction": true,
+    "anchor_rgb": true,
+    "history_rgb": true,
+    "driver_history_rgb": true,
+    "trajectories": true,
+    "scores": true,
+    "selected": true
+  },
+  "same_route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+  "same_source_frame": 32,
+  "archived_score_cross_checks": [
+    {
+      "id": "e00001-s000001",
+      "psnr_db": 27.607681209749707,
+      "top1_ADE_m": 0.5178568180278994,
+      "top1_FDE_m": 1.112887609919893
+    },
+    {
+      "id": "e00002-s000064",
+      "psnr_db": 29.60493911838244,
+      "top1_ADE_m": 2.3443880375016093,
+      "top1_FDE_m": 4.122574841969903
+    },
+    {
+      "id": "e00003-s000086",
+      "psnr_db": 27.484402637752453,
+      "top1_ADE_m": 0.5766155378930765,
+      "top1_FDE_m": 0.42928524964453335
+    },
+    {
+      "id": "e00003-s000126",
+      "psnr_db": 29.78631162457115,
+      "top1_ADE_m": 1.9988826168883158,
+      "top1_FDE_m": 5.685917397392683
+    }
+  ]
+}

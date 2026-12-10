@@ -1,0 +1,952 @@
+{
+  "id": "e00009-s000376",
+  "sequence": 376,
+  "epoch": 9,
+  "clip": "night",
+  "route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+  "feature_trace": {
+    "calls": [
+      {
+        "call_id": 3073,
+        "consumer": "video",
+        "frame_index": 410,
+        "input_shape": [
+          1,
+          3,
+          256,
+          448
+        ],
+        "last_tap_shape": [
+          1,
+          448,
+          384
+        ],
+        "grid": [
+          16,
+          28
+        ],
+        "kv_cache_used": true,
+        "last_tap_sha256": "d5c716923c43cf8751443e140c278c3b0be98be4c226ab757f6ff7bcf82000f7",
+        "encoder_object_id": 268935849298016
+      },
+      {
+        "call_id": 3074,
+        "consumer": "video",
+        "frame_index": 412,
+        "input_shape": [
+          1,
+          3,
+          256,
+          448
+        ],
+        "last_tap_shape": [
+          1,
+          448,
+          384
+        ],
+        "grid": [
+          16,
+          28
+        ],
+        "kv_cache_used": true,
+        "last_tap_sha256": "7d059dd65d5f8c4c72105bc2285708fcaaa3876286c88213c41208a4d510f3da",
+        "encoder_object_id": 268935849298016
+      },
+      {
+        "call_id": 3075,
+        "consumer": "video",
+        "frame_index": 414,
+        "input_shape": [
+          1,
+          3,
+          256,
+          448
+        ],
+        "last_tap_shape": [
+          1,
+          448,
+          384
+        ],
+        "grid": [
+          16,
+          28
+        ],
+        "kv_cache_used": true,
+        "last_tap_sha256": "ede26d1843248d67dc85ccf75dee14bc35e6a45e8d79fc58e7880d09b463c4d3",
+        "encoder_object_id": 268935849298016
+      },
+      {
+        "call_id": 3076,
+        "consumer": "video",
+        "frame_index": 416,
+        "input_shape": [
+          1,
+          3,
+          256,
+          448
+        ],
+        "last_tap_shape": [
+          1,
+          448,
+          384
+        ],
+        "grid": [
+          16,
+          28
+        ],
+        "kv_cache_used": true,
+        "last_tap_sha256": "8530edb50ff96be25214a2ca76c72cdecd221e580d1fa1e25e42ae1d4a39b691",
+        "encoder_object_id": 268935849298016
+      },
+      {
+        "call_id": 3077,
+        "consumer": "driver",
+        "frame_index": 386,
+        "input_shape": [
+          1,
+          3,
+          192,
+          256
+        ],
+        "last_tap_shape": [
+          1,
+          192,
+          384
+        ],
+        "grid": [
+          12,
+          16
+        ],
+        "kv_cache_used": false,
+        "last_tap_sha256": "630e0326f2cf1357ce01eb830656f1c1b641187894b6682eb9abaa00fa72a7d6",
+        "encoder_object_id": 268935849298016
+      },
+      {
+        "call_id": 3078,
+        "consumer": "driver",
+        "frame_index": 396,
+        "input_shape": [
+          1,
+          3,
+          192,
+          256
+        ],
+        "last_tap_shape": [
+          1,
+          192,
+          384
+        ],
+        "grid": [
+          12,
+          16
+        ],
+        "kv_cache_used": false,
+        "last_tap_sha256": "cfc8a287d87f3c994fc6676cf5854e1024724ffa3aa7204aebaec7c4f2514441",
+        "encoder_object_id": 268935849298016
+      },
+      {
+        "call_id": 3079,
+        "consumer": "driver",
+        "frame_index": 406,
+        "input_shape": [
+          1,
+          3,
+          192,
+          256
+        ],
+        "last_tap_shape": [
+          1,
+          192,
+          384
+        ],
+        "grid": [
+          12,
+          16
+        ],
+        "kv_cache_used": false,
+        "last_tap_sha256": "b9789238dcd2119b70186169a19a607709c97adc2509d3e63d4a85f462e65e64",
+        "encoder_object_id": 268935849298016
+      },
+      {
+        "call_id": 3080,
+        "consumer": "driver",
+        "frame_index": 416,
+        "input_shape": [
+          1,
+          3,
+          192,
+          256
+        ],
+        "last_tap_shape": [
+          1,
+          192,
+          384
+        ],
+        "grid": [
+          12,
+          16
+        ],
+        "kv_cache_used": false,
+        "last_tap_sha256": "62e1444dfc5432af532de74cfb19a3ac4a97ce957172f817cc602839947c747f",
+        "encoder_object_id": 268935849298016
+      }
+    ],
+    "shared_encoder_object": true,
+    "shared_features": false,
+    "video_consumer": "MiniWorld: latest streaming feature repeated over forecast latent slots",
+    "driver_consumer": "RoadNavDP: four separate independent taps pooled to 2x4 grid",
+    "video_condition_shape": [
+      1,
+      3,
+      1105,
+      16,
+      28
+    ],
+    "video_condition_sha256": "3d387c6cc5b37f301cc18a397aa78efb2ad21715b3ccc0e2e387794f82207946",
+    "driver_feature_shape": [
+      1,
+      4,
+      8,
+      384
+    ],
+    "driver_input": {
+      "shape": [
+        1,
+        4,
+        8,
+        384
+      ],
+      "sha256": "b403ff08884742d178dfdfdaf643139f19f3170955a588e45ed6f386f9954c3e",
+      "producer_call_ids": [
+        3077,
+        3078,
+        3079,
+        3080
+      ],
+      "consumer": "RoadNavDP.sample batch.rgb"
+    },
+    "trace_seconds": 0.022428658994613215,
+    "trace_overhead_included_in_inference": true,
+    "joint_training": false,
+    "planned_trajectory_controls_video": false,
+    "video_pose_condition": "past CAN constant straight motion; not selected driving trajectory"
+  },
+  "anchor_frame_index": 416,
+  "anchor_timestamp_s": 17514.845890999997,
+  "anchor_elapsed_s": 20.799716999998054,
+  "status": "paired",
+  "video_status": "paired",
+  "trajectory_status": "paired",
+  "timing": {
+    "driver_encoder_seconds": 0.0188512239838019,
+    "driver_head_seconds": 0.03671901402412914,
+    "driver_total_seconds": 0.05557023800793104,
+    "includes": "4 independent encodes, feature pooling, 10-step 3-candidate head, synchronized GPU work",
+    "excludes": "model loading, image reading/resizing, output CPU conversion and JSON serialization",
+    "lossless_record_seconds": 0.11476220199256204,
+    "input_preprocess_seconds": 0.021454664994962513,
+    "source_schedule_lateness_seconds": 0.00013043699436821043,
+    "trace_overhead_seconds": 0.022428658994613215,
+    "cutoff_to_publish_seconds": 1.3655357360839844,
+    "observed_to_publish_seconds": 1.3654053211212158,
+    "uve_seconds": 0.04986508400179446,
+    "seed_prior_seconds": 0.35632254398660734,
+    "condition_seconds": 0.0036400760000105947,
+    "driver_seconds": 0.056246970023494214,
+    "generation_seconds": 0.7465563279984053,
+    "model_seconds": 0.1509627380000893,
+    "decode_seconds": 0.5947593069868162,
+    "generation_call_seconds": 0.763020685990341,
+    "postprocess_seconds": 0.01105240301694721,
+    "end_to_end_seconds": 1.3587100399890915,
+    "cutoff_to_publish_ms": 1366.4577007293701,
+    "json_publication_seconds": 0.0009219646453857422,
+    "scoring_seconds": 1.9878517710312735
+  },
+  "provenance": {
+    "prediction_file": "predictions/e00009-s000376.json",
+    "prediction_json_sha256": "eb19421c47da08ec1d26b2fa5687790de6a5ed7c40bf6eaa81cdce6e45569204",
+    "prediction_rgb_sha256": "77bbb184651a2fbc2046a98268b98355089358991e31d955f7b59946501d7991",
+    "evaluation_plan_sha256": "8824f94ac0cd58912c0e042e2b1a0eb6c90ee20e5ab4414404c7ab203b383336",
+    "reference": "comma2k19 same native frame and replay epoch; no generated reference",
+    "independence": "Existing development clips exposed to driver training and video model selection; not joint held-out test"
+  },
+  "frames": [
+    {
+      "horizon_s": 0.1,
+      "frame_index": 418,
+      "target_timestamp_s": 17514.945882999997,
+      "actual_offset_s": 0.0999919999994745,
+      "alignment_error_ms": -0.008000000525504314,
+      "target_host_due_unix": 1796696290.668206,
+      "prediction_image": "eval-e00009-s000376/prediction-01.png",
+      "truth_image": "eval-e00009-s000376/truth-01.png",
+      "baseline_image": "eval-e00009-s000376/baseline-01.png",
+      "error_image": "eval-e00009-s000376/error-01.png",
+      "metrics": {
+        "model": {
+          "ssim": 0.8282992213660861,
+          "lpips": 0.06564001739025116,
+          "psnr_db": 28.226665313500305
+        },
+        "repeat_current": {
+          "ssim": 0.7810420709827787,
+          "lpips": 0.06811856478452682,
+          "psnr_db": 26.356096927653123
+        }
+      },
+      "temporal_change_error_rgb255": 4.6800420851934526,
+      "publish_lateness_ms": 1266.465663909912,
+      "publish_margin_ms": -1266.465663909912,
+      "publication_late": true,
+      "timeliness_eligible": true,
+      "pause_changed_during_horizon": false,
+      "nominal_horizon_s": 0.1
+    },
+    {
+      "horizon_s": 0.2,
+      "frame_index": 420,
+      "target_timestamp_s": 17515.045876999997,
+      "actual_offset_s": 0.19998599999962607,
+      "alignment_error_ms": -0.014000000373937116,
+      "target_host_due_unix": 1796696290.7682,
+      "prediction_image": "eval-e00009-s000376/prediction-02.png",
+      "truth_image": "eval-e00009-s000376/truth-02.png",
+      "baseline_image": "eval-e00009-s000376/baseline-02.png",
+      "error_image": "eval-e00009-s000376/error-02.png",
+      "metrics": {
+        "model": {
+          "ssim": 0.7745026050499022,
+          "lpips": 0.08619228005409241,
+          "psnr_db": 26.863883570582566
+        },
+        "repeat_current": {
+          "ssim": 0.7211270787632922,
+          "lpips": 0.10231906175613403,
+          "psnr_db": 23.883503580517605
+        }
+      },
+      "temporal_change_error_rgb255": 6.112016950334821,
+      "publish_lateness_ms": 1166.4717197418213,
+      "publish_margin_ms": -1166.4717197418213,
+      "publication_late": true,
+      "timeliness_eligible": true,
+      "pause_changed_during_horizon": false,
+      "nominal_horizon_s": 0.2
+    },
+    {
+      "horizon_s": 0.3,
+      "frame_index": 422,
+      "target_timestamp_s": 17515.145884999998,
+      "actual_offset_s": 0.29999400000087917,
+      "alignment_error_ms": -0.005999999120820387,
+      "target_host_due_unix": 1796696290.868208,
+      "prediction_image": "eval-e00009-s000376/prediction-03.png",
+      "truth_image": "eval-e00009-s000376/truth-03.png",
+      "baseline_image": "eval-e00009-s000376/baseline-03.png",
+      "error_image": "eval-e00009-s000376/error-03.png",
+      "metrics": {
+        "model": {
+          "ssim": 0.7771935769469547,
+          "lpips": 0.10739677399396896,
+          "psnr_db": 26.19546516043546
+        },
+        "repeat_current": {
+          "ssim": 0.7171203410701714,
+          "lpips": 0.12635207176208496,
+          "psnr_db": 23.470817312144497
+        }
+      },
+      "temporal_change_error_rgb255": 6.517476399739583,
+      "publish_lateness_ms": 1066.4637088775635,
+      "publish_margin_ms": -1066.4637088775635,
+      "publication_late": true,
+      "timeliness_eligible": true,
+      "pause_changed_during_horizon": false,
+      "nominal_horizon_s": 0.3
+    },
+    {
+      "horizon_s": 0.4,
+      "frame_index": 424,
+      "target_timestamp_s": 17515.245884999997,
+      "actual_offset_s": 0.399993999999424,
+      "alignment_error_ms": -0.006000000576045217,
+      "target_host_due_unix": 1796696290.968208,
+      "prediction_image": "eval-e00009-s000376/prediction-04.png",
+      "truth_image": "eval-e00009-s000376/truth-04.png",
+      "baseline_image": "eval-e00009-s000376/baseline-04.png",
+      "error_image": "eval-e00009-s000376/error-04.png",
+      "metrics": {
+        "model": {
+          "ssim": 0.7710281232325107,
+          "lpips": 0.12363909929990768,
+          "psnr_db": 24.250615590441967
+        },
+        "repeat_current": {
+          "ssim": 0.7067516664887611,
+          "lpips": 0.13734370470046997,
+          "psnr_db": 22.36980394187588
+        }
+      },
+      "temporal_change_error_rgb255": 6.317772274925595,
+      "publish_lateness_ms": 966.463565826416,
+      "publish_margin_ms": -966.463565826416,
+      "publication_late": true,
+      "timeliness_eligible": true,
+      "pause_changed_during_horizon": false,
+      "nominal_horizon_s": 0.4
+    },
+    {
+      "horizon_s": 0.5,
+      "frame_index": 426,
+      "target_timestamp_s": 17515.345887,
+      "actual_offset_s": 0.49999600000228384,
+      "alignment_error_ms": -0.003999997716164216,
+      "target_host_due_unix": 1796696291.0682101,
+      "prediction_image": "eval-e00009-s000376/prediction-05.png",
+      "truth_image": "eval-e00009-s000376/truth-05.png",
+      "baseline_image": "eval-e00009-s000376/baseline-05.png",
+      "error_image": "eval-e00009-s000376/error-05.png",
+      "metrics": {
+        "model": {
+          "ssim": 0.754052139980382,
+          "lpips": 0.13461682200431824,
+          "psnr_db": 23.78063760735703
+        },
+        "repeat_current": {
+          "ssim": 0.7026762833788258,
+          "lpips": 0.14349082112312317,
+          "psnr_db": 22.19003280683719
+        }
+      },
+      "temporal_change_error_rgb255": 6.097324916294643,
+      "publish_lateness_ms": 866.4615154266357,
+      "publish_margin_ms": -866.4615154266357,
+      "publication_late": true,
+      "timeliness_eligible": true,
+      "pause_changed_during_horizon": false,
+      "nominal_horizon_s": 0.5
+    },
+    {
+      "horizon_s": 0.6,
+      "frame_index": 428,
+      "target_timestamp_s": 17515.445881,
+      "actual_offset_s": 0.5999900000024354,
+      "alignment_error_ms": -0.009999997564569263,
+      "target_host_due_unix": 1796696291.168204,
+      "prediction_image": "eval-e00009-s000376/prediction-06.png",
+      "truth_image": "eval-e00009-s000376/truth-06.png",
+      "baseline_image": "eval-e00009-s000376/baseline-06.png",
+      "error_image": "eval-e00009-s000376/error-06.png",
+      "metrics": {
+        "model": {
+          "ssim": 0.7646562885100417,
+          "lpips": 0.13588660955429077,
+          "psnr_db": 24.588589494225083
+        },
+        "repeat_current": {
+          "ssim": 0.7003874754690447,
+          "lpips": 0.15219804644584656,
+          "psnr_db": 22.52163744123648
+        }
+      },
+      "temporal_change_error_rgb255": 6.253385997953869,
+      "publish_lateness_ms": 766.4675712585449,
+      "publish_margin_ms": -766.4675712585449,
+      "publication_late": true,
+      "timeliness_eligible": true,
+      "pause_changed_during_horizon": false,
+      "nominal_horizon_s": 0.6
+    },
+    {
+      "horizon_s": 0.7,
+      "frame_index": 430,
+      "target_timestamp_s": 17515.545876,
+      "actual_offset_s": 0.6999850000029255,
+      "alignment_error_ms": -0.014999997074438554,
+      "target_host_due_unix": 1796696291.268199,
+      "prediction_image": "eval-e00009-s000376/prediction-07.png",
+      "truth_image": "eval-e00009-s000376/truth-07.png",
+      "baseline_image": "eval-e00009-s000376/baseline-07.png",
+      "error_image": "eval-e00009-s000376/error-07.png",
+      "metrics": {
+        "model": {
+          "ssim": 0.7553120089196932,
+          "lpips": 0.139606311917305,
+          "psnr_db": 23.695428278406215
+        },
+        "repeat_current": {
+          "ssim": 0.6950987188816029,
+          "lpips": 0.1578500121831894,
+          "psnr_db": 22.067757904134236
+        }
+      },
+      "temporal_change_error_rgb255": 6.299601236979167,
+      "publish_lateness_ms": 666.4726734161377,
+      "publish_margin_ms": -666.4726734161377,
+      "publication_late": true,
+      "timeliness_eligible": true,
+      "pause_changed_during_horizon": false,
+      "nominal_horizon_s": 0.7
+    },
+    {
+      "horizon_s": 0.8,
+      "frame_index": 432,
+      "target_timestamp_s": 17515.645873999998,
+      "actual_offset_s": 0.7999830000007933,
+      "alignment_error_ms": -0.016999999206790406,
+      "target_host_due_unix": 1796696291.368197,
+      "prediction_image": "eval-e00009-s000376/prediction-08.png",
+      "truth_image": "eval-e00009-s000376/truth-08.png",
+      "baseline_image": "eval-e00009-s000376/baseline-08.png",
+      "error_image": "eval-e00009-s000376/error-08.png",
+      "metrics": {
+        "model": {
+          "ssim": 0.7639084456594333,
+          "lpips": 0.1328589916229248,
+          "psnr_db": 24.089379368004206
+        },
+        "repeat_current": {
+          "ssim": 0.6877551585667675,
+          "lpips": 0.15449769794940948,
+          "psnr_db": 22.049379157946017
+        }
+      },
+      "temporal_change_error_rgb255": 6.297860281808036,
+      "publish_lateness_ms": 566.4746761322021,
+      "publish_margin_ms": -566.4746761322021,
+      "publication_late": true,
+      "timeliness_eligible": true,
+      "pause_changed_during_horizon": false,
+      "nominal_horizon_s": 0.8
+    }
+  ],
+  "video": {
+    "model": {
+      "ssim": 0.7736190512081256,
+      "lpips": 0.11572961322963238,
+      "psnr_db": 25.211333047869104
+    },
+    "repeat_current": {
+      "ssim": 0.7139948492001555,
+      "lpips": 0.13027124758809805,
+      "psnr_db": 23.11362863404313
+    },
+    "delta": {
+      "ssim": 0.05962420200797003,
+      "lpips": -0.014541634358465672,
+      "psnr_db": 2.097704413825973
+    },
+    "temporal_change_error_rgb255": 6.0719350179036455,
+    "motion_note": "帧间 RGB 变化误差仅作诊断，不能证明位移正确。车辆区域无独立标注，定量分数未测。",
+    "error_map_scale": "RGB各通道绝对误差均值，0..64灰度级固定色标；64以上饱和",
+    "reference_file": "references/e00009-s000376.npz",
+    "reference_sha256": "a23515132d719e673c2681c21bab0d307f51c76a7ca297dc57a59a5f155b440b",
+    "arrival_files": [
+      "arrivals/e00009/000418.json",
+      "arrivals/e00009/000420.json",
+      "arrivals/e00009/000422.json",
+      "arrivals/e00009/000424.json",
+      "arrivals/e00009/000426.json",
+      "arrivals/e00009/000428.json",
+      "arrivals/e00009/000430.json",
+      "arrivals/e00009/000432.json"
+    ]
+  },
+  "prediction_expired": true,
+  "message": "预测已过期，正在事后核验。轨迹：原始帧号和时间戳已配对",
+  "updated_at_unix": 1796696294.6996636,
+  "trajectory": {
+    "status": "ready",
+    "timestamp_s": 17514.845890999997,
+    "selected": 0,
+    "top1_ADE_m": 1.783045452659172,
+    "top1_FDE_m": 3.430600674275377,
+    "top1_per_horizon_error_m": [
+      0.33780707820335637,
+      0.7138085515617312,
+      1.083404959489518,
+      1.4196549369122797,
+      1.9338806945427092,
+      2.39680695961223,
+      2.9483997666761743,
+      3.430600674275377
+    ],
+    "candidate_ADE_m": [
+      1.783045452659172,
+      1.8129053003483582,
+      2.1835603075677854
+    ],
+    "candidate_FDE_m": [
+      3.430600674275377,
+      3.8568619919106273,
+      4.602014031306777
+    ],
+    "oracle": {
+      "minADE_m": 1.783045452659172,
+      "FDE_at_minADE_m": 3.430600674275377,
+      "minFDE_m": 3.430600674275377,
+      "minADE_index": 0,
+      "minFDE_index": 0,
+      "note": "Future-label-selected candidate coverage only; not the deployed decision"
+    },
+    "CAN_CV_ADE_m": 1.6909215189422897,
+    "CAN_CV_FDE_m": 3.746593131311124,
+    "CAN_CV_actual_dt_ADE_m": 1.6917468975497305,
+    "CAN_CV_actual_dt_FDE_m": 3.748059692774131,
+    "CAN_CV_target_xy_m": [
+      [
+        15.64340277777778,
+        0.0
+      ],
+      [
+        31.28680555555556,
+        0.0
+      ],
+      [
+        46.93020833333334,
+        0.0
+      ],
+      [
+        62.57361111111112,
+        0.0
+      ],
+      [
+        78.2170138888889,
+        0.0
+      ],
+      [
+        93.86041666666668,
+        0.0
+      ],
+      [
+        109.50381944444446,
+        0.0
+      ],
+      [
+        125.14722222222224,
+        0.0
+      ]
+    ],
+    "speed_mps": 31.28680555555556,
+    "baseline_time_policy": "Primary CAN_CV uses declared model horizon; actual-dt CAN_CV reported separately",
+    "actual_offsets_s": [
+      0.49999600000228384,
+      0.9999790000001667,
+      1.4999750000024505,
+      1.9999700000007579,
+      2.499965000002703,
+      2.9999540000026172,
+      3.499942000002193,
+      3.9999400000015157
+    ],
+    "nominal_offsets_s": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0
+    ],
+    "alignment_error_s": [
+      -3.999997716164216e-06,
+      -2.099999983329326e-05,
+      -2.4999997549457476e-05,
+      -2.9999999242136255e-05,
+      -3.499999729683623e-05,
+      -4.5999997382750735e-05,
+      -5.7999997807201e-05,
+      -5.999999848427251e-05
+    ],
+    "coordinate": "camera/device origin x forward y left meters",
+    "reference_kind": "comma2k19 INS/GNSS/Vision fusion pose estimate; not independent physical ground truth",
+    "top1_xy_m": [
+      [
+        15.515945434570312,
+        -0.40780794620513916
+      ],
+      [
+        31.104446411132812,
+        -0.8841029405593872
+      ],
+      [
+        46.756587982177734,
+        -1.3516569137573242
+      ],
+      [
+        62.38129425048828,
+        -1.7401831150054932
+      ],
+      [
+        77.94677734375,
+        -2.2410995960235596
+      ],
+      [
+        93.58301544189453,
+        -2.6605589389801025
+      ],
+      [
+        109.20157623291016,
+        -3.1264352798461914
+      ],
+      [
+        124.87344360351562,
+        -3.5746068954467773
+      ]
+    ],
+    "reference_xy_m": [
+      [
+        15.785340312438265,
+        -0.20399425220299572
+      ],
+      [
+        31.634129174155994,
+        -0.40560652590324303
+      ],
+      [
+        47.54467515524148,
+        -0.6082291002482513
+      ],
+      [
+        63.46908109988243,
+        -0.8279660848067799
+      ],
+      [
+        79.49890367577841,
+        -1.0874972424592855
+      ],
+      [
+        95.6292191167767,
+        -1.41246674585319
+      ],
+      [
+        111.84685427260017,
+        -1.8242965480399824
+      ],
+      [
+        128.07386738514208,
+        -2.339168267129493
+      ]
+    ],
+    "baseline_xy_m": [
+      [
+        15.64340277777778,
+        0.0
+      ],
+      [
+        31.28680555555556,
+        0.0
+      ],
+      [
+        46.93020833333334,
+        0.0
+      ],
+      [
+        62.57361111111112,
+        0.0
+      ],
+      [
+        78.2170138888889,
+        0.0
+      ],
+      [
+        93.86041666666668,
+        0.0
+      ],
+      [
+        109.50381944444446,
+        0.0
+      ],
+      [
+        125.14722222222224,
+        0.0
+      ]
+    ],
+    "top1_ade_m": 1.783045452659172,
+    "top1_fde_m": 3.430600674275377,
+    "baseline_ade_m": 1.6909215189422897,
+    "baseline_fde_m": 3.746593131311124,
+    "reference_note": "comma2k19 INS/GNSS/Vision fusion pose estimate; not independent physical ground truth",
+    "reference": {
+      "schema": "miniworld-online-delayed-trajectory-reference-v1",
+      "status": "ready",
+      "anchor_frame_index": 416,
+      "reached_frame_index": 496,
+      "ready_after_frame_index": 496,
+      "timestamp_s": 17514.845890999997,
+      "reached_timestamp_s": 17518.845831,
+      "future_frame_indices": [
+        426,
+        436,
+        446,
+        456,
+        466,
+        476,
+        486,
+        496
+      ],
+      "future_timestamp_s": [
+        17515.345887,
+        17515.845869999997,
+        17516.345866,
+        17516.845860999998,
+        17517.345856,
+        17517.845845,
+        17518.345833,
+        17518.845831
+      ],
+      "target_xy_m": [
+        [
+          15.785340312438265,
+          -0.20399425220299572
+        ],
+        [
+          31.634129174155994,
+          -0.40560652590324303
+        ],
+        [
+          47.54467515524148,
+          -0.6082291002482513
+        ],
+        [
+          63.46908109988243,
+          -0.8279660848067799
+        ],
+        [
+          79.49890367577841,
+          -1.0874972424592855
+        ],
+        [
+          95.6292191167767,
+          -1.41246674585319
+        ],
+        [
+          111.84685427260017,
+          -1.8242965480399824
+        ],
+        [
+          128.07386738514208,
+          -2.339168267129493
+        ]
+      ],
+      "actual_offsets_s": [
+        0.49999600000228384,
+        0.9999790000001667,
+        1.4999750000024505,
+        1.9999700000007579,
+        2.499965000002703,
+        2.9999540000026172,
+        3.499942000002193,
+        3.9999400000015157
+      ],
+      "nominal_offsets_s": [
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0
+      ],
+      "alignment_error_s": [
+        -3.999997716164216e-06,
+        -2.099999983329326e-05,
+        -2.4999997549457476e-05,
+        -2.9999999242136255e-05,
+        -3.499999729683623e-05,
+        -4.5999997382750735e-05,
+        -5.7999997807201e-05,
+        -5.999999848427251e-05
+      ],
+      "alignment_tolerance_s": 0.025,
+      "coordinate": "camera/device origin x forward y left meters",
+      "reference_kind": "comma2k19 INS/GNSS/Vision fusion pose estimate; not independent physical ground truth",
+      "reference_files_read": true,
+      "source_directory": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5",
+      "raw_sha256": {
+        "global_pose/frame_times": "358c184752587e66d9f67f9c66c9b8b8f192c5344d7bb777f55d2dc556613e77",
+        "global_pose/frame_positions": "c84d4ea9c616ae9ada81e31decbb7c1a7a48cb7309ac47753f351e58f4de7d0b",
+        "global_pose/frame_orientations": "e1e7a7d46b92db45c55fbdca04c13c13622765bab14092e049d48d92facd4f01"
+      },
+      "reference_policy": "Evaluation only; fixed anchor-camera axes; no future labels supplied to inference",
+      "timestamp_note": "Per-frame boot timestamps; independent shutter exposure timestamps unavailable"
+    },
+    "timeliness": [
+      {
+        "publish_lateness_ms": 866.4615154266357,
+        "publish_margin_ms": -866.4615154266357,
+        "publication_late": true,
+        "timeliness_eligible": true,
+        "pause_changed_during_horizon": false,
+        "nominal_horizon_s": 0.5,
+        "target_host_due_unix": 1796696291.0682101
+      },
+      {
+        "publish_lateness_ms": 366.47868156433105,
+        "publish_margin_ms": -366.47868156433105,
+        "publication_late": true,
+        "timeliness_eligible": true,
+        "pause_changed_during_horizon": false,
+        "nominal_horizon_s": 1.0,
+        "target_host_due_unix": 1796696291.568193
+      },
+      {
+        "publish_lateness_ms": 0.0,
+        "publish_margin_ms": 133.51726531982422,
+        "publication_late": false,
+        "timeliness_eligible": true,
+        "pause_changed_during_horizon": false,
+        "nominal_horizon_s": 1.5,
+        "target_host_due_unix": 1796696292.068189
+      },
+      {
+        "publish_lateness_ms": 0.0,
+        "publish_margin_ms": 633.5122585296631,
+        "publication_late": false,
+        "timeliness_eligible": true,
+        "pause_changed_during_horizon": false,
+        "nominal_horizon_s": 2.0,
+        "target_host_due_unix": 1796696292.568184
+      },
+      {
+        "publish_lateness_ms": 0.0,
+        "publish_margin_ms": 1133.507490158081,
+        "publication_late": false,
+        "timeliness_eligible": true,
+        "pause_changed_during_horizon": false,
+        "nominal_horizon_s": 2.5,
+        "target_host_due_unix": 1796696293.0681791
+      },
+      {
+        "publish_lateness_ms": 0.0,
+        "publish_margin_ms": 1633.4962844848633,
+        "publication_late": false,
+        "timeliness_eligible": true,
+        "pause_changed_during_horizon": false,
+        "nominal_horizon_s": 3.0,
+        "target_host_due_unix": 1796696293.568168
+      },
+      {
+        "publish_lateness_ms": 0.0,
+        "publish_margin_ms": 2133.484363555908,
+        "publication_late": false,
+        "timeliness_eligible": true,
+        "pause_changed_during_horizon": false,
+        "nominal_horizon_s": 3.5,
+        "target_host_due_unix": 1796696294.068156
+      },
+      {
+        "publish_lateness_ms": 0.0,
+        "publish_margin_ms": 2633.4824562072754,
+        "publication_late": false,
+        "timeliness_eligible": true,
+        "pause_changed_during_horizon": false,
+        "nominal_horizon_s": 4.0,
+        "target_host_due_unix": 1796696294.568154
+      }
+    ]
+  }
+}

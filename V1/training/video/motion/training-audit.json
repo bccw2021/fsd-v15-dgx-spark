@@ -1,0 +1,10 @@
+{
+  "completed_steps": 1000,
+  "steps_contiguous": true,
+  "sample_order_equals_static": true,
+  "all_losses_gradients_finite": true,
+  "unique_training_windows": 192,
+  "trainable_parameters": 474752,
+  "elapsed_seconds": 491.6883824499964,
+  "peak_cuda_allocated_bytes": 3673908736
+}

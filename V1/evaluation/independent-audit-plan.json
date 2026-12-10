@@ -1,0 +1,31 @@
+{
+  "schema": "miniworld-online-independent-audit-plan-v1",
+  "per_clip": 2,
+  "selection": "Per fixed dev clip: first paired by sequence plus largest model-minus-repeat LPIPS (tie earliest; if same as first use second earliest). For per_clip=1 select largest delta only. Selection is diagnostic, not representative.",
+  "selected_ids": {
+    "day": [
+      "e00001-s000001",
+      "e00002-s000064"
+    ],
+    "night": [
+      "e00003-s000086",
+      "e00003-s000126"
+    ]
+  },
+  "ready": true,
+  "tolerances": {
+    "ssim": 2e-06,
+    "psnr_db": 2e-05,
+    "lpips": 2e-06,
+    "trajectory_m": 1e-08
+  },
+  "implementation": {
+    "ssim": "FP64 CPU conv2d with explicit Gaussian11 sigma1.5, valid, RGB mean",
+    "psnr": "Integer uint8 differences, FP64 square mean /65025",
+    "lpips": "official SqueezeNet, CPU batch1",
+    "trajectory": "Quaternion conjugate vector cross-products; fixed anchor device axes"
+  },
+  "source_sha256": "937e460d26859de555a8d8895d11e81179cbacf2b1ce7a465bebb453d2f78762",
+  "no_gpu": true,
+  "no_independent_test": true
+}

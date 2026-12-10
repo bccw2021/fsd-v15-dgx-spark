@@ -1,0 +1,64 @@
+{
+  "created_utc": "2026-12-08T02:26:14.863504+00:00",
+  "command": "/work/.venvs/depth/bin/python scripts/score_miniworld_verified_online.py --run runs/miniworld-verified-online-20261208",
+  "pid": 26012,
+  "device": "CPU",
+  "threads": 2,
+  "python": "3.12.3",
+  "versions": {
+    "numpy": "2.1.0",
+    "scipy": "1.16.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "pillow": "13.0.0",
+    "lpips": "0.1.4",
+    "torchvision": "0.25.0a0+7a13ad0f"
+  },
+  "source_sha256": {
+    "scripts/score_miniworld_verified_online.py": "cf2d6f6c815ab07945e44365acb52e0537c4cb1e1094819a5d261b9f1f387c36",
+    "scripts/measure_miniworld_perceptual.py": "c82eb45df675f2ed29172fa21c2a7bdb8a8034e1375f0ea9ba1fe658056729ea",
+    "scripts/miniworld_online_ground_truth.py": "dae0f12ceba6b2860c3dae80fa87084add81bc3d9348521702f6b40b637a3427"
+  },
+  "evaluation_plan_sha256": "8824f94ac0cd58912c0e042e2b1a0eb6c90ee20e5ab4414404c7ab203b383336",
+  "metric": {
+    "name": "LPIPS-SqueezeNet",
+    "package": "lpips",
+    "package_version": "0.1.4",
+    "metric_version": "0.1",
+    "trunk": "SqueezeNet1_1 ImageNet1K_V1",
+    "device": "cpu",
+    "trunk_weights": {
+      "path": "/work/.deps/miniworld/torch-cache/checkpoints/squeezenet1_1-b8a52dc0.pth",
+      "sha256": "b8a52dc049b60e4b6ab68ad0df457362afab8b6304b2febdc1650a5dab4d7e7b",
+      "source_url": "https://download.pytorch.org/models/squeezenet1_1-b8a52dc0.pth"
+    },
+    "linear_weights": {
+      "path": "/work/.deps/miniworld/lpips/weights/v0.1/squeeze.pth",
+      "sha256": "4a5350f23600cb79923ce65bb07cbf57dca461329894153e05a1346bd531cf76",
+      "source": "lpips==0.1.4 wheel / weights/v0.1/squeeze.pth"
+    },
+    "package_code_sha256": {
+      "lpips.py": "780d09b907cb9b661e0ae28b2d163ddfba92f9e870d7feba34d4790cc6590658",
+      "pretrained_networks.py": "6a27f714c51796db466e86bebba6a617c1bfc4d566f3a1756497629c1248686e",
+      "__init__.py": "36ee004a45e2cc2c5ab47fa3955f00c0e41f6a151ef0249fb6f362533ed58b22"
+    },
+    "input": "FP32 RGB NCHW [0,1], LPIPS normalize=True maps to [-1,1]",
+    "spatial_average": true,
+    "lower_is_better": true,
+    "not_comparable_as_identical_metric": "LPIPS-AlexNet / LPIPS-VGG use different trunks"
+  },
+  "metric_sanity": {
+    "passed": true,
+    "scope": "synthetic identity/symmetry checks only; no model quality claim",
+    "LPIPS_identical": 0.0,
+    "LPIPS_changed": 0.11905205994844437,
+    "LPIPS_symmetry_abs_error": 0.0,
+    "SSIM_identical": 1.0,
+    "SSIM_changed": -0.9667421342330101
+  },
+  "independence": "Separate CPU process; no access to inference conditions; labels gated by same-epoch arrivals",
+  "crop": "Source center crop [1,105,1163,769] from 1164x874; PIL bilinear resize to448x256; same source API for RGB input/reference",
+  "rgb": "Lossless uint8 RGB before display JPEG; float32 /255; LPIPS normalize=True",
+  "ssim": "Gaussian11 sigma1.5 population covariance, valid centers, RGB average; range1",
+  "psnr": "-10log10(mean squared RGB error); float64 accumulation; max120dB",
+  "frames": "Only future frame1..8; observed/reconstructed frame0 excluded"
+}

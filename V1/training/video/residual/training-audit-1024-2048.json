@@ -1,0 +1,67 @@
+{
+  "schema": "miniworld-deterministic-residual-training-audit-v1",
+  "status": "passed",
+  "checks": 32475,
+  "completed_utc": "2026-12-07T17:52:11.289345+00:00",
+  "elapsed_seconds": 2.070361143007176,
+  "run": "/work/runs/miniworld-optimize-20261207/deterministic-residual",
+  "global_start_step": 1024,
+  "global_end_step": 2048,
+  "new_updates": 1024,
+  "training_windows": 1024,
+  "training_days": 59,
+  "checkpoint_sha256": "4397ac5b7a40d2dff814da363657130b8947799a0e807bc6e2a79a97acbb2406",
+  "parent_checkpoint_sha256": "01f718c70ccf93e1a217b658fd76ff69c54fd9789eadbee2c4415c78ef63fa33",
+  "parent_and_initial_UVE_LoRA_Adam_RNG_exact": true,
+  "final_global_RNG_unchanged_from_initial": true,
+  "sample_and_task_identical_to_control": true,
+  "gaussian_and_time_draws_used": false,
+  "generated_prefix_records_and_preflight_verified": true,
+  "active_future_labels_verified": true,
+  "optimizer_states": 118,
+  "optimizer_CPU_restore": "passed",
+  "CPU_Python_NumPy_RNG_restore": "passed",
+  "CUDA_RNG": "CPU byte equality/structure only; no CUDA initialized or restored",
+  "gradient_clip": {
+    "max_norm": 1.0,
+    "logged_norm": "pre-clipping norm; may exceed1",
+    "evidence": "Bound trainer uses clip_grad_norm_(...,1.,error_if_nonfinite=True); no per-update gradient replay"
+  },
+  "trainable_delta_L2_from_parent": {
+    "uve": 2.1581356108152137,
+    "lora": 2.9531267470734495
+  },
+  "parent_audit": {
+    "path": "/work/runs/miniworld-optimize-20261207/prior-bridge-bridge/training-audit-0-1024.json",
+    "sha256": "8e992405104afaa6736bf0844d081fcc8c79baba1178f32a5a80ace3b9108e8b"
+  },
+  "control_audit": {
+    "path": "/work/runs/miniworld-optimize-20261207/prior-bridge-bridge/training-audit-0-2048.json",
+    "sha256": "4d23328778d2d26d92aabf3d1899b7d4bdf0d359a724a0f05caaa2b83743c19e"
+  },
+  "source_sha256": {
+    "selection_decision": "329d5673dd68700a71b29b2229352322c3d259afef4fc30865a186f8740bfef8",
+    "preflight_plan": "2a2290a62df0cb674149b56f3de8fb13985f53423e0b8dd74b18f5c43d17d8fb",
+    "preflight_results": "beaaa205276d7771971c6661a69b8764119258e10f5c5c5932c045bb14c4d3cc",
+    "preflight_initialization": "21de241caf3bfc231214c31eac3ec5d0b5064ab513da6ac194e420fa413316a2",
+    "plan": "6eaae62a8dfea66a49ff93d5c0a30bbb711e4acc2f7a46582a49a11df8a2bed8",
+    "log": "d3c42a07cfb8cc1899182575d37951adc7c5c86686bdc6c73623319682b13f98",
+    "report": "7f9cc04b90a9516ccf50451684243bf727759931ac6b7b5222489ba1dbd1fd70",
+    "initialization": "fd53251ab68cbf1fbb64650ae97e0ca9e9cace1cec7f3224b29a601933b50ed6",
+    "init_identity": "10e2512f27a2b74c90c3629700f8127259599d243d98dd8839e33ae44ba1cfd9",
+    "checkpoint": "4397ac5b7a40d2dff814da363657130b8947799a0e807bc6e2a79a97acbb2406",
+    "parent_checkpoint": "01f718c70ccf93e1a217b658fd76ff69c54fd9789eadbee2c4415c78ef63fa33",
+    "control_checkpoint": "206c7efc660e4e294cdc042c9d38c71b08d06d20f8cd9ca3605f700e70914117",
+    "control_log": "a44c5bba7abf991b8ec738b3458ba4646c304a358bac2e8d9667b6332f0e28bc",
+    "manifest": "dfcdbd68edc51d649229fb9884553ea9a760f78e8dfd4070767dbad3eaa5bff9",
+    "cache_index": "bdaebebd8f98355fb4d5446c9a19f30f5f1f66cbf09a0742447b6d2b60a3dc4f",
+    "prior_audit": "a944bc53e616b729d73b2367331a472a5cbc927386287807b88e2d453ec2e485",
+    "audit_code": "a6fe4e84c74b12c7bc52239c737dfe98380fd030bbc5578f5ed79bd9ae764eba",
+    "audit_common": "e899fa14dc1e964720e6b4a0d5d2eeab7a13b4050429bf042623f8011cd62da0",
+    "state_audit_helper": "0dd252ec9e1abc4be7f4d19b463f3ae76bbddfdd1b63fc6f3a87fc311d79c6a0"
+  },
+  "gpu_used": false,
+  "cuda_initialized": false,
+  "test_images_or_predictions_read": false,
+  "limitations": "No training replay or quality claim. Generated-prefix and finite/clipping policy validated from bound helper/trainer logs and actual two-task preflight; per-update tensors/gradients not saved. Parent/control and static-prior audits reused through hashes; raw train/cache/prior images not re-read. Global RNG equality does not alone prove absence of local generators; bound source and deterministic log contract provide that additional evidence. LPIPS training/evaluation share SqueezeNet."
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "original HEVC independent ffmpeg decode, PIL center crop and resize compared with training data pair",
+  "raw_hevc": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-09-17--09-23-18/39/video.hevc",
+  "raw_bytes": 37508478,
+  "sha256_verified_against_source_manifest": "5814058cdb300c245a37bfba78ecccf691ae6c183fb5b9b8b6899c89fc886174",
+  "raw_indices": [
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56
+  ],
+  "commands": [
+    "ffmpeg -threads 2 -i VIDEO -vf select=EXACT_INDICES -vsync 0 -vcodec rawvideo -pix_fmt rgb24 -threads 1 -f rawvideo -"
+  ],
+  "ffmpeg_version": "ffmpeg version 6.1.1-3ubuntu5+esm7 Copyright (c) 2000-2023 the FFmpeg developers",
+  "pixels": 1376256,
+  "max_abs_rgb255": 0,
+  "mean_abs_rgb255": 0.0,
+  "equal": true
+}

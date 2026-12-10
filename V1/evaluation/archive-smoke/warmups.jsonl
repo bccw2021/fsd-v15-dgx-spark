@@ -1,0 +1,2 @@
+{"warmup": 1, "full_chain_seconds": 63.718879627000035, "generation_seconds": 62.549904733000005, "uve_seconds": 0.323654160999979, "seed_prior_seconds": 0.3791557490000059, "driver_seconds": 0.4011214139999879}
+{"warmup": 2, "full_chain_seconds": 1.195444703000021, "generation_seconds": 0.7272714860000633, "uve_seconds": 0.04578818599998158, "seed_prior_seconds": 0.3467736809999451, "driver_seconds": 0.051530544999991434}

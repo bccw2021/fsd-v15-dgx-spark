@@ -1,0 +1,105 @@
+{
+  "schema": "miniworld-perceptual4-development-selection-v1",
+  "created_utc": "2026-12-07T18:43:44.856449+00:00",
+  "status": "selected_for_full_development_acceleration_validation",
+  "selection": "Development-informed; not an independent final test result",
+  "candidate": {
+    "path": "runs/miniworld-optimize-20261207/residual-perceptual-pilot-perceptual4/training/checkpoint-2304.pt",
+    "sha256": "799123ff4da1f8baefa7fd39061127a97c058ce9d558e4e92a4e4762d1f9c657",
+    "step": 2304,
+    "arm": "perceptual4"
+  },
+  "source_sha256": {
+    "results": "d282fde7b566cc5874aad92270f833bcfb68b9d6a748e9aa9bb31c082b0bbf05",
+    "audit": "fb6bef4f1b77fe555f6b7d19d30f5a65305ea01f1918ac0954ca746aca0496ca",
+    "training_audit": "b81985182ca7d66b6fb576cc2a66e819770b6c818d952c3509b3bf9fadceb132",
+    "paired_training_audit": "3c11e97e8ee1733e91c3dbf8e0650f0d600150a338d8b85ec97c1a5a0cb7765e",
+    "original_contract": "1ed5e19066faca7f245e9706f0426ee21a136a7c9f85c165d0a160a32b29761b"
+  },
+  "development_windows": 32,
+  "development_routes": 4,
+  "summary": {
+    "lpips": 0.09388889095498598,
+    "ssim": 0.8329943838905103,
+    "psnr_db": 27.234910299731837
+  },
+  "quality_gate": {
+    "baseline_passed": {
+      "repeat_current": true,
+      "frozen_base": true,
+      "incumbent": true
+    },
+    "all_three_baselines_passed_on_dev": true
+  },
+  "comparison_to_same_budget_control": {
+    "lpips": {
+      "route_equal_mean": -0.01693846423222567,
+      "route_bootstrap_95pct": [
+        -0.020971993177226977,
+        -0.013422918753349222
+      ],
+      "routes": 4,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 17,
+      "resampling_unit": "complete route mean",
+      "estimator": "equal weight per route",
+      "positive_routes": 0,
+      "negative_routes": 4,
+      "zero_routes": 0,
+      "per_route": {
+        "99c94dc769b5d96e|2018-08-08--11-11-16": -0.017608302005100995,
+        "99c94dc769b5d96e|2018-09-03--15-07-21": -0.022885104393935762,
+        "99c94dc769b5d96e|2018-11-14--13-31-42": -0.015232659527100623,
+        "b0c9d2329ad1606b|2018-08-16--21-52-30": -0.012027791002765298
+      }
+    },
+    "ssim": {
+      "route_equal_mean": -0.0028052889652190605,
+      "route_bootstrap_95pct": [
+        -0.003134091849575943,
+        -0.0025127557582549365
+      ],
+      "routes": 4,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 17,
+      "resampling_unit": "complete route mean",
+      "estimator": "equal weight per route",
+      "positive_routes": 0,
+      "negative_routes": 4,
+      "zero_routes": 0,
+      "per_route": {
+        "99c94dc769b5d96e|2018-08-08--11-11-16": -0.0032578175989464997,
+        "99c94dc769b5d96e|2018-09-03--15-07-21": -0.0027751239741883316,
+        "99c94dc769b5d96e|2018-11-14--13-31-42": -0.002425299686277138,
+        "b0c9d2329ad1606b|2018-08-16--21-52-30": -0.0027629146014642725
+      }
+    },
+    "psnr_db": {
+      "route_equal_mean": -0.20043808249897754,
+      "route_bootstrap_95pct": [
+        -0.25274627339076794,
+        -0.14875046795226243
+      ],
+      "routes": 4,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 17,
+      "resampling_unit": "complete route mean",
+      "estimator": "equal weight per route",
+      "positive_routes": 0,
+      "negative_routes": 4,
+      "zero_routes": 0,
+      "per_route": {
+        "99c94dc769b5d96e|2018-08-08--11-11-16": -0.22340218038297976,
+        "99c94dc769b5d96e|2018-09-03--15-07-21": -0.12386656380868999,
+        "99c94dc769b5d96e|2018-11-14--13-31-42": -0.27825075387941567,
+        "b0c9d2329ad1606b|2018-08-16--21-52-30": -0.17623283192482475
+      }
+    }
+  },
+  "training_decision": "Keep checkpoint2304 fixed while validating decoder/sampler acceleration; no further weight tuning selected",
+  "precision_reference": "Original FP32 VAE; BF16 fused decode and same-context RoPE cache pending complete dev32 quality and actual speed",
+  "constraints": "Original three baseline paired-route LPIPS/SSIM intervals, future frame1..8 and speed scope unchanged. Do not open sealed test for algorithm selection. Independent test requires a separately fixed executable recipe.",
+  "test_authorized": false,
+  "test_evaluated": false,
+  "overall_passed": false
+}

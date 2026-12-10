@@ -1,0 +1,102 @@
+{
+  "schema": "miniworld-lora-training-audit-v1",
+  "status": "passed",
+  "checks": 10595,
+  "created_utc": "2026-12-07T14:07:39.961373+00:00",
+  "elapsed_seconds": 5.002511782004149,
+  "device": "cpu",
+  "GPU_operations": false,
+  "test_images_or_predictions_read": false,
+  "command": "/work/.venvs/depth/bin/python scripts/audit_miniworld_lora_training.py --run runs/miniworld-optimize-20261207/lora-original --until-step 1000",
+  "updates": 1000,
+  "training_windows": 1024,
+  "training_recording_days": 59,
+  "completed_epochs": 0,
+  "partial_epoch_updates": 1000,
+  "all_update_sample_ids_and_tasks_verified": true,
+  "warm_start_ancestry": {
+    "checkpoint": {
+      "path": "/work/runs/miniworld-motion-20261207/training/checkpoint-1000.pt",
+      "sha256": "e863410ef4fb9f4fa6221dc054a00f5b73ecd83e208456bb3f66558e850fc780",
+      "step": 1000
+    },
+    "training_recording_days": [
+      "2018-06-09",
+      "2018-06-15",
+      "2018-06-18",
+      "2018-06-25",
+      "2018-06-27",
+      "2018-07-04",
+      "2018-07-05",
+      "2018-07-11",
+      "2018-07-12",
+      "2018-07-27",
+      "2018-08-07",
+      "2018-08-14",
+      "2018-09-15",
+      "2018-09-24",
+      "2018-10-05",
+      "2018-10-25",
+      "2018-10-30",
+      "2018-11-04",
+      "2018-11-05",
+      "2018-11-07",
+      "2018-11-09",
+      "2018-11-11",
+      "2018-11-12",
+      "2018-11-13"
+    ],
+    "ancestors": []
+  },
+  "checkpoints": [
+    {
+      "step": 500,
+      "sha256": "a28c12863c32ce45460b6da5e3da1fe535ed284f32b6d391ce97be9e3542c806",
+      "resume_start_step": 0,
+      "epoch": 0.48828125,
+      "uve_delta_L2_from_previous_or_warm_start": 1.257911095517565,
+      "lora_delta_L2_from_previous_checkpoint": null,
+      "nonzero_LoRA_B_targets": 56,
+      "optimizer_states": 118,
+      "CPU_optimizer_RNG_restore": "passed"
+    },
+    {
+      "step": 1000,
+      "sha256": "f5320a16422b6391e562cf24cd21783ec79b429edabd42cc4d0678dd19e3020a",
+      "resume_start_step": 0,
+      "epoch": 0.9765625,
+      "uve_delta_L2_from_previous_or_warm_start": 1.1945247772586602,
+      "lora_delta_L2_from_previous_checkpoint": 2.61346104017796,
+      "nonzero_LoRA_B_targets": 56,
+      "optimizer_states": 118,
+      "CPU_optimizer_RNG_restore": "passed"
+    }
+  ],
+  "loss_range": [
+    0.04192405194044113,
+    0.8353587985038757
+  ],
+  "gradient_norm_range": [
+    0.04956423118710518,
+    1.0435388088226318
+  ],
+  "source_sha256": {
+    "plan": "68895eb54955ed7ef46e08ebcd259026e52abcd1a8a3e1e016ad67add956a64c",
+    "manifest": "dfcdbd68edc51d649229fb9884553ea9a760f78e8dfd4070767dbad3eaa5bff9",
+    "cache_index": "bdaebebd8f98355fb4d5446c9a19f30f5f1f66cbf09a0742447b6d2b60a3dc4f",
+    "reports": {
+      "report-0-1000.json": "779fd840a84bbd9b781bd796a65f5120ff3fccabeda20c5752116d4b4205c0c4"
+    },
+    "logs": {
+      "steps-0-1000.jsonl": "0fa16af2cf5a11223e3d393689624958e1607cfd05d08429454fd2036ac9dca2"
+    },
+    "audit_code": "99af50ee2949c03713d22b5ac83d45931e057ff4eae4629251139aba9511bfdd",
+    "audit_common": "e899fa14dc1e964720e6b4a0d5d2eeab7a13b4050429bf042623f8011cd62da0"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "numpy": "2.1.0"
+  },
+  "limitations": "Checks recorded execution and actual recoverable CPU state; does not rerun GPU updates, restore CUDA state on GPU, or claim predictive quality. LoRA B is compared with its exact zero initialization; A initialization RNG is not reconstructed."
+}

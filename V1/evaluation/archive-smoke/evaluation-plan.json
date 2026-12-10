@@ -1,0 +1,54 @@
+{
+  "policy": {
+    "schema": "miniworld-online-evaluation-plan-v1",
+    "scope": "Two existing development clips; diagnostic online replay, not an independent joint test",
+    "sampling": "First published prediction in each 4-second source-time slot; at most 256 unique route/anchor windows; duplicate replay windows excluded from aggregate",
+    "slot_seconds": 4.0,
+    "max_unique_windows": 256,
+    "seed": 17,
+    "video_offsets_s": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    "driver_offsets_s": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0
+    ],
+    "alignment_tolerance_s": 0.025,
+    "video_size_hw": [
+      256,
+      448
+    ],
+    "video_baseline": "repeat current observed RGB; identical target timestamps and crop",
+    "trajectory_baseline": "latest-past CAN constant forward speed at nominal model horizons; actual-dt diagnostic separately",
+    "metrics": {
+      "lpips": "SqueezeNet v0.1 package0.1.4; RGB float32 [0,1] normalized by package; lower better; dimensionless",
+      "ssim": "RGB mean; Gaussian11 sigma1.5; population covariance; valid centers; data_range1; higher better; dimensionless",
+      "psnr_db": "float64 mean pixel squared error on RGB [0,1]; -10log10(max(MSE,1e-12)); capped120dB; higher better"
+    },
+    "acceptance": {
+      "pairing": "All paired target IDs and timestamps exact under tolerance; unavailable labels explicitly missing",
+      "causality": "No future labels in inference input; source-clock arrival evidence gates evaluator",
+      "quality": "Descriptive candidate-minus-baseline per route; no generalization pass from exposed clips",
+      "timeliness": "Per-target publication/display lateness; 0.8s full-video horizon is not a first-frame deadline",
+      "architecture": "Report actual shared weights / separate features, no joint training or trajectory-conditioned video"
+    },
+    "route_statistics": "Deduplicate route+anchor; equal weight per route; bootstrap only descriptive, two routes insufficient for population conclusions",
+    "preservation": "Keep all admitted lossless predictions and all observed source RGB; display JPEGs are not scoring inputs",
+    "future_reference_policy": "Separate CPU evaluator only; video requires arrival record; trajectory requires same-epoch source reached anchor+80"
+  },
+  "frozen_unix": 1796707023.4093506,
+  "source_sha256": "c56ab72d58ad31339eca90c04845b0d1cd18eec3c096ff51e9451cf10da96caf"
+}

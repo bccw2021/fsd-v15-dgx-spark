@@ -1,0 +1,232 @@
+{
+  "motion/experiment-plan.json": {
+    "original": "runs/miniworld-motion-20261207/experiment-plan.json",
+    "bytes": 3613,
+    "sha256": "744b46708d11bddd2ed52a8291551641a4f8d9d6c3f239d8dfa511109040a5cb"
+  },
+  "motion/training/report.json": {
+    "original": "runs/miniworld-motion-20261207/training/report.json",
+    "bytes": 4713,
+    "sha256": "2b394b4bd2f74d5af089f729f418a6055b67636a04174f212554392d8e6a9634"
+  },
+  "motion/training/steps-0.jsonl": {
+    "original": "runs/miniworld-motion-20261207/training/steps-0.jsonl",
+    "bytes": 117179,
+    "sha256": "cb2ea21d2240152cf87eed49f26498bf8ef7648b31c8c4ca2cb41faf77f30eeb"
+  },
+  "motion/training/checkpoint-1000.pt": {
+    "original": "runs/miniworld-motion-20261207/training/checkpoint-1000.pt",
+    "bytes": 5714773,
+    "sha256": "e863410ef4fb9f4fa6221dc054a00f5b73ecd83e208456bb3f66558e850fc780"
+  },
+  "motion/training-audit.json": {
+    "original": "runs/miniworld-motion-20261207/training-audit.json",
+    "bytes": 286,
+    "sha256": "8d8feb36739320a4c1afb3357e7587bd21cbb5c52df73ea894b17b363df813f3"
+  },
+  "motion/data/manifest.json": {
+    "original": "runs/miniworld-motion-20261207/data/manifest.json",
+    "bytes": 690262,
+    "sha256": "bab944f989de32ac2322cce04560350c37ff83788bcafec497d7df345c9b3dd5"
+  },
+  "motion/selection.json": {
+    "original": "runs/miniworld-motion-20261207/selection.json",
+    "bytes": 243238,
+    "sha256": "dbe1e77e2ff4a15bbcab504738259fc2341ef004fa99755feb1527c2a904dd62"
+  },
+  "motion/scale-selection.json": {
+    "original": "runs/miniworld-motion-20261207/scale-selection.json",
+    "bytes": 400131,
+    "sha256": "8b393a34393ee032062a6289b57d848662e3aae41c48082af6ba1ddfcee95281"
+  },
+  "lora/experiment-plan.json": {
+    "original": "runs/miniworld-optimize-20261207/lora-original/experiment-plan.json",
+    "bytes": 7983,
+    "sha256": "68895eb54955ed7ef46e08ebcd259026e52abcd1a8a3e1e016ad67add956a64c"
+  },
+  "lora/training/report-0-1000.json": {
+    "original": "runs/miniworld-optimize-20261207/lora-original/training/report-0-1000.json",
+    "bytes": 8696,
+    "sha256": "779fd840a84bbd9b781bd796a65f5120ff3fccabeda20c5752116d4b4205c0c4"
+  },
+  "lora/training/steps-0-1000.jsonl": {
+    "original": "runs/miniworld-optimize-20261207/lora-original/training/steps-0-1000.jsonl",
+    "bytes": 217561,
+    "sha256": "0fa16af2cf5a11223e3d393689624958e1607cfd05d08429454fd2036ac9dca2"
+  },
+  "lora/training/checkpoint-500.pt": {
+    "original": "runs/miniworld-optimize-20261207/lora-original/training/checkpoint-500.pt",
+    "bytes": 24438731,
+    "sha256": "a28c12863c32ce45460b6da5e3da1fe535ed284f32b6d391ce97be9e3542c806"
+  },
+  "lora/training-audit-0-1000.json": {
+    "original": "runs/miniworld-optimize-20261207/lora-original/training-audit-0-1000.json",
+    "bytes": 3467,
+    "sha256": "c045f25543e0e266543504e2cad009f6065dc7dcb19e92e25d27f82a32d25774"
+  },
+  "bridge/experiment-plan.json": {
+    "original": "runs/miniworld-optimize-20261207/prior-bridge-bridge/experiment-plan.json",
+    "bytes": 12662,
+    "sha256": "00124c2f50830601b1e8f5577177d31633e9a59ee7f409488b2f417be82359df"
+  },
+  "bridge/training/report-0-1024.json": {
+    "original": "runs/miniworld-optimize-20261207/prior-bridge-bridge/training/report-0-1024.json",
+    "bytes": 13362,
+    "sha256": "a3777aad12db72d3a3b6c456a503c82b3e3b0625ab768307452b45b52c0e70a9"
+  },
+  "bridge/training/steps-0-1024.jsonl": {
+    "original": "runs/miniworld-optimize-20261207/prior-bridge-bridge/training/steps-0-1024.jsonl",
+    "bytes": 235810,
+    "sha256": "bc030bd1d0d3862aa9797c103d5dbb8a79d2ff87ff975cbf0c2431ae5ce2cc75"
+  },
+  "bridge/training/checkpoint-1024.pt": {
+    "original": "runs/miniworld-optimize-20261207/prior-bridge-bridge/training/checkpoint-1024.pt",
+    "bytes": 24443019,
+    "sha256": "01f718c70ccf93e1a217b658fd76ff69c54fd9789eadbee2c4415c78ef63fa33"
+  },
+  "bridge/training-audit-0-1024.json": {
+    "original": "runs/miniworld-optimize-20261207/prior-bridge-bridge/training-audit-0-1024.json",
+    "bytes": 5177,
+    "sha256": "8e992405104afaa6736bf0844d081fcc8c79baba1178f32a5a80ace3b9108e8b"
+  },
+  "residual/experiment-plan.json": {
+    "original": "runs/miniworld-optimize-20261207/deterministic-residual/experiment-plan.json",
+    "bytes": 21661,
+    "sha256": "6eaae62a8dfea66a49ff93d5c0a30bbb711e4acc2f7a46582a49a11df8a2bed8"
+  },
+  "residual/training/report-1024-2048.json": {
+    "original": "runs/miniworld-optimize-20261207/deterministic-residual/training/report-1024-2048.json",
+    "bytes": 22426,
+    "sha256": "7f9cc04b90a9516ccf50451684243bf727759931ac6b7b5222489ba1dbd1fd70"
+  },
+  "residual/training/steps-1024-2048.jsonl": {
+    "original": "runs/miniworld-optimize-20261207/deterministic-residual/training/steps-1024-2048.jsonl",
+    "bytes": 1028438,
+    "sha256": "d3c42a07cfb8cc1899182575d37951adc7c5c86686bdc6c73623319682b13f98"
+  },
+  "residual/training/checkpoint-2048.pt": {
+    "original": "runs/miniworld-optimize-20261207/deterministic-residual/training/checkpoint-2048.pt",
+    "bytes": 24452171,
+    "sha256": "4397ac5b7a40d2dff814da363657130b8947799a0e807bc6e2a79a97acbb2406"
+  },
+  "residual/training-audit-1024-2048.json": {
+    "original": "runs/miniworld-optimize-20261207/deterministic-residual/training-audit-1024-2048.json",
+    "bytes": 4130,
+    "sha256": "c9d37ed3ea55d9066d49b2be7f58e9b243d6127208deae282004feb11844b7c0"
+  },
+  "perceptual4/experiment-plan.json": {
+    "original": "runs/miniworld-optimize-20261207/residual-perceptual-pilot-perceptual4/experiment-plan.json",
+    "bytes": 22298,
+    "sha256": "c4f2de8892f5b17adda51452a8d647f1a074b73991c3b6a82e2bbfa0cf9891fe"
+  },
+  "perceptual4/training/report-2048-2304.json": {
+    "original": "runs/miniworld-optimize-20261207/residual-perceptual-pilot-perceptual4/training/report-2048-2304.json",
+    "bytes": 23066,
+    "sha256": "e6ca1faab5994ae7c9ac19369a963e2bd6fdb4ce5f9f518405481f0fe5febec4"
+  },
+  "perceptual4/training/steps-2048-2304.jsonl": {
+    "original": "runs/miniworld-optimize-20261207/residual-perceptual-pilot-perceptual4/training/steps-2048-2304.jsonl",
+    "bytes": 262648,
+    "sha256": "dbadbe0365cddf9efc702d5a303ae7ddae9aaecfb46e974aa6205ade0fb8fd41"
+  },
+  "perceptual4/training-audit-2048-2304.json": {
+    "original": "runs/miniworld-optimize-20261207/residual-perceptual-pilot-perceptual4/training-audit-2048-2304.json",
+    "bytes": 5105,
+    "sha256": "b81985182ca7d66b6fb576cc2a66e819770b6c818d952c3509b3bf9fadceb132"
+  },
+  "perceptual4/paired-training-audit.json": {
+    "original": "runs/miniworld-optimize-20261207/residual-perceptual-pilot-perceptual4/paired-training-audit.json",
+    "bytes": 12394,
+    "sha256": "3c11e97e8ee1733e91c3dbf8e0650f0d600150a338d8b85ec97c1a5a0cb7765e"
+  },
+  "optimize/data/manifest.json": {
+    "original": "runs/miniworld-optimize-20261207/data/manifest.json",
+    "bytes": 2551675,
+    "sha256": "dfcdbd68edc51d649229fb9884553ea9a760f78e8dfd4070767dbad3eaa5bff9"
+  },
+  "optimize/data/causal-motion-inputs.json": {
+    "original": "runs/miniworld-optimize-20261207/data/causal-motion-inputs.json",
+    "bytes": 561342,
+    "sha256": "82c8836ebff92a0daddf8d916329f401c8c0b065569e4e3004274c41b0b4814a"
+  },
+  "optimize/cache/index.json": {
+    "original": "runs/miniworld-optimize-20261207/cache/index.json",
+    "bytes": 490336,
+    "sha256": "bdaebebd8f98355fb4d5446c9a19f30f5f1f66cbf09a0742447b6d2b60a3dc4f"
+  },
+  "optimize/static-prior-train/index.json": {
+    "original": "runs/miniworld-optimize-20261207/static-prior-train/index.json",
+    "bytes": 1049160,
+    "sha256": "fb6277569bdf1a634dba0080833be9d54b9a6b3d0f6c00467b5c1802bc2d85eb"
+  },
+  "optimize/static-prior-train/audit.json": {
+    "original": "runs/miniworld-optimize-20261207/static-prior-train/audit.json",
+    "bytes": 110985,
+    "sha256": "a944bc53e616b729d73b2367331a472a5cbc927386287807b88e2d453ec2e485"
+  },
+  "optimize/perceptual4-development-selection.json": {
+    "original": "runs/miniworld-optimize-20261207/perceptual4-development-selection.json",
+    "bytes": 4230,
+    "sha256": "9c9ec597882d251efc57c9bd821f8cc61c99c502d1e8332718849cfa9205d8c3"
+  },
+  "optimize/residual-perceptual-pilot-decision.json": {
+    "original": "runs/miniworld-optimize-20261207/residual-perceptual-pilot-decision.json",
+    "bytes": 2405,
+    "sha256": "6bc1a10b4139986fdfe09f6a14acb1e303ac1239aca694ff55cfc4e74e341fed"
+  },
+  "optimize/sealed-final-recipe-deterministic.json": {
+    "original": "runs/miniworld-optimize-20261207/sealed-final-recipe-deterministic.json",
+    "bytes": 14837,
+    "sha256": "b7fd5b12c3aa805ab2cfee17b847d95ddbfd36c0035777eabd3accade0436865"
+  },
+  "optimize/data-reservation.json": {
+    "original": "runs/miniworld-optimize-20261207/data-reservation.json",
+    "bytes": 664310,
+    "sha256": "fb281f04b210a9bf145f5a2007f6252710ddb64e6f348e4272ddf2c9ebeb6089"
+  },
+  "optimize/data-audit.json": {
+    "original": "runs/miniworld-optimize-20261207/data-audit.json",
+    "bytes": 1955,
+    "sha256": "80ba9a61b8d8d4ae142987055b6ec387ce06761700516fb02ce7d89bfa093d9f"
+  },
+  "optimize/data/samples/00e7fff371f0d47e-000.npz": {
+    "original": "runs/miniworld-optimize-20261207/data/samples/00e7fff371f0d47e-000.npz",
+    "bytes": 1466412,
+    "sha256": "034d43695112d94a2c1c0e4598d5f350c8483e54ac32ba9de631fc019603e20d"
+  },
+  "optimize/cache/00e7fff371f0d47e-000.pt": {
+    "original": "runs/miniworld-optimize-20261207/cache/00e7fff371f0d47e-000.pt",
+    "bytes": 6656265,
+    "sha256": "44db2847ac03a9c6bb0808f93d8d9bea662e3578ac16c8da36555c17081671cc"
+  },
+  "optimize/static-prior-train/samples/00e7fff371f0d47e-000.pt": {
+    "original": "runs/miniworld-optimize-20261207/static-prior-train/samples/00e7fff371f0d47e-000.pt",
+    "bytes": 260585,
+    "sha256": "cfb59d27926ee0cbda34531fcbe06b8f739fcddfc9db6bbb1e78b423097d8a28"
+  },
+  "source-materials/upstream-readme-original.md.txt": {
+    "original": "source/MiniWorld/README.md",
+    "bytes": 17350,
+    "sha256": "cf3b61008a2e1d5930d73334750f0bbd18c306a23fe921edb5f76735ff15e912"
+  },
+  "source-materials/upstream-readme-zh-original.md.txt": {
+    "original": "source/MiniWorld/README_zh.md",
+    "bytes": 16663,
+    "sha256": "4f4fe4aae7d2c7a576984e8ed153de4b8384fcbbe8fe967f8bf5850299daac66"
+  },
+  "optimize/final-results.json": {
+    "original": "runs/miniworld-optimize-20261207/final-results.json",
+    "sha256": "69ab2db83c1f55c98e617f6aa2218c5f41ff9fd60dccbaa41696cceb2e10677a",
+    "bytes": 6765
+  },
+  "optimize/sealed-test-final/evaluation-deterministic/results.json": {
+    "original": "runs/miniworld-optimize-20261207/sealed-test-final/evaluation-deterministic/results.json",
+    "sha256": "9c643c3d2c75bc1f4166bb7ea1bb8243565e02f7321e8fce4c0eed1facedd028",
+    "bytes": 1431149
+  },
+  "optimize/sealed-test-final/evaluation-deterministic/audit.json": {
+    "original": "runs/miniworld-optimize-20261207/sealed-test-final/evaluation-deterministic/audit.json",
+    "sha256": "349504535162b51964ddd86e3ec06dffb92a79d2a1ae6d6170ad17751661f3ec",
+    "bytes": 87319
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "e00002-s000064",
+  "published_at_unix": 1796695883.2367105,
+  "published_monotonic": 162107.103715667,
+  "cutoff_to_publish_seconds": 1.4062371253967285,
+  "observed_to_publish_seconds": 1.406132698059082,
+  "json_publication_seconds": 0.0007863044738769531,
+  "note": "Timestamp immediately after atomic latest.json replacement; HTTP fetch/display excluded"
+}

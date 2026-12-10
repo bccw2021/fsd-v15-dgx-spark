@@ -1,0 +1,54 @@
+{
+  "epoch": 6,
+  "next_batch": 0,
+  "global_step": 27460,
+  "best_epoch": 5,
+  "best_ade": 1.2417793845997949,
+  "data_manifest_sha256": "d89cdaa329e64db37aa9041a3de09a6624fcc40fec14b794fdd36838f8827738",
+  "checkpoint_sha256": "e4283a602ef9973c9c48c7450a96a1c5a65e9e1836e2c82ca352377e52d1d22b",
+  "keys": [
+    "model",
+    "optimizer",
+    "scheduler",
+    "settings",
+    "epoch",
+    "next_batch",
+    "global_step",
+    "best_ade",
+    "best_epoch",
+    "stale_evaluations",
+    "data_manifest_sha256",
+    "data_identity",
+    "torch_rng",
+    "cuda_rng",
+    "numpy_rng",
+    "python_rng",
+    "runtime"
+  ],
+  "method": "CPU mmap, Torch weights_only=True with explicit NumPy RNG types and TorchVersion. Compared every model state tensor against best.pt and settings against original run-start.",
+  "optimizer_tensor_states": 200,
+  "scheduler": {
+    "start_factor": 1.0,
+    "end_factor": 0.5,
+    "total_iters": 27460,
+    "base_lrs": [
+      0.0001
+    ],
+    "last_epoch": 27460,
+    "_step_count": 27461,
+    "_is_initial": false,
+    "_get_lr_called_within_step": false,
+    "_last_lr": [
+      4.999999999997927e-05
+    ]
+  },
+  "model_items": 203,
+  "state_dtypes": {
+    "torch.float32": 201,
+    "torch.bool": 2
+  },
+  "same_model_as_best": true,
+  "parameter_count_from_training_log": 24820099,
+  "numpy_rng_present": true,
+  "cuda_rng_devices": 1
+}

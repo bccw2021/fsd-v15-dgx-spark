@@ -1,0 +1,191 @@
+{
+  "sample": {
+    "sample_id": "00e7fff371f0d47e-000",
+    "file": "samples/00e7fff371f0d47e-000.npz",
+    "sha256": "034d43695112d94a2c1c0e4598d5f350c8483e54ac32ba9de631fc019603e20d",
+    "split": "train",
+    "eval_partition": "train",
+    "route": "99c94dc769b5d96e|2018-09-17--09-23-18",
+    "recording_day": "2018-09-17",
+    "segment_key": "00e7fff371f0d47e",
+    "source_folder": "Chunk_8/99c94dc769b5d96e|2018-09-17--09-23-18/39",
+    "target_mode": "causal_future_forecast",
+    "cutoff_frame_index": 40,
+    "raw_frame_indices": [
+      40,
+      42,
+      44,
+      46,
+      48,
+      50,
+      52,
+      54,
+      56
+    ],
+    "history_raw_frame_indices": [
+      34,
+      36,
+      38,
+      40
+    ],
+    "trajectory_label_raw_frame_indices": [
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120
+    ],
+    "timestamp_s": [
+      307352.84883100004,
+      307352.94883300003,
+      307353.048827,
+      307353.14882700006,
+      307353.248816,
+      307353.348812,
+      307353.448815,
+      307353.54882,
+      307353.64881900005
+    ],
+    "history_timestamp_s": [
+      307352.54885200004,
+      307352.64882600005,
+      307352.74882100004,
+      307352.84883100004
+    ],
+    "cutoff_timestamp_s": 307352.84883100004,
+    "history_speed_mps": [
+      27.184027777777782,
+      27.181250000000006,
+      27.16388888888889,
+      27.11527777777778
+    ],
+    "history_speed_timestamp_s": [
+      307352.5404371797,
+      307352.64200306503,
+      307352.7415072733,
+      307352.8426846587
+    ],
+    "future_xy_m": [
+      [
+        13.417294325308186,
+        -0.27671235030449526
+      ],
+      [
+        26.79314234927549,
+        -0.26523633320795126
+      ],
+      [
+        40.13684998653576,
+        0.03549670070981368
+      ],
+      [
+        53.44441929258138,
+        0.6432314282439319
+      ],
+      [
+        66.71202250748124,
+        1.5612524434070634
+      ],
+      [
+        79.9366758829662,
+        2.773840795148724
+      ],
+      [
+        93.11792132278852,
+        4.237539617378503
+      ],
+      [
+        106.26146477853955,
+        5.910051565561406
+      ]
+    ],
+    "future_dt_s": [
+      0.49998099997173995,
+      0.9999769999994896,
+      1.499995999969542,
+      1.9999729999690317,
+      2.4999579999712296,
+      2.9999480000115,
+      3.499975999991875,
+      3.999939000001177
+    ],
+    "can_cv_xy_m": [
+      [
+        13.557123697844833,
+        0.0
+      ],
+      [
+        27.114654126375054,
+        0.0
+      ],
+      [
+        40.672808204729684,
+        0.0
+      ],
+      [
+        54.229823442215846,
+        0.0
+      ],
+      [
+        67.78705560199766,
+        0.0
+      ],
+      [
+        81.34442333920072,
+        0.0
+      ],
+      [
+        94.90282145533526,
+        0.0
+      ],
+      [
+        108.4594570791986,
+        0.0
+      ]
+    ],
+    "label_support_end_timestamp_s": 307356.84877000004
+  },
+  "optimizer_step_log": {
+    "prediction_kind": "deterministic_static_prior_residual",
+    "time": 0.5,
+    "current_slot": 1,
+    "model_forward_calls": 1,
+    "generated_prefix_latents": 0,
+    "generated_prefix_detached": true,
+    "teacher_prefix": false,
+    "gaussian_noise_used": false,
+    "seed_source": "independent observed latent; static-prior slot0 ignored",
+    "loss_kind": "deterministic_static_prior_residual",
+    "latent_velocity_loss": 0.399686723947525,
+    "rgb_loss": 0.020192613825201988,
+    "perceptual_loss": 0.05361572653055191,
+    "rgb_weight": 0.5,
+    "perceptual_weight": 4.0,
+    "image_loss_weighted": 0.2245592176914215,
+    "image_supervision_enabled": true,
+    "raw_frame_indices": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "generated_min": -2.355482339859009,
+    "generated_max": 2.3111350536346436,
+    "decoded_min": -0.8913002610206604,
+    "decoded_max": 0.4850859045982361,
+    "decoded_saturated_fraction": 0.0,
+    "step": 2049,
+    "sample_id": "00e7fff371f0d47e-000",
+    "context_tasks": [
+      0
+    ],
+    "loss": 0.6242459416389465,
+    "gradient_norm": 1.0026441812515259,
+    "arm": "perceptual4",
+    "elapsed_seconds": 2.50250328599941
+  },
+  "data_file": "00e7fff371f0d47e-000.npz"
+}

@@ -1,0 +1,76 @@
+{
+  "status": "predeclared",
+  "created_utc": "2026-12-07T12:39:42.812613+00:00",
+  "manifest_sha256": "bab944f989de32ac2322cce04560350c37ff83788bcafec497d7df345c9b3dd5",
+  "windows": {
+    "train": 192,
+    "dev": 16,
+    "test": 28
+  },
+  "routes": {
+    "train": 24,
+    "dev": 4,
+    "test": 7
+  },
+  "seed": 17,
+  "scales": [
+    0.0,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+  ],
+  "scale_selection": "Frozen base, equal-route dev LPIPS; minimum positive scale, smaller scale breaks exact ties. Zero scale is a diagnostic. If zero is better, still train the best positive candidate as a predeclared motion hypothesis test; never call scale calibration successful.",
+  "checkpoint_selection": "Fresh motion adapter at 250/500/1000; equal-route dev LPIPS minimum, earlier step ties. Static adapter is frozen prior dev-selected step 1000.",
+  "training": {
+    "updates": 1000,
+    "checkpoints": [
+      250,
+      500,
+      1000
+    ],
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "batch_size": 1,
+    "gradient_clip": 1.0,
+    "trainable": "UVE adapter only; Depth Pro 2, MiniWorld and VAE frozen",
+    "sample_order": "Identical to prior static run: seed17, sorted IDs, SeedSequence([seed,epoch])",
+    "loss": "Identical independent chunk logit-normal flow, per-step seed18+step, shift2.667"
+  },
+  "sampling_steps": 8,
+  "modes": [
+    "repeat_current",
+    "static_base",
+    "motion_base",
+    "static_uve",
+    "motion_uve",
+    "static_uve_motion_pose",
+    "motion_uve_static_pose",
+    "motion_uve_wrong_speed"
+  ],
+  "test": "All eligible windows from up to seven entirely unused validation recording days. Final test once after scale and checkpoint frozen. Old test retired. No model-based sample exclusions.",
+  "conditioning": "Four observed RGB frames + their past CAN speed observations; constant latest speed along initial optical +z; world-to-camera Tz=-v*t*scale. Query dt fixed 0:.1:.8. No future timestamps/poses/optimized ego inputs. Last UVE grid repeated without warping.",
+  "input_change": "Past measured CAN speed is an additional input beyond the single RGB camera; this is not an RGB-only motion estimator.",
+  "speed_gate": "motion_uve vs static_uve, motion_base and repeat_current: paired equal-route bootstrap 95% CI strictly below zero for LPIPS and above zero for SSIM for every comparison. Otherwise no speed optimization.",
+  "diagnostic": "Cross-adapter/pose controls disentangle pose at inference from retraining. Wrong-speed arm holds recipient timestamps/UVE/seed, substitutes another test-route last observed speed; synthetic control, not a physical measurement. Correct-speed utility requires LPIPS and SSIM CI favorable vs wrong-speed.",
+  "bootstrap": {
+    "seed": 17,
+    "replicates": 10000,
+    "unit": "route; paired windows within route averaged first"
+  },
+  "limitations": [
+    "Empirical global RE10K SfM units/meter, not calibrated metric conversion",
+    "No turning, acceleration, roll/pitch or calibrated vehicle-to-camera extrinsics",
+    "Nominal EON intrinsics",
+    "UVE target-view features are not geometrically warped",
+    "Short .8s forecast; small number of held-out days",
+    "Previous dev reused for tuning; prior test excluded"
+  ],
+  "old_static_checkpoint": {
+    "path": "/work/runs/miniworld-expanded-20261207/training/checkpoint-1000.pt",
+    "sha256": "7c38511e817398227de9ae627ed5583d244353caa1777e454d4a6117c5d520ba"
+  },
+  "old_manifest_sha256": "c347102384f3acbf75f4da52a1be8083756e23595df36a6fc483bcb645455363",
+  "command": "/work/.venvs/depth/bin/python scripts/run_miniworld_motion.py declare"
+}

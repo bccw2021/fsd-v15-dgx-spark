@@ -1,0 +1,42 @@
+{
+  "depth": {
+    "local_packages": [
+      {
+        "name": "av",
+        "version": "19.0.2"
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0"
+      },
+      {
+        "name": "pillow_heif",
+        "version": "1.9.0"
+      },
+      {
+        "name": "pip",
+        "version": "24.0"
+      },
+      {
+        "name": "timm",
+        "version": "1.0.31"
+      }
+    ],
+    "system_site_packages": true,
+    "external_directory": "/home/canpan_spark_1/fsd-v15-dgx-spark/.venvs/depth"
+  },
+  "navdp": {
+    "local_packages": [
+      {
+        "name": "diffusers",
+        "version": "0.33.1"
+      },
+      {
+        "name": "pip",
+        "version": "24.0"
+      }
+    ],
+    "system_site_packages": true,
+    "external_directory": "/home/canpan_spark_1/fsd-v15-dgx-spark/.venvs/navdp"
+  }
+}

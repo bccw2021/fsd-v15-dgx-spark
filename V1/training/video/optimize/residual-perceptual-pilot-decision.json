@@ -1,0 +1,47 @@
+{
+  "schema": "miniworld-residual-perceptual-pilot-decision-v1",
+  "created_utc": "2026-12-07T18:12:49.764902+00:00",
+  "selection_is_development_informed": true,
+  "rationale": "Residual2048 improves SSIM but LPIPS paired intervals still fail against copy/frozen. Matched256-update pilot tests stronger perceptual supervision while retaining the original latent and RGB objectives. Current-frame mixing failed all-three-baseline gates.",
+  "parent_checkpoint_sha256": "4397ac5b7a40d2dff814da363657130b8947799a0e807bc6e2a79a97acbb2406",
+  "arms": {
+    "control": {
+      "perceptual_weight": 1.0
+    },
+    "perceptual4": {
+      "perceptual_weight": 4.0
+    }
+  },
+  "shared": {
+    "global_start_step": 2048,
+    "global_end_step": 2304,
+    "new_updates_per_arm": 256,
+    "rgb_weight": 0.5,
+    "velocity_mse_weight": 1.0,
+    "seed": 17,
+    "task": "global_step % 2",
+    "complete_parent_optimizer_and_four_rng_states": true,
+    "time": 0.5,
+    "gaussian_noise_used": false,
+    "teacher_prefix": false,
+    "training_windows": 1024,
+    "development_windows": 32
+  },
+  "comparison": "Only paired control vs perceptual4 isolates this weight change; comparisons against parent2048 include extra training.",
+  "evidence_sha256": {
+    "optimization-contract.json": "1ed5e19066faca7f245e9706f0426ee21a136a7c9f85c165d0a160a32b29761b",
+    "deterministic-residual-evaluation-2048/results.json": "ec0061dc7ced331c4a88106627a81aae5cef4b886ba0dde0cc9f52f0a19b48b2",
+    "deterministic-residual-evaluation-2048/audit.json": "758de11687f2c2321c42b143c95046ee9908487427dca1bbf94cae2cd73fafb8",
+    "deterministic-residual-blend-2048/results.json": "ef2d9f1b35d915ff99e7710e4eb330bc434db075b7125360a6c0a48d2f450563",
+    "deterministic-residual-blend-2048/audit.json": "fb4529a055ef2ac1b1d8ec0d89c0d362b36e9b37ad4d14750664c66b3ec1dcf8",
+    "deterministic-residual-ablations-2048/audit.json": "7dbfc592e65f04a5ab6fd6e18c8e340a3a38ebdd61c130e5f0c36ed7e34b97fa"
+  },
+  "sources_sha256": {
+    "scripts/train_miniworld_residual_perceptual_pilot.py": "6360553f9b343b36919a95ba813f94f77be3871b06a0bf8cc2e86e3828855d69",
+    "scripts/preflight_miniworld_residual_perceptual_pilot.py": "687cc23c57b135918e5dd97e1abc7017f96252c68b1a2cb62d57518029b64495"
+  },
+  "actual_preflight_required_for_each_arm": true,
+  "test_evaluated": false,
+  "selection_is_final_test_authorization": false,
+  "overall_passed": false
+}

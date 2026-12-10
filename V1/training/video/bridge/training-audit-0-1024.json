@@ -1,0 +1,148 @@
+{
+  "schema": "miniworld-prior-bridge-training-audit-v1",
+  "status": "passed",
+  "checks": 12223,
+  "created_utc": "2026-12-07T15:30:42.947155+00:00",
+  "elapsed_seconds": 5.987202071992215,
+  "device": "cpu",
+  "GPU_operations": false,
+  "test_images_or_predictions_read": false,
+  "command": "/work/.venvs/depth/bin/python scripts/audit_miniworld_prior_bridge_training.py --run runs/miniworld-optimize-20261207/prior-bridge-bridge --until-step 1024",
+  "updates": 1024,
+  "training_windows": 1024,
+  "training_recording_days": 59,
+  "completed_epochs": 1,
+  "partial_epoch_updates": 0,
+  "all_update_sample_ids_and_tasks_verified": true,
+  "warm_start_ancestry": {
+    "checkpoint": {
+      "path": "/work/runs/miniworld-optimize-20261207/lora-original/training/checkpoint-500.pt",
+      "sha256": "a28c12863c32ce45460b6da5e3da1fe535ed284f32b6d391ce97be9e3542c806",
+      "step": 500
+    },
+    "training_recording_days": [
+      "2018-05-01",
+      "2018-05-05",
+      "2018-05-13",
+      "2018-05-18",
+      "2018-06-09",
+      "2018-06-11",
+      "2018-06-15",
+      "2018-06-18",
+      "2018-06-21",
+      "2018-06-22",
+      "2018-06-24",
+      "2018-06-25",
+      "2018-06-27",
+      "2018-07-03",
+      "2018-07-04",
+      "2018-07-05",
+      "2018-07-11",
+      "2018-07-12",
+      "2018-07-19",
+      "2018-07-20",
+      "2018-07-23",
+      "2018-07-24",
+      "2018-07-27",
+      "2018-07-30",
+      "2018-07-31",
+      "2018-08-06",
+      "2018-08-07",
+      "2018-08-14",
+      "2018-08-15",
+      "2018-08-18",
+      "2018-08-24",
+      "2018-09-14",
+      "2018-09-15",
+      "2018-09-17",
+      "2018-09-18",
+      "2018-09-19",
+      "2018-09-23",
+      "2018-09-24",
+      "2018-09-25",
+      "2018-10-05",
+      "2018-10-06",
+      "2018-10-09",
+      "2018-10-15",
+      "2018-10-16",
+      "2018-10-17",
+      "2018-10-19",
+      "2018-10-22",
+      "2018-10-25",
+      "2018-10-30",
+      "2018-11-04",
+      "2018-11-05",
+      "2018-11-07",
+      "2018-11-09",
+      "2018-11-11",
+      "2018-11-12",
+      "2018-11-13",
+      "2018-11-15",
+      "2018-11-16",
+      "2018-11-19"
+    ],
+    "ancestors": [
+      {
+        "path": "/work/runs/miniworld-motion-20261207/training/checkpoint-1000.pt",
+        "sha256": "e863410ef4fb9f4fa6221dc054a00f5b73ecd83e208456bb3f66558e850fc780",
+        "step": 1000
+      }
+    ]
+  },
+  "checkpoints": [
+    {
+      "step": 1024,
+      "sha256": "01f718c70ccf93e1a217b658fd76ff69c54fd9789eadbee2c4415c78ef63fa33",
+      "resume_start_step": 0,
+      "epoch": 1.0,
+      "uve_delta_L2_from_previous_or_warm_start": 2.414115780500188,
+      "lora_delta_L2_from_previous_checkpoint": null,
+      "nonzero_LoRA_B_targets": 56,
+      "optimizer_states": 118,
+      "CPU_optimizer_RNG_restore": "passed"
+    }
+  ],
+  "loss_range": [
+    0.10631214082241058,
+    2.3970320224761963
+  ],
+  "gradient_norm_range": [
+    0.1392509639263153,
+    11.428712844848633
+  ],
+  "source_sha256": {
+    "plan": "00124c2f50830601b1e8f5577177d31633e9a59ee7f409488b2f417be82359df",
+    "manifest": "dfcdbd68edc51d649229fb9884553ea9a760f78e8dfd4070767dbad3eaa5bff9",
+    "cache_index": "bdaebebd8f98355fb4d5446c9a19f30f5f1f66cbf09a0742447b6d2b60a3dc4f",
+    "reports": {
+      "report-0-1024.json": "a3777aad12db72d3a3b6c456a503c82b3e3b0625ab768307452b45b52c0e70a9"
+    },
+    "logs": {
+      "steps-0-1024.jsonl": "bc030bd1d0d3862aa9797c103d5dbb8a79d2ff87ff975cbf0c2431ae5ce2cc75"
+    },
+    "audit_code": "6fa9389e864c945dcc953802afab8592ae2850c0f9b9fc3f2bdb9677288727e0",
+    "audit_common": "e899fa14dc1e964720e6b4a0d5d2eeab7a13b4050429bf042623f8011cd62da0",
+    "frozen_full_training_audit": "99af50ee2949c03713d22b5ac83d45931e057ff4eae4629251139aba9511bfdd"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.10.0a0+b558c986e8.nv25.11",
+    "numpy": "2.1.0"
+  },
+  "limitations": "Checks actual saved UVE/LoRA initialization, all logged sample/task/noise seeds, recoverable optimizer and CPU RNG, CUDA RNG format, source/data hashes and ancestor dates; no GPU update replay or CUDA RNG restoration. Teacher-forced future prefix is permitted for training only. Predictive quality is reported by the separate development audit.",
+  "initialization_parent_exact_UVE_and_LoRA": true,
+  "initialization_optimizer_empty": true,
+  "initialization_sha256": "d42ce922c979e9f14a8a148fcdda172e7e1f64b7434730dd72f46065c1968982",
+  "parent_checkpoint_sha256": "a28c12863c32ce45460b6da5e3da1fe535ed284f32b6d391ce97be9e3542c806",
+  "first_checkpoint_UVE_delta_L2": 2.414115780500188,
+  "first_checkpoint_LoRA_delta_L2": 5.722122533619508,
+  "flow_seed_18_plus_zero_based_step_verified": true,
+  "static_prior_audit": {
+    "audit_sha256": "a944bc53e616b729d73b2367331a472a5cbc927386287807b88e2d453ec2e485",
+    "directory": "/work/runs/miniworld-optimize-20261207/static-prior-train",
+    "index_sha256": "fb6277569bdf1a634dba0080833be9d54b9a6b3d0f6c00467b5c1802bc2d85eb",
+    "identity_sha256": "d6c58cd091ab09f64f6018802bbc8befd2770581723d7b8695a218b8f00f4686"
+  },
+  "completed_utc": "2026-12-07T15:30:43.260603+00:00",
+  "sample_task_noise_sequence_sha256": "f10599c6f52949b5f97b040267c48cb757435cb14e9ad6b164606aca8477849c"
+}

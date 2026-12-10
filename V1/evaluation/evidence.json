@@ -1,0 +1,442 @@
+{
+  "schema": "miniworld-online-evidence-v1",
+  "created_utc": "2026-12-08T02:06:58.202374+00:00",
+  "status": "source_inventory_complete",
+  "claims": [
+    {
+      "id": "tesla_architecture",
+      "claim": "图解中的共享UVE、分支参数量和18/36 Hz等Tesla架构说法仍需原始材料核实。",
+      "public_source": [
+        "https://x.com/elonmusk/status/2124458557525397780",
+        "https://x.com/TeslaSI/status/2124229673056113100",
+        "https://x.com/aelluswamy/status/2124229978560835880",
+        "https://ir.tesla.com/webcast-2026-10-21"
+      ],
+      "public_status": "待核实",
+      "local_status": "本地仅保存引用图解",
+      "local_evidence": [
+        "docs/FSD-V15-技术架构图解.html",
+        "docs/资料来源.md"
+      ],
+      "limitations": "原帖本次无法访问不等于未披露；本地实验不证明Tesla实现。"
+    },
+    {
+      "id": "shared_weights",
+      "claim": "当前两分支使用同一Depth Pro 2权重对象，但分别编码不同尺寸/时序图像；尚未同一次特征同时喂两分支。",
+      "public_source": [
+        "https://github.com/apple-aiml-research/ml-depth-pro-2"
+      ],
+      "public_status": "上游可核实；本地组合另见源码",
+      "local_status": "已接通推理；未联合训练",
+      "local_evidence": [
+        "scripts/run_miniworld_online.py",
+        "scripts/miniworld_live_driver.py",
+        "runs/miniworld-online-20261208/launch.json"
+      ],
+      "limitations": "共享权重不等于共享特征；原驾驶头使用192×256独立单帧特征，视频使用256×448流式特征。"
+    },
+    {
+      "id": "video_model",
+      "claim": "视频分支由MiniWorld RE10K权重加UVE适配器和LoRA训练，当前候选是确定性残差预测，生成未来8帧。",
+      "public_source": [
+        "https://github.com/zhao-yian/MiniWorld"
+      ],
+      "public_status": "上游块因果DiT与Rectified Flow可核实",
+      "local_status": "本地残差分支已训练并冻结到2304步",
+      "local_evidence": [
+        "runs/miniworld-optimize-20261207/sealed-final-recipe-deterministic.json",
+        "runs/miniworld-optimize-20261207/residual-perceptual-pilot-perceptual4/experiment-plan.json"
+      ],
+      "limitations": "本地最终算法不是原始多步流采样，也未实现Tesla条件均值流；输出原相机视角，不是任意鸟瞰照片。"
+    },
+    {
+      "id": "driver_model",
+      "claim": "驾驶头输出3条候选轨迹，每条8个未来位置，并按模型分数选首选轨迹。",
+      "public_source": [
+        "https://github.com/commaai/comma2k19"
+      ],
+      "public_status": "数据来源可核实；本地模型非Tesla模型",
+      "local_status": "RoadNavDP已训练27460步",
+      "local_evidence": [
+        "scripts/miniworld_live_driver.py",
+        "runs/depthpro2-uve-20261203/road-navdp/summary.json"
+      ],
+      "limitations": "坐标原点是当前相机/设备，x向前、y向左；没有车辆控制闭环，不能据此宣称自动驾驶能力。"
+    },
+    {
+      "id": "raw_online",
+      "claim": "输入从原HEVC依时间戳回放，在线重新计算视觉特征和两分支结果；不读取预计算生成结果。",
+      "public_source": [
+        "https://github.com/commaai/comma2k19"
+      ],
+      "public_status": "原数据视频/CAN来源可核实",
+      "local_status": "已有原始视频在线推理入口",
+      "local_evidence": [
+        "scripts/miniworld_online_source.py",
+        "scripts/run_miniworld_online.py",
+        "runs/miniworld-online-20261208/launch.json"
+      ],
+      "limitations": "10 Hz输入回放时钟、实际推理耗时与预测所对应的未来时间应分别展示；在线回放不是实车摄像头采集。"
+    },
+    {
+      "id": "depth",
+      "claim": "Depth Pro 2被冻结，同时提供视觉特征和深度估计。",
+      "public_source": [
+        "https://github.com/apple-aiml-research/ml-depth-pro-2"
+      ],
+      "public_status": "作者仓库可核实",
+      "local_status": "本地冻结FP32编码器",
+      "local_evidence": [
+        "runs/miniworld-online-20261208/launch.json",
+        "scripts/depthpro2_streaming_uve.py"
+      ],
+      "limitations": "本地使用名义内参；当前道路演示没有独立激光深度真值核验，彩色深度图不是可靠距离测量证明。"
+    },
+    {
+      "id": "image_metrics",
+      "claim": "SSIM衡量图像结构相似性，通常越高越好；LPIPS衡量感知距离，越低越相似。",
+      "public_source": [
+        "https://ece.uwaterloo.ca/~z70wang/research/ssim/",
+        "https://github.com/richzhang/PerceptualSimilarity"
+      ],
+      "public_status": "作者原始页面已核实",
+      "local_status": "仅用于配对图像质量评估",
+      "local_evidence": [
+        "runs/miniworld-optimize-20261207/optimization-contract.json"
+      ],
+      "limitations": "图像相似不等于运动正确、轨迹准确或驾驶安全；指标范围和实现固定才可比较。"
+    },
+    {
+      "id": "offline_gate",
+      "claim": "冻结视频候选在64个最终测试窗口通过既定画质与生成解码耗时门槛。",
+      "public_source": [],
+      "public_status": "本地实验事实",
+      "local_status": "已有独立结果审计",
+      "local_evidence": [
+        "runs/miniworld-optimize-20261207/final-results.json",
+        "runs/miniworld-optimize-20261207/sealed-test-final/evaluation-deterministic/audit.json"
+      ],
+      "limitations": "门槛只覆盖声明的视频生成/解码范围，不含全部UVE、先验编码、驾驶与显示链路；不声称每条路线均改善。"
+    },
+    {
+      "id": "data_independence",
+      "claim": "本地178条路线、89个录制日均已被驾驶训练或验证使用；现有双分支共同未曝光路线为0。",
+      "public_source": [
+        "https://github.com/commaai/comma2k19"
+      ],
+      "public_status": "数据作者可核实；划分是本地实验",
+      "local_status": "已按清单与原ZIP目录核对",
+      "local_evidence": [
+        "runs/miniworld-verified-online-20261208/data-independence.json"
+      ],
+      "limitations": "白天/夜间片段是视频开发集、驾驶训练集；只能展示运行效果，不能称新独立泛化测试。"
+    },
+    {
+      "id": "tesla_scope",
+      "claim": "本地工程是研究原型，尚未复现Tesla量产效果、数据规模、硬件时延或安全能力。",
+      "public_source": [
+        "https://www.tesla.com/support/fsd"
+      ],
+      "public_status": "产品监督要求可核实；量产架构细节待核实",
+      "local_status": "仅原视频回放与离线实验",
+      "local_evidence": [
+        "runs/miniworld-online-20261208/launch.json"
+      ],
+      "limitations": "不把结构相似、图像指标或单机速度等同于完整FSD复现。"
+    }
+  ],
+  "source_lookups": [
+    {
+      "id": "tesla_product_post",
+      "url": "https://x.com/TeslaSI/status/2124229673056113100",
+      "outcome": "无法访问",
+      "checked_date": "2026-12-08",
+      "method": "本会话web.open/find；脚本重跑不重新联网",
+      "note": "浏览工具不能读取原帖；不据此判断是否公开。"
+    },
+    {
+      "id": "tesla_engineering_post",
+      "url": "https://x.com/aelluswamy/status/2124229978560835880",
+      "outcome": "无法访问",
+      "checked_date": "2026-12-08",
+      "method": "本会话web.open/find；脚本重跑不重新联网",
+      "note": "浏览工具不能读取原帖；架构细节待核实。"
+    },
+    {
+      "id": "tesla_shared_features_post",
+      "url": "https://x.com/elonmusk/status/2124458557525397780",
+      "outcome": "无法访问",
+      "checked_date": "2026-12-08",
+      "method": "本会话web.open/find；脚本重跑不重新联网",
+      "note": "包内图解引用的共享特征原帖，本次不能独立核实。"
+    },
+    {
+      "id": "tesla_support",
+      "url": "https://www.tesla.com/support/fsd",
+      "outcome": "可访问",
+      "checked_date": "2026-12-08",
+      "method": "本会话web.open/find；脚本重跑不重新联网",
+      "note": "产品支持页说明需要驾驶员监督；不能证明图解中的网络参数和帧率。"
+    },
+    {
+      "id": "tesla_webcast",
+      "url": "https://ir.tesla.com/webcast-2026-10-21",
+      "outcome": "仅页面标题可读",
+      "checked_date": "2026-12-08",
+      "method": "本会话web.open/find；脚本重跑不重新联网",
+      "note": "可读会议标题，嵌入视频的技术内容未核实。"
+    },
+    {
+      "id": "depthpro2",
+      "url": "https://github.com/apple-aiml-research/ml-depth-pro-2",
+      "outcome": "可访问",
+      "checked_date": "2026-12-08",
+      "method": "本会话web.open/find；脚本重跑不重新联网",
+      "note": "作者官方仓库；本地冻结版本由源码和权重哈希另行绑定。"
+    },
+    {
+      "id": "comma",
+      "url": "https://github.com/commaai/comma2k19",
+      "outcome": "可访问",
+      "checked_date": "2026-12-08",
+      "method": "本会话web.open/find；脚本重跑不重新联网",
+      "note": "官方数据说明含道路视频、CAN及相机位姿。官方简介2019段与本地快照2035段分别记录。"
+    },
+    {
+      "id": "miniworld",
+      "url": "https://github.com/zhao-yian/MiniWorld",
+      "outcome": "可访问",
+      "checked_date": "2026-12-08",
+      "method": "本会话web.open/find；脚本重跑不重新联网",
+      "note": "作者README说明块因果Video DiT、Rectified Flow和动作/位姿条件。"
+    },
+    {
+      "id": "ssim",
+      "url": "https://ece.uwaterloo.ca/~z70wang/research/ssim/",
+      "outcome": "可访问",
+      "checked_date": "2026-12-08",
+      "method": "本会话web.open/find；脚本重跑不重新联网",
+      "note": "作者页面说明两幅图像的结构相似性；本地实现参数需以评估契约为准。"
+    },
+    {
+      "id": "lpips",
+      "url": "https://github.com/richzhang/PerceptualSimilarity",
+      "outcome": "可访问",
+      "checked_date": "2026-12-08",
+      "method": "本会话web.open/find；脚本重跑不重新联网",
+      "note": "作者README说明LPIPS数值越低，感知距离越小。"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "raw",
+        "label": "原HEVC + 过去CAN",
+        "status": "本地当前推理路径"
+      },
+      {
+        "id": "video_pre",
+        "label": "视频历史：4×256×448",
+        "status": "本地当前推理路径"
+      },
+      {
+        "id": "driver_pre",
+        "label": "驾驶历史：4×192×256",
+        "status": "本地当前推理路径"
+      },
+      {
+        "id": "weights",
+        "label": "同一冻结Depth Pro 2权重",
+        "status": "本地当前推理路径"
+      },
+      {
+        "id": "video_uve",
+        "label": "独立视频流式特征",
+        "status": "本地当前推理路径"
+      },
+      {
+        "id": "driver_uve",
+        "label": "独立驾驶单帧特征",
+        "status": "本地当前推理路径"
+      },
+      {
+        "id": "video",
+        "label": "MiniWorld + UVE/LoRA残差分支",
+        "status": "本地当前推理路径"
+      },
+      {
+        "id": "driver",
+        "label": "RoadNavDP轨迹头",
+        "status": "本地当前推理路径"
+      },
+      {
+        "id": "frames",
+        "label": "原相机未来8帧",
+        "status": "本地当前推理路径"
+      },
+      {
+        "id": "trajectory",
+        "label": "3×8×2候选轨迹",
+        "status": "本地当前推理路径"
+      },
+      {
+        "id": "depth",
+        "label": "深度估计",
+        "status": "本地当前推理路径"
+      }
+    ],
+    "edges": [
+      {
+        "from": "raw",
+        "to": "video_pre",
+        "label": "只用已观测帧"
+      },
+      {
+        "from": "raw",
+        "to": "driver_pre",
+        "label": "0.5秒历史采样"
+      },
+      {
+        "from": "video_pre",
+        "to": "video_uve",
+        "label": "一次视频编码流程"
+      },
+      {
+        "from": "driver_pre",
+        "to": "driver_uve",
+        "label": "另一次驾驶编码流程"
+      },
+      {
+        "from": "weights",
+        "to": "video_uve",
+        "label": "共用参数"
+      },
+      {
+        "from": "weights",
+        "to": "driver_uve",
+        "label": "共用参数，不共用张量"
+      },
+      {
+        "from": "video_uve",
+        "to": "video",
+        "label": "条件特征"
+      },
+      {
+        "from": "driver_uve",
+        "to": "driver",
+        "label": "原训练特征规格"
+      },
+      {
+        "from": "video",
+        "to": "frames",
+        "label": "确定性预测"
+      },
+      {
+        "from": "driver",
+        "to": "trajectory",
+        "label": "候选与评分"
+      },
+      {
+        "from": "video_uve",
+        "to": "depth",
+        "label": "同源深度头"
+      }
+    ],
+    "scope": "同权重、分开编码、独立训练的两分支；没有共享同一次feature tensor或闭环控制。"
+  },
+  "candidate": {
+    "sha256": "799123ff4da1f8baefa7fd39061127a97c058ce9d558e4e92a4e4762d1f9c657",
+    "step": 2304,
+    "path": "runs/miniworld-optimize-20261207/residual-perceptual-pilot-perceptual4/training/checkpoint-2304.pt"
+  },
+  "driver": {
+    "checkpoint": "/work/runs/depthpro2-uve-20261203/road-navdp/last.pt",
+    "checkpoint_sha256": "e4283a602ef9973c9c48c7450a96a1c5a65e9e1836e2c82ca352377e52d1d22b",
+    "global_step": 27460,
+    "encoder_weights_sha256": "583c4d630779fd231f969c738733624963ad34bd3c29f9c64088257e3436f97c"
+  },
+  "uve": {
+    "contract": "depthpro2-s-unbuffered-fp32-native-patch16-v1",
+    "name": "Depth Pro 2-S",
+    "frozen": true,
+    "window": 4,
+    "max_gap_s": 0.2,
+    "compute_precision": "fp32; autocast and TF32 disabled",
+    "input": "rectified resized uint8 RGB HWC, H/W multiples of 32",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "features": "last of four reassembled-block taps; prefixes removed; [384,H/16,W/16]; no pooling",
+    "depth": "optical-axis metres; focal_px/(input_width*inverse_depth); infinity retained",
+    "focal": "required calibrated fx in input-image pixels; no FOV estimation",
+    "temporal_mode": "upstream unbuffered KV; current and observed history only; one state per camera",
+    "reset_policy": "new scene, gap, size/focal change, explicit reset, or inference failure",
+    "timestamp_policy": "strictly increasing within a scene; no future input",
+    "weights_sha256": "583c4d630779fd231f969c738733624963ad34bd3c29f9c64088257e3436f97c",
+    "config_sha256": "42e0a8202b5260a1acbf4e8924745edf96feb0ebff75455c1e291e10505e8c04",
+    "implementation_sha256": "80d0c20f11b0aaea8ef9a99079fdec2d1e52faf514897e843f349fda5c31e5cc",
+    "upstream_sha256": {
+      "model.py": "0c97c9731679814a5c7150bf358ec41e33358339800152a9f6bff0a2786098cd",
+      "streaming.py": "f6feb102911221161fbf15576c983b7bc07449e9a3a620e3f7f4c32d602415c2",
+      "network/encoder.py": "c4b467b484d12c988422d2e5d8e25bf445c8c332657735030fed16736c93a2b6",
+      "network/decoder.py": "0fa27e03db7cdb8721a0131e0cebe1d6c6971af83b1f90c575a6fecd9bfc0dda"
+    }
+  },
+  "prior_launch": {
+    "path": "runs/miniworld-online-20261208/launch.json",
+    "sha256": "7e66298e9e3ef36d951c06e47224aefe70395fdead632d166473ed07f2675a67"
+  },
+  "new_run_inference_verified_by_this_inventory": false,
+  "data_independence_file": "data-independence.json",
+  "data_independence_sha256": "32b4ca42e9098cad64efba051813e74e60285cd8d48a9656986a5d2a5c9b6157",
+  "source_sha256": {
+    "README.md": "a170cf1fa5620ee6e5a38275c6561bc2f13969cf74308ce7eedc958a1e35da39",
+    "docs/DGX-SPARK.md": "c0276cb546031152399e0cc2d98e84b82c529a899148ba9fe5ce1f5616fb6ebd",
+    "data/README.md": "f985edb8f4b7fa1228c934856187cda59e68813974b3ca84b53f397a88fef2e8",
+    "docs/资料来源.md": "bdd743142378aefd76cab14ff9b8477f272956bf6aa788014f97d0ae20c0347b",
+    "docs/FSD-V15-技术架构图解.html": "ed1375f67e83f8b8b58a9f1aaf10879e7161a32a50258700353fec0db2399e0e",
+    "scripts/build_miniworld_online_evidence.py": "f21d48f6228f54b253ab2546d675fb37af0a74adff64fa578cb51dba2b49bda1",
+    "scripts/miniworld_online_source.py": "517321eabd892f3b6b67b16ee6c5ad331b6d56c0216d8aaae9779088606d401a",
+    "scripts/miniworld_live_driver.py": "5304fa1f0894c97bc4c94754267da44b4a3aa18b1c5960e3a088e58c5e8c85b1",
+    "scripts/run_miniworld_online.py": "ad024ef82280193cf170b883990e7d94ee1e0f0ac76475632b18105ab632731d",
+    "scripts/prepare_comma_pilot.py": "7e1de24ef8571f3d39e3530bce2763e1faa454dd5efe2b6fc22443f7fa28c22d",
+    "scripts/depthpro2_streaming_uve.py": "80d0c20f11b0aaea8ef9a99079fdec2d1e52faf514897e843f349fda5c31e5cc",
+    "runs/comma-full-20261202/data/preparation.json": "8ed9f6c5a3940f151d8b747e0a90101c5a8d89550ae15c5fde8e0d14367686e6",
+    "runs/data-audit-20261201/comma-inventory.json": "0e111773f145266b2e2a939cf50d4adf433bb20f1f10cd6724cfaf7c4f38441a",
+    "runs/data-audit-20261201/comma-unique-segments.json": "1013fb1e62b834e94124e5d10c188675e29daf243948d96c2d6d4a9aa81956ff",
+    "runs/comma-full-20261202/data/manifest.json": "d89cdaa329e64db37aa9041a3de09a6624fcc40fec14b794fdd36838f8827738",
+    "runs/depthpro2-uve-20261203/road-navdp/run-start-0.json": "2e2a5ac855c4eab596b9ac704a3ae724daa3c2ccec6f6572e3512850e1fbbc04",
+    "runs/depthpro2-uve-20261203/road-navdp/summary.json": "612976d8ceb8c634f9711a861ed391caa2f2f7057d403ddbc4299cedc0bb81d6",
+    "runs/depthpro2-uve-20261203/road-navdp/validation-selection.json": "c6084021eefdf7b4281eba02803d37b4c893fd6f78f322f7af78fc11ca7b1834",
+    "runs/miniworld-single-20261207/data-pilot/manifest.json": "6a9fc08fd76d1f5daf57f70b1fab20f126a03fc10e455198ac172ec786dbd9c8",
+    "runs/miniworld-expanded-20261207/data-pilot/manifest.json": "b7c4349fd55f21aede73a6179b7f90ed49349b9c1bec8b22bff960a09dc7704e",
+    "runs/miniworld-expanded-20261207/data-complete/manifest.json": "c347102384f3acbf75f4da52a1be8083756e23595df36a6fc483bcb645455363",
+    "runs/miniworld-motion-20261207/data/manifest.json": "bab944f989de32ac2322cce04560350c37ff83788bcafec497d7df345c9b3dd5",
+    "runs/miniworld-optimize-20261207/data/manifest.json": "dfcdbd68edc51d649229fb9884553ea9a760f78e8dfd4070767dbad3eaa5bff9",
+    "runs/miniworld-optimize-20261207/data-reservation.json": "fb281f04b210a9bf145f5a2007f6252710ddb64e6f348e4272ddf2c9ebeb6089",
+    "runs/miniworld-optimize-20261207/sealed-final-recipe-deterministic.json": "b7fd5b12c3aa805ab2cfee17b847d95ddbfd36c0035777eabd3accade0436865",
+    "runs/miniworld-optimize-20261207/final-results.json": "69ab2db83c1f55c98e617f6aa2218c5f41ff9fd60dccbaa41696cceb2e10677a",
+    "runs/miniworld-optimize-20261207/optimization-contract.json": "1ed5e19066faca7f245e9706f0426ee21a136a7c9f85c165d0a160a32b29761b",
+    "runs/miniworld-optimize-20261207/sealed-test-final/evaluation-deterministic/audit.json": "349504535162b51964ddd86e3ec06dffb92a79d2a1ae6d6170ad17751661f3ec",
+    "runs/miniworld-optimize-20261207/sealed-test-final/evaluation-deterministic/results.json": "9c643c3d2c75bc1f4166bb7ea1bb8243565e02f7321e8fce4c0eed1facedd028",
+    "runs/miniworld-online-20261208/launch.json": "7e66298e9e3ef36d951c06e47224aefe70395fdead632d166473ed07f2675a67",
+    "runs/miniworld-optimize-20261207/residual-perceptual-pilot-perceptual4/experiment-plan.json": "c4f2de8892f5b17adda51452a8d647f1a074b73991c3b6a82e2bbfa0cf9891fe",
+    "runs/miniworld-optimize-20261207/deterministic-residual/experiment-plan.json": "6eaae62a8dfea66a49ff93d5c0a30bbb711e4acc2f7a46582a49a11df8a2bed8",
+    "runs/miniworld-optimize-20261207/prior-bridge-bridge/experiment-plan.json": "00124c2f50830601b1e8f5577177d31633e9a59ee7f409488b2f417be82359df",
+    "runs/miniworld-optimize-20261207/lora-original/experiment-plan.json": "68895eb54955ed7ef46e08ebcd259026e52abcd1a8a3e1e016ad67add956a64c",
+    "runs/miniworld-motion-20261207/experiment-plan.json": "744b46708d11bddd2ed52a8291551641a4f8d9d6c3f239d8dfa511109040a5cb"
+  },
+  "limitations": [
+    "证据清单不替代新在线会话自身的逐次推理记录。",
+    "本次未GPU推理、未读取视频像素、未重算任何质量指标。"
+  ]
+}

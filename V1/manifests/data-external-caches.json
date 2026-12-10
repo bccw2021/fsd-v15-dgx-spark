@@ -1,0 +1,98 @@
+[
+  {
+    "path": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/comma-full-20261202/data",
+    "bytes_sum_regular_files": 38692322261,
+    "manifest": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/comma-full-20261202/data/manifest.json",
+    "manifest_sha256": "d89cdaa329e64db37aa9041a3de09a6624fcc40fec14b794fdd36838f8827738",
+    "restore": "从同一版原 ZIP 按原清单运行驾驶预处理；需原特征编码器。",
+    "kind": "索引所列 RGB 与特征逐片段哈希。目录大小为目录下文件字节数之和。"
+  },
+  {
+    "path": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-optimize-20261207/cache",
+    "bytes_sum_regular_files": 9807641234,
+    "manifest": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-optimize-20261207/cache/index.json",
+    "manifest_sha256": "bdaebebd8f98355fb4d5446c9a19f30f5f1f66cbf09a0742447b6d2b60a3dc4f",
+    "restore": "保留本机原目录及索引；可从原视频和相应冻结权重按原预处理命令重建。",
+    "kind": "各样本文件 SHA-256 见相应原索引。"
+  },
+  {
+    "path": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-optimize-20261207/data",
+    "bytes_sum_regular_files": 2468266658,
+    "manifest": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-optimize-20261207/data/manifest.json",
+    "manifest_sha256": "dfcdbd68edc51d649229fb9884553ea9a760f78e8dfd4070767dbad3eaa5bff9",
+    "restore": "保留本机原目录及索引；可从原视频和相应冻结权重按原预处理命令重建。",
+    "kind": "各样本文件 SHA-256 见相应原索引。"
+  },
+  {
+    "path": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-optimize-20261207/static-prior-train",
+    "bytes_sum_regular_files": 268031566,
+    "manifest": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-optimize-20261207/static-prior-train/index.json",
+    "manifest_sha256": "fb6277569bdf1a634dba0080833be9d54b9a6b3d0f6c00467b5c1802bc2d85eb",
+    "restore": "保留本机原目录及索引；可从原视频和相应冻结权重按原预处理命令重建。",
+    "kind": "各样本文件 SHA-256 见相应原索引。"
+  },
+  {
+    "path": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-optimize-20261207/sealed-test-final/cache",
+    "bytes_sum_regular_files": 631821970,
+    "manifest": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-optimize-20261207/sealed-test-final/cache/index.json",
+    "manifest_sha256": "cb4427527fa3e232f6e5de17b93cf9a23404497cb659c017c27d949aef58d04c",
+    "restore": "保留本机原目录及索引；可从原视频和相应冻结权重按原预处理命令重建。",
+    "kind": "各样本文件 SHA-256 见相应原索引。"
+  },
+  {
+    "path": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-single-20261207/data-pilot",
+    "bytes_sum_regular_files": 14367866,
+    "manifest": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-single-20261207/data-pilot/manifest.json",
+    "manifest_sha256": "6a9fc08fd76d1f5daf57f70b1fab20f126a03fc10e455198ac172ec786dbd9c8",
+    "restore": "历史数据来源。保留本机目录，或从相同 ZIP、固定权重与原命令重建。",
+    "kind": "历史输入。索引列出单文件校验值。"
+  },
+  {
+    "path": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-expanded-20261207/data-pilot",
+    "bytes_sum_regular_files": 505294035,
+    "manifest": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-expanded-20261207/data-pilot/manifest.json",
+    "manifest_sha256": "b7c4349fd55f21aede73a6179b7f90ed49349b9c1bec8b22bff960a09dc7704e",
+    "restore": "历史数据来源。保留本机目录，或从相同 ZIP、固定权重与原命令重建。",
+    "kind": "历史输入。索引列出单文件校验值。"
+  },
+  {
+    "path": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-expanded-20261207/data-complete",
+    "bytes_sum_regular_files": 539617351,
+    "manifest": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-expanded-20261207/data-complete/manifest.json",
+    "manifest_sha256": "c347102384f3acbf75f4da52a1be8083756e23595df36a6fc483bcb645455363",
+    "restore": "历史数据来源。保留本机目录，或从相同 ZIP、固定权重与原命令重建。",
+    "kind": "历史输入。索引列出单文件校验值。"
+  },
+  {
+    "path": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-expanded-20261207/cache",
+    "bytes_sum_regular_files": 1490985911,
+    "manifest": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-expanded-20261207/cache/index.json",
+    "manifest_sha256": "3772a5a7ee7bb5eea1af1979ac35f27bc1e87a17b20112aa86a4cd3330f9f95e",
+    "restore": "历史数据来源。保留本机目录，或从相同 ZIP、固定权重与原命令重建。",
+    "kind": "历史输入。索引列出单文件校验值。"
+  },
+  {
+    "path": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-motion-20261207/data",
+    "bytes_sum_regular_files": 557965904,
+    "manifest": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-motion-20261207/data/manifest.json",
+    "manifest_sha256": "bab944f989de32ac2322cce04560350c37ff83788bcafec497d7df345c9b3dd5",
+    "restore": "历史数据来源。保留本机目录，或从相同 ZIP、固定权重与原命令重建。",
+    "kind": "历史输入。索引列出单文件校验值。"
+  },
+  {
+    "path": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-motion-20261207/cache",
+    "bytes_sum_regular_files": 1570855787,
+    "manifest": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-motion-20261207/cache/index.json",
+    "manifest_sha256": "72a28f8a1cd083e447dde26215d7e8226d4977eae9b1eb7043f8a26c6e74e608",
+    "restore": "历史数据来源。保留本机目录，或从相同 ZIP、固定权重与原命令重建。",
+    "kind": "历史输入。索引列出单文件校验值。"
+  },
+  {
+    "path": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-motion-20261207/cache-reused",
+    "bytes_sum_regular_files": 1384468195,
+    "manifest": "/home/canpan_spark_1/fsd-v15-dgx-spark/runs/miniworld-motion-20261207/cache-reused/index.json",
+    "manifest_sha256": "65491eba299429e59a3acaceb2833aeb3c7862879143c1042171e5062db0b16f",
+    "restore": "历史数据来源。保留本机目录，或从相同 ZIP、固定权重与原命令重建。",
+    "kind": "历史输入。索引列出单文件校验值。"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "clip": "day",
+  "route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+  "epoch": 2,
+  "frame_index": 544,
+  "timestamp_s": 96634.65908699999,
+  "source_elapsed_s": 27.199603000000934,
+  "captured_at_unix": 1796695884.830625,
+  "source_due_at_unix": 1796695884.8304346,
+  "captured_monotonic": 162108.697626574,
+  "source_due_monotonic": 162108.69743606698,
+  "pause_total_seconds": 0.0,
+  "input_preprocess_seconds": 0.03567012198618613,
+  "clock_lateness_seconds": 0.0001910350110847503,
+  "rgb_file": "observations/day/000544.npy",
+  "rgb_sha256": "106f6f7b9532d9e3f7f5cd8d146c99804a95000b4b9cf189f70315219ffc748e"
+}

@@ -1,0 +1,488 @@
+{
+  "id": "e00002-s000001",
+  "route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+  "source_directory": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35",
+  "publication_record": "publication/e00002-s000001.json",
+  "evaluation_admitted": true,
+  "evaluation_admission_reason": "admitted",
+  "raw_file": "raw-predictions/e00002-s000001.npz",
+  "raw_sha256": "c5de1db07c488b9e65e1f7b7d397d4983c8a8130535bb9e9258a2405e40ff3b7",
+  "anchor_clock": {
+    "captured_at_unix": 1796707103.4504201,
+    "source_due_at_unix": 1796707103.4501932,
+    "captured_monotonic": 553.76105436,
+    "source_due_monotonic": 553.7608271189965,
+    "pause_total_seconds": 0.0
+  },
+  "input_source_sha256": {
+    "global_pose/frame_times": "e60d0274be7b20fd0c7d140bda59070c87ae169cc33203aae37b395b1e3172bc",
+    "processed_log/CAN/speed/t": "3b0b4e4d4810a5116dae2178a6ff8118249093bc261e0aa66908a55c7f4dd98c",
+    "processed_log/CAN/speed/value": "6e29d29a3fb210217cd0eef465df0779cd8e938143b57ad8154ee9dd9873760d"
+  },
+  "input_history_timestamps_s": [
+    96608.759459,
+    96608.85945,
+    96608.959445,
+    96609.059446
+  ],
+  "input_can_timestamps_s": [
+    96608.73918604867,
+    96608.83984288233,
+    96608.93909308966,
+    96609.03855890299
+  ],
+  "feature_trace": {
+    "calls": [
+      {
+        "call_id": 17,
+        "consumer": "video",
+        "frame_index": 26,
+        "input_shape": [
+          1,
+          3,
+          256,
+          448
+        ],
+        "last_tap_shape": [
+          1,
+          448,
+          384
+        ],
+        "grid": [
+          16,
+          28
+        ],
+        "kv_cache_used": true,
+        "last_tap_sha256": "a885d0177efd0d0256fa3f0f4d2f672099e38c17bdaf7b356dbd52137d128224",
+        "encoder_object_id": 269189704727056
+      },
+      {
+        "call_id": 18,
+        "consumer": "video",
+        "frame_index": 28,
+        "input_shape": [
+          1,
+          3,
+          256,
+          448
+        ],
+        "last_tap_shape": [
+          1,
+          448,
+          384
+        ],
+        "grid": [
+          16,
+          28
+        ],
+        "kv_cache_used": true,
+        "last_tap_sha256": "70528f891f4fa5d167f86095886da222df42b09afaaade0902a46db429c47164",
+        "encoder_object_id": 269189704727056
+      },
+      {
+        "call_id": 19,
+        "consumer": "video",
+        "frame_index": 30,
+        "input_shape": [
+          1,
+          3,
+          256,
+          448
+        ],
+        "last_tap_shape": [
+          1,
+          448,
+          384
+        ],
+        "grid": [
+          16,
+          28
+        ],
+        "kv_cache_used": true,
+        "last_tap_sha256": "bfceb5dc902f5063667bb6f5f0c2c8ba97e1c765005ddf919961bf170ce6261e",
+        "encoder_object_id": 269189704727056
+      },
+      {
+        "call_id": 20,
+        "consumer": "video",
+        "frame_index": 32,
+        "input_shape": [
+          1,
+          3,
+          256,
+          448
+        ],
+        "last_tap_shape": [
+          1,
+          448,
+          384
+        ],
+        "grid": [
+          16,
+          28
+        ],
+        "kv_cache_used": true,
+        "last_tap_sha256": "97518c90cef34ba5d08ad4d55476cacbbb01dca5d621a978306d0801cbb97ce4",
+        "encoder_object_id": 269189704727056
+      },
+      {
+        "call_id": 21,
+        "consumer": "driver",
+        "frame_index": 2,
+        "input_shape": [
+          1,
+          3,
+          192,
+          256
+        ],
+        "last_tap_shape": [
+          1,
+          192,
+          384
+        ],
+        "grid": [
+          12,
+          16
+        ],
+        "kv_cache_used": false,
+        "last_tap_sha256": "c3914fc64d952d18627963d54ec2455549a3c1c2225f7e70080d0cc31efde442",
+        "encoder_object_id": 269189704727056
+      },
+      {
+        "call_id": 22,
+        "consumer": "driver",
+        "frame_index": 12,
+        "input_shape": [
+          1,
+          3,
+          192,
+          256
+        ],
+        "last_tap_shape": [
+          1,
+          192,
+          384
+        ],
+        "grid": [
+          12,
+          16
+        ],
+        "kv_cache_used": false,
+        "last_tap_sha256": "7d5724c383a9957842165ff823cfe058981ec0eb33c272884fba8084445a3ffd",
+        "encoder_object_id": 269189704727056
+      },
+      {
+        "call_id": 23,
+        "consumer": "driver",
+        "frame_index": 22,
+        "input_shape": [
+          1,
+          3,
+          192,
+          256
+        ],
+        "last_tap_shape": [
+          1,
+          192,
+          384
+        ],
+        "grid": [
+          12,
+          16
+        ],
+        "kv_cache_used": false,
+        "last_tap_sha256": "050513bc19d07b4e96d1f12854aa358b2679578feeee7760a8d981575507c39e",
+        "encoder_object_id": 269189704727056
+      },
+      {
+        "call_id": 24,
+        "consumer": "driver",
+        "frame_index": 32,
+        "input_shape": [
+          1,
+          3,
+          192,
+          256
+        ],
+        "last_tap_shape": [
+          1,
+          192,
+          384
+        ],
+        "grid": [
+          12,
+          16
+        ],
+        "kv_cache_used": false,
+        "last_tap_sha256": "b470ef7e5193585ebf9817523c97a6375946f920efdecc64d2d1c8867445228d",
+        "encoder_object_id": 269189704727056
+      }
+    ],
+    "shared_encoder_object": true,
+    "shared_features": false,
+    "video_consumer": "MiniWorld: latest streaming feature repeated over forecast latent slots",
+    "driver_consumer": "RoadNavDP: four separate independent taps pooled to 2x4 grid",
+    "video_condition_shape": [
+      1,
+      3,
+      1105,
+      16,
+      28
+    ],
+    "video_condition_sha256": "8aeb66d5db95074f63bed5aad0ed9b1ffb97e8199a650b6fe4cc29d9d78d19c6",
+    "driver_feature_shape": [
+      1,
+      4,
+      8,
+      384
+    ],
+    "driver_input": {
+      "shape": [
+        1,
+        4,
+        8,
+        384
+      ],
+      "sha256": "53e38084824b1ac4f0bbd0e70fd466a13a14fe763bace471c82c959f0a26b970",
+      "producer_call_ids": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "consumer": "RoadNavDP.sample batch.rgb"
+    },
+    "trace_seconds": 0.01905043299996123,
+    "trace_overhead_included_in_inference": true,
+    "joint_training": false,
+    "planned_trajectory_controls_video": false,
+    "video_pose_condition": "past CAN constant straight motion; not selected driving trajectory"
+  },
+  "evaluation_plan_sha256": "392a31cf28fa0b5b0daabe6223820bdfb1444eb80ee425e22987523e300a6d8c",
+  "sequence": 1,
+  "epoch": 2,
+  "clip": "day",
+  "frame_index": 32,
+  "source_timestamp_s": 96609.059446,
+  "source_elapsed_s": 1.5999620000075083,
+  "input_captured_at_unix": 1796707103.4504201,
+  "produced_at_unix": 1796707104.840915,
+  "source_age_at_publish_seconds": 1.3904948234558105,
+  "input_image": "result-000001/input.jpg",
+  "depth_image": "result-000001/depth.jpg",
+  "depth_scale_m": [
+    0,
+    80
+  ],
+  "prediction_frames": [
+    "result-000001/prediction-00.jpg",
+    "result-000001/prediction-01.jpg",
+    "result-000001/prediction-02.jpg",
+    "result-000001/prediction-03.jpg",
+    "result-000001/prediction-04.jpg",
+    "result-000001/prediction-05.jpg",
+    "result-000001/prediction-06.jpg",
+    "result-000001/prediction-07.jpg",
+    "result-000001/prediction-08.jpg"
+  ],
+  "prediction_fps": 10,
+  "prediction_horizon_seconds": 0.8,
+  "driver": {
+    "status": "ready",
+    "trajectories": [
+      [
+        [
+          14.422903060913086,
+          -0.5104304552078247
+        ],
+        [
+          28.90328598022461,
+          -1.0683869123458862
+        ],
+        [
+          43.410865783691406,
+          -1.5519598722457886
+        ],
+        [
+          57.939369201660156,
+          -2.0040295124053955
+        ],
+        [
+          72.39449310302734,
+          -2.5731217861175537
+        ],
+        [
+          86.92779541015625,
+          -3.031703233718872
+        ],
+        [
+          101.46273040771484,
+          -3.5133605003356934
+        ],
+        [
+          116.03421783447266,
+          -3.9488024711608887
+        ]
+      ],
+      [
+        [
+          14.350845336914062,
+          -0.3669104278087616
+        ],
+        [
+          28.805601119995117,
+          -0.7119886875152588
+        ],
+        [
+          43.27602767944336,
+          -1.058060884475708
+        ],
+        [
+          57.71684646606445,
+          -1.422425389289856
+        ],
+        [
+          72.14984893798828,
+          -1.8171594142913818
+        ],
+        [
+          86.48966979980469,
+          -2.2556872367858887
+        ],
+        [
+          101.08277130126953,
+          -2.7411768436431885
+        ],
+        [
+          115.45358276367188,
+          -3.1064553260803223
+        ]
+      ],
+      [
+        [
+          14.547484397888184,
+          -0.751501202583313
+        ],
+        [
+          29.00086212158203,
+          -1.2243447303771973
+        ],
+        [
+          43.43449020385742,
+          -1.628085970878601
+        ],
+        [
+          57.83616256713867,
+          -2.2330024242401123
+        ],
+        [
+          72.19158935546875,
+          -2.739973306655884
+        ],
+        [
+          86.52977752685547,
+          -3.265535831451416
+        ],
+        [
+          100.76631164550781,
+          -3.8500757217407227
+        ],
+        [
+          114.99348449707031,
+          -4.378927230834961
+        ]
+      ]
+    ],
+    "scores": [
+      1.0078125,
+      0.99609375,
+      1.0078125
+    ],
+    "selected": 0,
+    "frame": "current camera/device origin; x forward, y left; meters (not vehicle center)",
+    "horizon_seconds": [
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0
+    ],
+    "shared_weights": true,
+    "shared_features": false,
+    "compatibility": "原训练输入规格：192×256、4帧约0.5秒间隔、每帧独立FP32编码；同权重但不共享流式特征，未联合训练",
+    "feature_contract": "DepthPro2-S-fp32-192x256-pool2x4-independent-v1",
+    "history_timestamp_s": [
+      96607.559479,
+      96608.059464,
+      96608.559453,
+      96609.059446
+    ],
+    "speed_timestamp_s": [
+      96607.53740323633,
+      96608.05769610133,
+      96608.55831004867,
+      96609.03855890299
+    ],
+    "history_speed_mps": [
+      29.668750000000003,
+      29.38263888888889,
+      29.264583333333334,
+      29.24513888888889
+    ],
+    "navigation": "unknown",
+    "score_semantics": "demonstration matching, not collision safety",
+    "seed": 17,
+    "checkpoint": "/work/runs/depthpro2-uve-20261203/road-navdp/last.pt",
+    "checkpoint_sha256": "e4283a602ef9973c9c48c7450a96a1c5a65e9e1836e2c82ca352377e52d1d22b",
+    "global_step": 27460,
+    "encoder_weights_sha256": "583c4d630779fd231f969c738733624963ad34bd3c29f9c64088257e3436f97c"
+  },
+  "speed_mps": 29.24513888888889,
+  "timing": {
+    "driver_encoder_seconds": 0.019203530000027058,
+    "driver_head_seconds": 0.034417586000017764,
+    "driver_total_seconds": 0.05362111600004482,
+    "includes": "4 independent encodes, feature pooling, 10-step 3-candidate head, synchronized GPU work",
+    "excludes": "model loading, image reading/resizing, output CPU conversion and JSON serialization",
+    "lossless_record_seconds": 0.13864778300001035,
+    "input_preprocess_seconds": 0.026872876000084034,
+    "source_schedule_lateness_seconds": 0.00022799300347742246,
+    "trace_overhead_seconds": 0.01905043299996123,
+    "cutoff_to_publish_seconds": 1.3907217979431152,
+    "observed_to_publish_seconds": 1.3904948234558105,
+    "uve_seconds": 0.04643674299995837,
+    "seed_prior_seconds": 0.3461532339999849,
+    "condition_seconds": 0.002809521000017412,
+    "driver_seconds": 0.05397929399998702,
+    "generation_seconds": 0.7253568190000124,
+    "model_seconds": 0.1450670030000083,
+    "decode_seconds": 0.5791627080000126,
+    "generation_call_seconds": 0.7421367239999199,
+    "postprocess_seconds": 0.010865979000072912,
+    "end_to_end_seconds": 1.3451651489999676
+  },
+  "full_chain_below_video_horizon": false,
+  "shared_weights": true,
+  "shared_features": false,
+  "fresh_encoding": true,
+  "precomputed_outputs_used": false,
+  "input_clock_rate": 1.0,
+  "latency_scope": "History snapshot to CPU JPEGs ready, including fresh UVE, seed/prior, native driver, generation and decode; browser fetch/render and initial history acquisition excluded",
+  "dropped_input_frames_policy": "Choose newest complete history after each inference; never accumulate inference queue",
+  "history_frame_indices": [
+    26,
+    28,
+    30,
+    32
+  ],
+  "driver_history_frame_indices": [
+    2,
+    12,
+    22,
+    32
+  ],
+  "skipped_input_frames_since_previous": null
+}

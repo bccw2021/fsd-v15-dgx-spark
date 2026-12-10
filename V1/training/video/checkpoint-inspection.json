@@ -1,0 +1,106 @@
+{
+  "original": "runs/miniworld-optimize-20261207/residual-perceptual-pilot-perceptual4/training/checkpoint-2304.pt",
+  "sha256": "799123ff4da1f8baefa7fd39061127a97c058ce9d558e4e92a4e4762d1f9c657",
+  "cpu_weights_only_inspection": true,
+  "keys": [
+    "adapter",
+    "lora",
+    "lora_configuration",
+    "optimizer",
+    "config",
+    "model_info",
+    "plan_sha256",
+    "step",
+    "epoch",
+    "objective_epochs",
+    "resume_start_step",
+    "parent_step",
+    "rng_policy",
+    "arm",
+    "torch_rng_state",
+    "cuda_rng_state",
+    "python_rng_state",
+    "numpy_rng_state"
+  ],
+  "step": 2304,
+  "epoch": 2.25,
+  "objective_epochs": 0.25,
+  "optimizer_slots": 118,
+  "optimizer_param_groups": [
+    {
+      "lr": 0.0001,
+      "name": "uve",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.01,
+      "amsgrad": false,
+      "maximize": false,
+      "foreach": null,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null,
+      "decoupled_weight_decay": true
+    },
+    {
+      "lr": 5e-05,
+      "name": "attention_lora",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.01,
+      "amsgrad": false,
+      "maximize": false,
+      "foreach": null,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null,
+      "decoupled_weight_decay": true
+    }
+  ],
+  "uve_adapter_parameters": 474752,
+  "lora_parameters": 1548288,
+  "plans_match_checkpoint_config": true,
+  "plan_hash_matches": true,
+  "stage_training_coverage_from_step_logs": [
+    {
+      "stage": "motion",
+      "updates": 1000,
+      "actual_windows": 192,
+      "actual_routes": 24,
+      "actual_recording_days": 24
+    },
+    {
+      "stage": "lora",
+      "updates": 500,
+      "actual_windows": 500,
+      "actual_routes": 92,
+      "actual_recording_days": 59
+    },
+    {
+      "stage": "bridge",
+      "updates": 1024,
+      "actual_windows": 1024,
+      "actual_routes": 93,
+      "actual_recording_days": 59
+    },
+    {
+      "stage": "residual",
+      "updates": 1024,
+      "actual_windows": 1024,
+      "actual_routes": 93,
+      "actual_recording_days": 59
+    },
+    {
+      "stage": "perceptual4",
+      "updates": 256,
+      "actual_windows": 256,
+      "actual_routes": 87,
+      "actual_recording_days": 59
+    }
+  ]
+}

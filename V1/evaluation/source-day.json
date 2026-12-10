@@ -1,0 +1,110 @@
+{
+  "schema": "miniworld-online-raw-road-source-v1",
+  "clip": "day",
+  "label": "白天道路 · 已有开发集",
+  "segment_key": "0c76d1395cabd6d6",
+  "route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+  "folder": "Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35",
+  "video_sha256_from_export_manifest": "1c81c96ffebeddf47baa7594d104ffba641e0bd47c6e836e5438eaefebb55cee",
+  "partition": "dev",
+  "split": "val",
+  "snapshot_revision": "78813c0c78c52db1443a0a4e974b5d0fc5a7534d",
+  "recording_day": "2018-08-08",
+  "source_video_path": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/video.hevc",
+  "source_directory": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35",
+  "source_video_bytes": 37450910,
+  "video_digest_recomputed": false,
+  "metadata_sha256": {
+    "global_pose/frame_times": "e60d0274be7b20fd0c7d140bda59070c87ae169cc33203aae37b395b1e3172bc",
+    "processed_log/CAN/speed/t": "3b0b4e4d4810a5116dae2178a6ff8118249093bc261e0aa66908a55c7f4dd98c",
+    "processed_log/CAN/speed/value": "6e29d29a3fb210217cd0eef465df0779cd8e938143b57ad8154ee9dd9873760d"
+  },
+  "native_hw": [
+    874,
+    1164
+  ],
+  "video_rgb_hw": [
+    256,
+    448
+  ],
+  "driver_rgb_hw": [
+    192,
+    256
+  ],
+  "crop_ltrb": [
+    1,
+    105,
+    1163,
+    769
+  ],
+  "intrinsic": [
+    [
+      350.84337349397595,
+      0.0,
+      223.69277108433735
+    ],
+    [
+      0.0,
+      350.84337349397595,
+      127.69277108433738
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "driver_intrinsic": [
+    [
+      200.13745704467354,
+      0.0,
+      127.60996563573883
+    ],
+    [
+      0.0,
+      199.90846681922196,
+      95.60983981693364
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "intrinsic_status": "Nominal upstream EON K transformed by PIL pixel-center resize; no per-frame calibration or vehicle extrinsics",
+  "native_frame_timestamps": 1199,
+  "native_stride": 2,
+  "nominal_native_fps": 20.0,
+  "nominal_output_fps": 10.0,
+  "first_timestamp_s": 96607.45948399999,
+  "last_timestamp_s": 96667.358641,
+  "first_emitted_frame_index": 2,
+  "first_emitted_timestamp_s": 96607.559479,
+  "startup_skipped_even_frames": 1,
+  "duration_s": 59.89915700000711,
+  "timestamp_note": "Per-frame boot timestamps aligned to HEVC decode order; shutter exposure metadata unavailable",
+  "can_policy": "Latest sample at or before each emitted frame, maximum age 0.1 s",
+  "pacing": "No sleeps or wall-clock reinterpretation; caller paces using source_elapsed_s",
+  "available_clips": {
+    "day": {
+      "label": "白天道路 · 已有开发集",
+      "segment_key": "0c76d1395cabd6d6",
+      "route": "99c94dc769b5d96e|2018-08-08--11-11-16",
+      "folder": "Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35",
+      "video_sha256_from_export_manifest": "1c81c96ffebeddf47baa7594d104ffba641e0bd47c6e836e5438eaefebb55cee",
+      "source_video_path": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_8/99c94dc769b5d96e|2018-08-08--11-11-16/35/video.hevc"
+    },
+    "night": {
+      "label": "夜间道路 · 已有开发集",
+      "segment_key": "3a5215e011885ae8",
+      "route": "b0c9d2329ad1606b|2018-08-16--21-52-30",
+      "folder": "Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5",
+      "video_sha256_from_export_manifest": "90dd9dde4f032fda09483c91de68f6f939eb7438430dc2d0cdfee12252327c62",
+      "source_video_path": "/cache/datasets--commaai--comma2k19/snapshots/78813c0c78c52db1443a0a4e974b5d0fc5a7534d/raw_data/Chunk_1/b0c9d2329ad1606b|2018-08-16--21-52-30/5/video.hevc"
+    }
+  },
+  "source_is_recorded": true,
+  "new_heldout_evaluation": false,
+  "cached_uve_or_prediction_loaded": false,
+  "future_labels_loaded": false
+}

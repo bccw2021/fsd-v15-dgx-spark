@@ -1,0 +1,118 @@
+{
+  "config": {
+    "model": {
+      "config": {
+        "wm_model": "0.5B",
+        "latent_size": [
+          16,
+          28
+        ],
+        "latent_channels": 48,
+        "latent_frames": 3,
+        "cond_dim": 720,
+        "cond_per_token": true,
+        "wm_use_checkpoint": true,
+        "adaln_mode": "adaln_lora",
+        "cond_dropout_prob": 0.0,
+        "df_chunk_size": 2,
+        "timestep_shift": 2.667
+      },
+      "upstream_metadata": {},
+      "timestep_shift_source": "metadata or explicit 2.667 from upstream 240x320 recipe; bare artifact has no training metadata",
+      "regenerated_analytic_position_tables": {
+        "net.feat_rope.freqs_cos": [
+          19200,
+          72
+        ],
+        "net.feat_rope.freqs_sin": [
+          19200,
+          72
+        ]
+      },
+      "learned_weights_strictly_matched": true
+    },
+    "seed": 17,
+    "base_sha256": "184c135964a212907de77a4a00e6a9e7ca6bae0eb74377ee8cd68dfca0e3fc9d",
+    "cache_index_sha256": "72a28f8a1cd083e447dde26215d7e8226d4977eae9b1eb7043f8a26c6e74e608",
+    "manifest_sha256": "bab944f989de32ac2322cce04560350c37ff83788bcafec497d7df345c9b3dd5",
+    "plan_sha256": "744b46708d11bddd2ed52a8291551641a4f8d9d6c3f239d8dfa511109040a5cb",
+    "scale_selection_sha256": "8b393a34393ee032062a6289b57d848662e3aae41c48082af6ba1ddfcee95281",
+    "units_per_meter": 0.01,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "batch_size": 1,
+    "adapter_bottleneck": 64,
+    "updates": 1000,
+    "windows": {
+      "train": 192,
+      "dev": 16,
+      "test": 28
+    },
+    "routes": {
+      "train": 24,
+      "dev": 4,
+      "test": 7
+    },
+    "clean_context_latents": 1,
+    "train_time_shift": 2.667,
+    "resume_start_step": 0,
+    "code_sha256": {
+      "scripts/run_miniworld_motion.py": "de6f4759d6d4e314d423ad75d636bdbe0f14753cd3f593e70c1c093ba441630b",
+      "scripts/evaluate_miniworld_motion.py": "5ca4b656722f93862a5dc207fed37f87d09294b98dd0fe4bd392afab2d3f81a9",
+      "scripts/miniworld_motion_condition.py": "1946bf62b835346a31388906a3da77d6e108cd644fc73226dc1f424d8d9ce526",
+      "scripts/miniworld_experiment_condition.py": "09805543ec601b1684113a6e06a3140e2c356e4785d76265de2c43eccf13788e",
+      "scripts/miniworld_conditioned.py": "0ba221cf904386da7311e3b8681d943b8316e1153b8adf4f987819eb125db3f8",
+      "scripts/miniworld_sequential.py": "2f7ab69ac4443d9076cb6f96b9e8e7581601cd4feb177ab43241682d0223ffdc",
+      "scripts/miniworld_runtime.py": "250d4a4aea9b8f655364e25e389625d1b3f551925707c16c25cd135b594435c4",
+      "scripts/run_miniworld_single.py": "7039e91a844af5f283958b73b7fbebb333a84835792c97c0f9cbeeb175eebe3e",
+      "scripts/run_miniworld_expanded.py": "9e0737fddd9a782c342a28f04d86399e2ff7098193b43a958f669e3af48eddd6",
+      "scripts/evaluate_miniworld_expanded.py": "37b9dfd074c1f2f3d151d7667f31c5605c1130050f46c514d2e568307e5bd7ff",
+      "scripts/measure_miniworld_perceptual.py": "c82eb45df675f2ed29172fa21c2a7bdb8a8034e1375f0ea9ba1fe658056729ea",
+      "source/MiniWorld/miniworld/miniworld.py": "0469446f4c54b51440842d7984e073fcb4ba90b4127bf9264403a807be0cfe92",
+      "source/MiniWorld/miniworld/denoiser.py": "1dca51f52bce35f71018130ccea56714dd98a61a9abad3b85b6804bde5e7287e",
+      "source/MiniWorld/miniworld/conditioning/poses.py": "c1402acf93f35873ea982f3a1e18234b4b571f1636c668cb70d32c87c53a6a6d",
+      "source/MiniWorld/miniworld/vae/codec.py": "b1094338b400a54d3d4e61fdd3f60ff6a13ad9a9df69c0f5b8dccb57ce094e46"
+    },
+    "command": "/work/.venvs/depth/bin/python scripts/run_miniworld_motion.py train"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "machine": "aarch64",
+    "device": "NVIDIA GB10",
+    "cuda": "13.0",
+    "versions": {
+      "torch": "2.10.0a0+b558c986e8.nv25.11",
+      "torchvision": "0.25.0a0+7a13ad0f",
+      "numpy": "2.1.0",
+      "einops": "0.8.1",
+      "flash-attn": "2.7.4.post1+25.11",
+      "av": "19.0.2",
+      "pillow": "13.0.0",
+      "timm": "1.0.31"
+    },
+    "miniworld_revision": "e484206bbd4360ae56ed8abad51c83f2457ac092",
+    "command": "scripts/run_miniworld_motion.py train"
+  },
+  "completed_step": 1000,
+  "elapsed_seconds": 491.6883824499964,
+  "peak_cuda_allocated_bytes": 3673908736,
+  "trainable_parameters": 474752,
+  "checkpoints": [
+    {
+      "step": 250,
+      "file": "checkpoint-250.pt",
+      "sha256": "a00b747b5fe0012608c622a0ef0712f1935cb303026710f0db5c7401a5fc0698"
+    },
+    {
+      "step": 500,
+      "file": "checkpoint-500.pt",
+      "sha256": "022a0bd646d10194737391d2616b16056df6f82ce605700b9303666842d65f5b"
+    },
+    {
+      "step": 1000,
+      "file": "checkpoint-1000.pt",
+      "sha256": "e863410ef4fb9f4fa6221dc054a00f5b73ecd83e208456bb3f66558e850fc780"
+    }
+  ]
+}

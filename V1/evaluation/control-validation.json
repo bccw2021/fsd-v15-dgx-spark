@@ -1,0 +1,26 @@
+{
+  "pause_accepted": {
+    "accepted": true,
+    "applied": false,
+    "control": {
+      "action": "pause",
+      "clip": "night",
+      "nonce": "integration-pause-1796696075974015196"
+    }
+  },
+  "pause_applied": true,
+  "frame_unchanged_while_paused": true,
+  "epoch": 5,
+  "frame": 936,
+  "before_sequence": 211,
+  "at_unix": 1796696077.147376,
+  "resume_accepted": {
+    "accepted": true,
+    "applied": false,
+    "control": {
+      "action": "resume",
+      "clip": "night",
+      "nonce": "integration-resume-1796696077147379712"
+    }
+  }
+}
