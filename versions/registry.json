@@ -17,7 +17,8 @@
           "V3/turn/train.py",
           "V3/memory/train.py",
           "V3/memory/gate.py",
-          "V3/visibility/track_head.py"
+          "V3/visibility/track_head.py",
+          "V3/occlusion/train.py"
         ],
         "docs": [
           "V3/README.md",
@@ -38,7 +39,9 @@
           "V3/continuity/PLAN.md",
           "V3/continuity/README.md",
           "V3/late/PLAN.md",
-          "V3/late/README.md"
+          "V3/late/README.md",
+          "V3/occlusion/PLAN.md",
+          "V3/occlusion/README.md"
         ],
         "weights": [
           "V3/weights.json",
@@ -49,7 +52,8 @@
           "runs/v3-turn-20261213/fit/portable.pt",
           "runs/v3-memory-20261213/fit/adapter.pt",
           "runs/v3-memory-20261213/readout/gate.pt",
-          "runs/v3-visibility-20261214/trackfit/track.pt"
+          "runs/v3-visibility-20261214/trackfit/track.pt",
+          "runs/v3-occlusion-20261214/texture/adapter.pt"
         ],
         "data": [
           "runs/v2-camera-wide-20261213/wide",
@@ -161,7 +165,24 @@
           "runs/v3-late-20261214/scoring-test.log",
           "runs/v3-late-20261214/motion-test.log",
           "runs/v3-late-20261214/smooth-verify.log",
-          "runs/v3-late-20261214/smooth-page.log"
+          "runs/v3-late-20261214/smooth-page.log",
+          "runs/v3-occlusion-20261214/README.md",
+          "runs/v3-occlusion-20261214/texture/summary.json",
+          "runs/v3-occlusion-20261214/gpu.log",
+          "runs/v3-occlusion-20261214/daylight/verdict.json",
+          "runs/v3-occlusion-20261214/daylight/metrics.json",
+          "runs/v3-occlusion-20261214/daylight/audit.json",
+          "runs/v3-occlusion-20261214/daylight/sensitivity.json",
+          "runs/v3-occlusion-20261214/daylight/viewer/index.html",
+          "runs/v3-occlusion-20261214/daylight/viewer/comparison.png",
+          "runs/v3-occlusion-20261214/daylight/viewer/comparison.mp4",
+          "runs/v3-occlusion-20261214/daylight-page.log",
+          "runs/v3-occlusion-20261214/daylight-recheck.log",
+          "runs/v3-occlusion-20261214/identity/daylight.json",
+          "runs/v3-occlusion-20261214/vehicles/daylight-scores.json",
+          "runs/v3-occlusion-20261214/evidence/daylight.json",
+          "runs/v3-occlusion-20261214/evidence/availability.json",
+          "runs/v3-occlusion-20261214/tangent/verdict.json"
         ],
         "runs": [
           "runs/v3-flashrender-20261213",
@@ -732,6 +753,18 @@
         "v3"
       ],
       "kind": "后四帧车辆运动与遮挡恢复实测"
+    },
+    "V3/occlusion/PLAN.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "三维运动与新露出区域验收"
+    },
+    "V3/occlusion/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "多车遮挡顺序、运动和纹理实测"
     }
   },
   "experiments": {
@@ -1167,8 +1200,8 @@
     },
     "runs/v3-occlusion-20261214": {
       "version": "v3",
-      "group": "遮挡实验",
-      "note": "登记时目录为空，尚无实验结果。"
+      "group": "大右转车辆三维运动与纹理补偿",
+      "note": "驾驶冻结。同 47 窗与 smooth、stable 对照。"
     },
     "runs/v3-late-20261214": {
       "version": "v3",
