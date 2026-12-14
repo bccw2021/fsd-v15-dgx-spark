@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "versions" / "registry.json"
-VERSION_KINDS = {"v1", "miniworld", "v2", "shared"}
+VERSION_KINDS = {"v1", "miniworld", "v2", "v3", "shared"}
 
 
 def load_registry() -> dict:

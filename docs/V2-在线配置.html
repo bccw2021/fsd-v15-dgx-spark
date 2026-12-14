@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>当前在线配置：4 帧历史 / 8 帧未来（0.8 秒）</title>
+<style>
+:root{
+  color-scheme: light;
+  --surface:#ffffff; --surface-2:#f5f7f9; --card:#ffffff;
+  --text:#191919; --text-2:#5c6570; --line:#d7dde4; --line-2:#e8edf2;
+  --blue:#257de0; --orange:#f47230; --aqua:#00b894; --gray:#8b95a1;
+  --blue-soft:#e9f2fd; --orange-soft:#fdeee5; --aqua-soft:#e3f7f2; --gray-soft:#eef1f4;
+  --code:#f0f3f6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --surface:#14171a; --surface-2:#1a1e22; --card:#191d21;
+    --text:#efefef; --text-2:#9c9c9c; --line:#333a41; --line-2:#252b31;
+    --blue:#338ced; --orange:#e76624; --aqua:#00a888; --gray:#8b95a1;
+    --blue-soft:#16283c; --orange-soft:#33211a; --aqua-soft:#122e2a; --gray-soft:#242a30;
+    --code:#22282e;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface);color:var(--text);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:44px 22px 80px}
+h1{font-size:31px;line-height:1.35;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:44px 0 12px;padding-top:12px;border-top:1px solid var(--line-2)}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:12px 0}
+.lead{font-size:17px;color:var(--text-2);margin:0 0 8px}
+.meta{font-size:13.5px;color:var(--text-2);margin:0 0 26px}
+nav.toc{background:var(--surface-2);border:1px solid var(--line-2);border-radius:14px;padding:16px 20px;margin:22px 0 8px;font-size:14.5px}
+nav.toc ol{margin:8px 0 0;padding-left:22px;columns:2;column-gap:34px}
+nav.toc li{margin:5px 0;break-inside:avoid}
+nav.toc a{text-decoration:none;color:var(--text)}
+nav.toc a:hover{color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:18px 20px;margin:16px 0}
+.note{border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+.warn{border-left:3px solid var(--orange);background:var(--orange-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+code{background:var(--code);border-radius:5px;padding:1px 5px;font-size:14px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line-2);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:650;color:var(--text-2);font-size:14px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--surface-2)}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--text-2);margin-left:6px;vertical-align:2px}
+.footer{font-size:13px;color:var(--text-2);margin-top:44px;border-top:1px solid var(--line-2);padding-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>当前在线配置：4 帧历史 / 8 帧未来（0.8 秒）</h1>
+<p class="lead">把一份可以照着复现的配置快照写下来：端口、时域、模型权重、采样与解码参数、编译开关、实测时延、接口约束，以及本轮改动。时域为 <strong>4 帧历史 + 9 帧输出</strong>（第 0 帧是切点，后 8 帧是未来，10 Hz 下 0.8 秒）。</p>
+<p class="meta">设备 NVIDIA GB10 · 镜像 <code>sha256:eea3fe49…d95b</code> · torch 2.10.0a0+b558c98 · 端口 8782 · 服务与结果都在 <code>runs/v2-atlas-views-20261209/live</code></p>
+
+<nav class="toc">
+<ol>
+<li><a href="#summary">配置总表</a></li>
+<li><a href="#topology">服务拓扑与启动</a></li>
+<li><a href="#timing">时域与输入</a></li>
+<li><a href="#model">模型与权重</a></li>
+<li><a href="#sampler">采样与解码</a></li>
+<li><a href="#compile">编译与缓存</a></li>
+<li><a href="#measured">实测时延</a></li>
+<li><a href="#api">接口与约束</a></li>
+<li><a href="#fixes">本轮改动</a></li>
+<li><a href="#limits">限制</a></li>
+<li><a href="#files">复现与文件</a></li>
+</ol>
+</nav>
+
+<h2 id="summary">配置总表</h2>
+
+<table>
+<tbody>
+<tr><th>输出时域（短）</th><td>4 帧历史 → 9 帧输出，10 Hz，0.8 秒</td></tr>
+<tr><th>输出时域（长）</th><td>16 帧历史 → 61 帧输出，10 Hz，6.0 秒</td></tr>
+<tr><th>分辨率</th><td>256 × 448（RGB 与输出一致）</td></tr>
+<tr><th>潜码</th><td>48 通道、16 × 28 网格；短时域 3 帧（1 个切点 + 2 个未来），长时域 16 帧</td></tr>
+<tr><th>条件包</th><td>1172 通道 = 射线 720 + UVE 384 + 掩码 1 + 可见性 1 + 辅助坐标 2 + 细节 64</td></tr>
+<tr><th>轨迹</th><td><code>pan_left</code> / <code>pan_right</code> / <code>orbit_left</code> / <code>orbit_right</code></td></tr>
+<tr><th>模式</th><td><code>fast</code>（干净上下文）· <code>fine</code>（+速度修正）· <code>dense</code>（仅长时域）</td></tr>
+<tr><th>采样</th><td>chunk=2、2 步、错峰 1、CFG=1.0、timestep_shift 2.667、干净上下文写 KV</td></tr>
+<tr><th>前向次数</th><td>短 5 次（2 块：3 轮更新 + 2 次 commit）· 长 17 次（8 块：9 轮 + 8 次）</td></tr>
+<tr><th>解码</th><td>Wan 2.2 VAE 流式逐潜帧；短 3 次调用 · 长 8 次</td></tr>
+<tr><th>编译</th><td>解码器 + 采样器都开（<code>V2_COMPILE=1</code>、<code>V2_COMPILE_SAMPLER=1</code>）</td></tr>
+<tr><th>实测（线上）</th><td>短 0.83–0.87 秒 · 长 6.12 秒</td></tr>
+</tbody>
+</table>
+
+<h2 id="topology">服务拓扑与启动</h2>
+
+<p>两个进程共享同一个 <code>--root</code>。宿主机只负责切图、编码视频和 HTTP；GPU 只在容器里。宿主机不导入 torch，服务本身也就能在没装 CUDA 的进程里跑。</p>
+
+<table>
+<thead><tr><th>部件</th><th>位置</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>HTTP 服务</td><td>宿主机 <code>python3 -B -m V2.atlas_views.online serve</code></td><td>只监听 <code>127.0.0.1:8782</code>；页面、任务状态、逐帧 PNG、MP4、ffmpeg 编码都在这边</td></tr>
+<tr><td>GPU worker</td><td>容器 <code>fsd-v2-views-20261209</code></td><td><code>online worker</code> 子命令；加载 <code>Engine</code>，逐条处理 <code>jobs/*/request.json</code></td></tr>
+<tr><td>共享目录</td><td><code>runs/v2-atlas-views-20261209/live</code></td><td><code>jobs/</code> 与 <code>sources/</code>；容器内路径 <code>/work/runs/…/live</code></td></tr>
+<tr><td>心跳</td><td><code>heartbeat.json</code></td><td>每 2 秒写一次；超过 15 秒视为 <code>offline</code></td></tr>
+<tr><td>单实例锁</td><td><code>worker.lock</code></td><td><code>flock</code> 排他；第二个 worker 起不来</td></tr>
+</tbody>
+</table>
+
+<pre><code># 宿主机
+nohup python3 -B -m V2.atlas_views.online serve \
+  --root runs/v2-atlas-views-20261209/live --port 8782
+
+# GPU worker（容器，--rm，仓库只读挂载，实验目录可写）
+JOB=fsd-v2-views-20261209 bash V2/atlas_views/run.sh online worker \
+  --root runs/v2-atlas-views-20261209/live</code></pre>
+
+<h2 id="timing">时域与输入</h2>
+
+<p>同一套代码、同一份权重，只换时域长度。短时域是 V1 训练与交付时用的口径，长时域是 V2 原来的在线口径。</p>
+
+<table>
+<thead><tr><th></th><th class="num">短</th><th class="num">长</th></tr></thead>
+<tbody>
+<tr><td>历史帧</td><td class="num">4</td><td class="num">16</td></tr>
+<tr><td>输出帧</td><td class="num">9</td><td class="num">61</td></tr>
+<tr><td>时长</td><td class="num">0.8 s</td><td class="num">6.0 s</td></tr>
+<tr><td>潜码帧</td><td class="num">3</td><td class="num">16</td></tr>
+<tr><td>采样块</td><td class="num">2</td><td class="num">8</td></tr>
+<tr><td>前向</td><td class="num">5</td><td class="num">17</td></tr>
+<tr><td>解码调用</td><td class="num">3</td><td class="num">8</td></tr>
+<tr><td>DepthPro 编码</td><td class="num">4 次</td><td class="num">16 次</td></tr>
+</tbody>
+</table>
+
+<p>短时域的 9 个位置取 121 步时间轴的 0, 15, …, 120，终点位姿与长时域一致；噪声复用同一随机种子序列的前三个潜帧，所以两个时域对应时刻的噪声完全相同。</p>
+
+<p>来源分三类：</p>
+<ul>
+<li><strong>数据集片段</strong>：<code>day</code>、<code>night</code> 与 23 个 comma2k19 片段，各 16 帧历史（含 CAN 速度）。</li>
+<li><strong>nuScenes 样图</strong>：单帧，<code>times=[0]</code>，无速度。</li>
+<li><strong>上传图片</strong>：单帧，按 448×256 居中裁切，无速度。</li>
+</ul>
+
+<div class="note">
+<p>单帧来源在短时域下要 4 帧历史，实际只有 1 帧。现在的规则是「有多少用多少」，<code>result.json</code> 的 <code>history</code> 记真正用了几帧，细节条件走 <code>cutoff_only</code>（不做历史平移积分）。</p>
+</div>
+
+<h2 id="model">模型与权重</h2>
+
+<table>
+<thead><tr><th>组件</th><th>配置</th><th>权重</th></tr></thead>
+<tbody>
+<tr><td>MiniWorld 主干</td><td>0.5B，28 层、1152 维、16 头；位置表 32 帧；<strong>冻结</strong></td><td>miniworld 基线</td></tr>
+<tr><td>Vision 条件</td><td>DepthPro2 流式编码，<code>window=4</code>，每 4 帧 reset；UVE 条件器 384 通道</td><td><code>v2-motion-opt-20261208</code> 的 adapter</td></tr>
+<tr><td>起点潜码</td><td>seed mapper + refiner，输入切点帧的 early/late 特征</td><td><code>readout</code> 打包的 mapper / ridge / checkpoint</td></tr>
+<tr><td>转头姿态</td><td>pose encoder + pan residual + ReaderPose</td><td><code>v2-pan-pilot-20261209/training/step-200.pt</code></td></tr>
+<tr><td>细节与相位</td><td>P0 的 Detail / PhaseReader，输出 64 通道细节条件</td><td><code>v2-pan-lamp-yaw-20261209/training/joint/epoch-1.pt</code></td></tr>
+<tr><td>解码器</td><td>Wan 2.2 VAE，逐潜帧因果流式解码，<code>channels_last_3d</code></td><td>固定的 VAE 检查点</td></tr>
+</tbody>
+</table>
+
+<p>权重在加载时逐个核对 sha256（<code>result.json</code> 里的 <code>checkpoints</code>），任何一个变了就拒绝启动。加载后的 <code>provenance</code> 记录环境、权重哈希、加载秒数、编译开关与解码暖机秒数。</p>
+
+<h2 id="sampler">采样与解码</h2>
+
+<h3>采样</h3>
+
+<table>
+<tbody>
+<tr><th>chunk</th><td>2 个潜帧一块</td></tr>
+<tr><th>steps</th><td>2</td></tr>
+<tr><th>错峰</th><td>1（delay=1）</td></tr>
+<tr><th>CFG</th><td>1.0（关闭，一次前向）</td></tr>
+<tr><th>timestep_shift</th><td>2.667</td></tr>
+<tr><th>干净上下文</th><td>是：t=0 的块以干净潜码写入 KV，后续块读缓存</td></tr>
+<tr><th>速度修正</th><td>仅 <code>fine</code> 模式</td></tr>
+</tbody>
+</table>
+
+<p>块数由潜码帧数决定，前向次数是「每块一次 commit + 若干轮更新」推出来的：8 块 → 17 次，2 块 → 5 次。<code>result.json</code> 的 <code>trace</code> 记录每块的 commit 与每轮的窗口，<code>inactive_nonzero_t</code> 必须为 0。</p>
+
+<h3>解码</h3>
+
+<p>Wan 2.2 VAE 的 <code>decode_stream_step</code> 一次解一个潜帧，整段只 <code>begin</code> 一次，保持因果卷积的跨帧状态。<code>decode_calls</code> 只是把帧分组（8 / 4 / 2 / 1），不改逐帧语义；短时域 3 个潜帧实际只调用 3 次。卷积保持 <code>channels_last_3d</code>，省掉 cuDNN 的 NHWC 往返（实测约占解码的 0.55 秒）。</p>
+
+<h2 id="compile">编译与缓存</h2>
+
+<p>两处 <code>torch.compile</code>，都是 <code>dynamic=True</code>，默认开启：</p>
+
+<table>
+<thead><tr><th>目标</th><th>收益（实测）</th><th>质量门槛</th></tr></thead>
+<tbody>
+<tr><td><code>vae.model.decode_stream_step</code></td><td>4.63 → 2.72 秒（1.70×）</td><td>SSIM −0.00086、PSNR −0.006 dB</td></tr>
+<tr><td><code>net.forward_with_cache</code></td><td>3.11 → 2.09 秒（1.49×）</td><td>SSIM +0.00158、PSNR +0.021 dB，23 窗中 19 窗更好</td></tr>
+</tbody>
+</table>
+
+<p>dynamo 设置：<code>force_parameter_static_shapes=False</code>、<code>cache_size_limit=64</code>、<code>recompile_limit=64</code>、<code>specialize_int=False</code>。最后一项是关键：<code>current_position_offset</code> 是 Python 整数，默认按值特化会让每个缓存长度都重建一张图（首轮 386 秒）；关掉之后首轮降到约 97 秒，稳态不变。</p>
+
+<p>暖机的必要条件，少一条就会在第一个任务里重编：<strong>dtype</strong>（float32 潜码）、<strong>bf16 autocast</strong>、<strong><code>torch.no_grad()</code></strong>、<strong>在所有编译动作之后</strong>（编译采样器会让解码的图失效），并且解码要<strong>连跑两遍以上</strong>才稳定命中。现在的做法是循环暖机直到某一遍低于 10 秒，实测 57.4 / 30.2 / 2.9 秒；没达标就打 <code>WARNING decoder warm miss</code>。</p>
+
+<table>
+<tbody>
+<tr><th>编译缓存</th><td><code>runs/v2-atlas-views-20261209/torch-cache</code>（含 <code>triton/</code>），约 831 MB</td></tr>
+<tr><th>冷启动</th><td>634.5 秒（缓存为空、两边都编译）</td></tr>
+<tr><th>缓存命中后的加载</th><td>实测 380.6 → 225.3 → 174.2 → 187.7 → 314.0 秒，本轮最近一次 194.3 秒</td></tr>
+</tbody>
+</table>
+
+<div class="warn">
+<p><strong>新的历史帧数形状会重建一次图。</strong> 4 帧历史那一次是 43.3 秒（其中 41.3 秒在采样器的 5 次前向），1 帧历史那一次是 45.7 秒。之后同一形状都回到 1 秒内。这不是每次都有的成本。</p>
+</div>
+
+<h2 id="measured">实测时延</h2>
+
+<p>8782 线上，worker 已加载、编译缓存命中：</p>
+
+<table>
+<thead><tr><th>用例</th><th class="num">历史帧</th><th class="num">输出帧</th><th class="num">inference_s</th></tr></thead>
+<tbody>
+<tr><td><code>day</code> / pan_left / fast / seed 17 · 短</td><td class="num">4</td><td class="num">9</td><td class="num">0.842</td></tr>
+<tr><td><code>nuscenes</code> / pan_right / fast / seed 7 · 短</td><td class="num">1</td><td class="num">9</td><td class="num">0.829</td></tr>
+<tr><td>上传图片 / pan_left / fast / seed 3 · 短</td><td class="num">1</td><td class="num">9</td><td class="num">0.870</td></tr>
+<tr><td><code>day</code> / pan_left / fast / seed 17 · 长（对照）</td><td class="num">16</td><td class="num">61</td><td class="num">6.123</td></tr>
+</tbody>
+</table>
+
+<p>0.842 秒那一次的阶段拆分：</p>
+
+<table>
+<thead><tr><th>阶段</th><th class="num">秒</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>DepthPro 编码</td><td class="num">0.049</td><td>4 次</td></tr>
+<tr><td>条件准备</td><td class="num">0.011</td><td>射线、可见性、细节</td></tr>
+<tr><td>采样</td><td class="num">0.275</td><td>5 次前向</td></tr>
+<tr><td>Wan 解码</td><td class="num">0.436</td><td>3 次调用</td></tr>
+<tr><td>选帧与保存</td><td class="num">0.052</td><td>写 <code>rgb.npy</code> 等</td></tr>
+<tr><td><strong>计算合计</strong></td><td class="num"><strong>0.776</strong></td><td>不含任务排队与视频编码</td></tr>
+<tr><td><strong>端到端</strong></td><td class="num"><strong>0.828</strong></td><td><code>inference_s</code> 为 0.842</td></tr>
+</tbody>
+</table>
+
+<p>实验容器里的配对测量（同一批窗口、同为 3 次中位数）：长时域 5.54 秒、短时域 0.83 秒，首帧逐像素一致（最大通道差 0）。线上与容器一致。</p>
+
+<h2 id="api">接口与约束</h2>
+
+<table>
+<thead><tr><th>端点</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><code>GET /</code></td><td>页面（每次从磁盘读 <code>online.html</code>，改完刷新即可生效）</td></tr>
+<tr><td><code>GET /api/catalog</code></td><td>来源列表、最近 15 条任务、worker 状态</td></tr>
+<tr><td><code>POST /api/jobs</code></td><td>提交任务（仅本机 Origin、JSON）</td></tr>
+<tr><td><code>GET /api/jobs/&lt;id&gt;</code></td><td>任务状态与每路进度</td></tr>
+<tr><td><code>GET /api/jobs/&lt;id&gt;/&lt;i&gt;/video.mp4</code></td><td>MP4（支持 Range）</td></tr>
+<tr><td><code>GET /api/jobs/&lt;id&gt;/&lt;i&gt;/frames/&lt;n&gt;.png</code></td><td>无损逐帧图；上限按 <code>published.json</code> 的实际帧数</td></tr>
+<tr><td><code>GET /api/sources/&lt;key&gt;.png</code></td><td>输入预览</td></tr>
+</tbody>
+</table>
+
+<pre><code>POST /api/jobs
+{"sources":["day"],"trajectory":"pan_left","mode":"fast","seed":17,"horizon":"short"}
+
+# horizon 缺省为 long
+# 短时域不接受 forwards / decode_calls（服务端直接拒绝）
+# 长时域可选：forwards 1–16（整段采样），decode_calls 1 / 2 / 4 / 8</code></pre>
+
+<table>
+<tbody>
+<tr><th>来源数量</th><td>1–4 个不同的键；多路按顺序逐路生成</td></tr>
+<tr><th>队列上限</th><td>6 条未完成；超出返回 400</td></tr>
+<tr><th>磁盘余量</th><td>低于 2 GiB 拒绝</td></tr>
+<tr><th>上传图</th><td>PNG / JPEG，≤ 16 MiB、≤ 1600 万像素</td></tr>
+<tr><th>请求体</th><td>≤ 8 KiB</td></tr>
+<tr><th>任务目录</th><td><code>rgb.npy</code>、<code>poses.npy</code>、<code>K.npy</code>、<code>result.json</code>、<code>generated.json</code>、<code>published.json</code>、<code>prediction.mp4</code>；失败写 <code>error.json</code></td></tr>
+<tr><th>失败格式</th><td><code>异常类型 · 描述</code></td></tr>
+</tbody>
+</table>
+
+<h2 id="fixes">本轮改动</h2>
+
+<table>
+<thead><tr><th>问题</th><th>表现</th><th>改法</th></tr></thead>
+<tbody>
+<tr><td>输出帧数写死 61</td><td>短时域任务推理成功，却报 <code>模型没有返回 61 张 RGB 数组</code></td><td><code>frames_of(request)</code>：校验、编码的 <code>frames</code> 字段、逐帧端点都按任务帧数走</td></tr>
+<tr><td>单帧来源被拒</td><td><code>ValueError · 4</code>（只有 1 帧历史，短时域要求 4 帧）</td><td>按现有帧数取历史，<code>result.json</code> 记录实际值</td></tr>
+<tr><td>错误消息只剩数字</td><td>看到 <code>4</code> 无法定位</td><td>三处 <code>raise ValueError</code> 改成带上下文的句子</td></tr>
+<tr><td>页面假定 61 帧</td><td>回放 <code>%61</code>、时间轴上限 60、取帧越过末帧</td><td>统一由 <code>published.json</code> 的 <code>frames</code> 驱动</td></tr>
+</tbody>
+</table>
+
+<h2 id="limits">限制</h2>
+
+<div class="warn">
+<p><strong>短时域只测了延时，没有质量结论。</strong> 没有对实拍做 SSIM / PSNR / LPIPS，没有跑 23 个开发窗口的门槛。权重不是在这个时域上训练的，条件包里的细节分支、可见性掩码与位姿射线换了时域后只是能跑通。</p>
+</div>
+
+<ul>
+<li>每种新的历史帧数形状，第一次运行要几十秒建图；这是编译成本，不是稳态。</li>
+<li><code>dense</code> 121 帧路径只覆盖长时域，短时域会拒绝。</li>
+<li>单帧来源（nuScenes 样图、上传图片）没有 CAN 速度，细节条件按 <code>cutoff_only</code> 处理，不做历史平移积分。</li>
+<li>worker 一次只处理一条任务，多路来源串行，按 0.9 秒/路累加。</li>
+<li>页面播放的是模型生成的画面，不能用作驾驶依据。</li>
+</ul>
+
+<h2 id="files">复现与文件</h2>
+
+<pre><code># 服务
+nohup python3 -B -m V2.atlas_views.online serve \
+  --root runs/v2-atlas-views-20261209/live --port 8782
+
+# worker
+JOB=fsd-v2-views-20261209 bash V2/atlas_views/run.sh online worker \
+  --root runs/v2-atlas-views-20261209/live
+
+# 短时域与长时域的配对测量（容器内，自带编译缓存目录）
+V2_COMPILE=1 V2_COMPILE_SAMPLER=1 bash runs/v2-short-horizon-20261211/run.sh latency</code></pre>
+
+<table>
+<thead><tr><th>文件</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>V2/atlas_views/runtime.py</code></td><td>引擎：加载、编码、条件、采样、解码、历史帧数</td></tr>
+<tr><td><code>V2/atlas_views/schedule.py</code></td><td>流式采样调度与噪声</td></tr>
+<tr><td><code>V2/atlas_views/geometry.py</code></td><td>9 / 61 / 121 帧的位姿路径与选帧</td></tr>
+<tr><td><code>V2/atlas_views/detail.py</code></td><td>细节条件（历史 1 / 4 / 16 帧）</td></tr>
+<tr><td><code>V2/atlas_views/inputs.py</code></td><td>来源读取与图像裁切</td></tr>
+<tr><td><code>V2/atlas_views/online.py</code> · <code>online.html</code></td><td>服务、任务目录、页面</td></tr>
+<tr><td><code>V2/atlas_views/run.sh</code></td><td>容器入口、挂载与编译缓存目录</td></tr>
+<tr><td><code>runs/v2-latency-20261211/</code></td><td>编译收益、暖机的坑、端到端时延</td></tr>
+<tr><td><code>runs/v2-short-horizon-20261211/</code></td><td>4 / 9 与 16 / 61 的配对测量、线上实测、改动清单</td></tr>
+<tr><td><code>docs/V1-V2-结构与时延对照.html</code></td><td>两代结构与「0.8 秒」口径</td></tr>
+</tbody>
+</table>
+
+<p class="footer">数值来自 <code>runs/v2-short-horizon-20261211/probe/latency.json</code> 与线上任务目录里的 <code>result.json</code>；编译收益来自 <code>runs/v2-latency-20261211/probe/</code>。设备与前缀见 <code>docs/DGX-SPARK.md</code>。</p>
+</main>
+</body>
+</html>

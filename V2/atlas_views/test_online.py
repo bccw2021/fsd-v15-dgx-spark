@@ -9,6 +9,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
@@ -33,16 +34,18 @@ def fixture(root):
 class TestEngine:
     def __init__(self):
         self.calls = []
-    def run(self, source, trajectory, mode, seed, out_dir, progress):
+    def run(self, source, trajectory, mode, seed, out_dir, progress, *,
+            history=None, frames=None, forwards=None, decode_calls=None):
         self.calls.append((source, trajectory, mode, seed))
-        n = 121 if mode == "dense" else 61
+        size = frames or 61
+        n = 121 if mode == "dense" else size
         progress(1, n)
-        movie = np.zeros((61, 64, 112, 3), dtype=np.uint8)
-        movie[..., 0] = np.arange(61)[:, None, None]
+        movie = np.zeros((size, 64, 112, 3), dtype=np.uint8)
+        movie[..., 0] = np.arange(size)[:, None, None]
         movie[..., 1] = 32 if source == "day" else 70
         np.save(out_dir / "rgb.npy", movie)
         progress(n, n)
-        return dict(seconds=dict(wan=0.001, sampler=0.003), history=1, internal=n, synthetic=True)
+        return dict(seconds=dict(wan=0.001, sampler=0.003), history=history or 1, internal=n, synthetic=True)
 
 
 def arguments(**kw):
@@ -73,6 +76,22 @@ class Protocol(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name) / 'live'
         fixture(self.root)
+        self.enterContext(patch.object(o, 'dataset_rows', return_value=[]))
+
+    def test_straight(self):
+        for ids in (['day','nuscenes'], ['nuscenes'], [list(o.catalog(self.root))[-1]]):
+            with self.assertRaisesRegex(ValueError, 'CAN'):
+                o.create_job(self.root, arguments(sources=ids,trajectory='straight'))
+        with self.assertRaises(ValueError):
+            o.create_job(self.root, arguments(sources=['day'],trajectory='straight',horizon='short'))
+        req=o.create_job(self.root, arguments(sources=['day','night'],trajectory='straight',
+                                              mode='fast',horizon='short'))
+        job=self.root/'jobs'/req['id']
+        o.execute(job,TestEngine())
+        o.publish_once(self.root)
+        for item in o.status(job)['items']:
+            self.assertEqual(item['published']['frames'],9)
+            self.assertEqual(item['result']['info']['history'],4)
 
     def test_source_scope(self):
         custom = self.root / 'sources/本地场景/道路.jpg'
@@ -134,7 +153,7 @@ class Protocol(unittest.TestCase):
 
     def test_failure(self):
         class Missing:
-            def run(self,*args):
+            def run(self,*args,**kwargs):
                 np.save(args[-2]/'rgb.npy', np.zeros((60,64,112,3),dtype=np.uint8))
         job = self.root / 'jobs' / o.create_job(self.root, arguments(sources=['day']))['id']
         import contextlib
@@ -146,6 +165,26 @@ class Protocol(unittest.TestCase):
 
 
 class Network(Protocol):
+    def test_file_entry(self):
+        """Double-clicking the HTML must navigate before any API requests."""
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(headless=True)
+            page = browser.new_page()
+            calls = []
+            page.on('request', lambda r: calls.append(r.url))
+            # Intercept the navigation. Do not depend on a live GPU or production port.
+            page.route('http://127.0.0.1:8782/**',
+                       lambda route: route.fulfill(content_type='text/html', body='OK'))
+            entry = Path(o.__file__).with_suffix('.html').resolve().as_uri()
+            job = '1797092812903178318-959e043ee6'
+            for query, expected in [('', ''), ('?job='+job+'&extra=1','?job='+job),
+                                    ('?job=invalid','')]:
+                page.goto(entry+query, wait_until='commit')
+                page.wait_for_url('http://127.0.0.1:8782/'+expected, timeout=5000)
+            self.assertFalse(any(url.startswith('file:') and '/api/' in url for url in calls))
+            browser.close()
+
     def test_loopback(self):
         with server(self.root) as url:
             with request(url+'/api/catalog') as resp:
@@ -222,5 +261,5 @@ if __name__=="__main__":
     tests=unittest.TestSuite()
     tests.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(Protocol))
     if '--browser' in sys.argv:
-        tests.addTests(Network(k) for k in ('test_loopback','test_ui'))
+        tests.addTests(Network(k) for k in ('test_file_entry','test_loopback','test_ui'))
     sys.exit(not unittest.TextTestRunner(verbosity=2).run(tests).wasSuccessful())

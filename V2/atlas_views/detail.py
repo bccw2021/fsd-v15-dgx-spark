@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-UNITS_PER_METRE = .01
+from .geometry import UNITS_PER_METRE
 GH, GW = 16, 28
 PATCHES = GH * GW
 SUB = 4  # z-buffer: 4 x 4 samples per token
@@ -165,15 +165,15 @@ def _read(reader, detail, phase, h, progress, yaw_sign):
 
 @torch.no_grad()
 def detail_condition(reader, detail, phase, early, late, depths, times, poses, K, speeds=None):
-    """Produce [1,1+(T-1)/4,64,16,28] in source order for 61 or 121 views."""
+    """Produce [1,1+(T-1)/4,64,16,28] in source order for 9, 61 or 121 views."""
     times, poses, K = (np.asarray(x, np.float64) for x in (times, poses, K))
     n, total = len(times), len(poses)
-    if (n not in (1, 16) or times.shape != (n,) or not np.all(np.diff(times) > 0)
+    if (n not in (1, 4, 16) or times.shape != (n,) or not np.all(np.diff(times) > 0)
             or not np.isfinite(times).all() or depths.ndim != 3 or len(depths) != n
             or early.shape != (n, 384, GH, GW) or early.shape != late.shape
             or early.device != late.device or depths.device != early.device):
         raise ValueError("Invalid observed history")
-    if (total not in (61, 121) or poses.shape != (total, 4, 4)
+    if (total not in (9, 61, 121) or poses.shape != (total, 4, 4)
             or not np.isfinite(poses).all() or not np.allclose(poses[0], np.eye(4), atol=1e-5)
             or K.shape != (3, 3) or not np.isfinite(K).all() or min(K[0, 0], K[1, 1]) <= 0):
         raise ValueError("Expected an anchored camera path and pixel intrinsics")

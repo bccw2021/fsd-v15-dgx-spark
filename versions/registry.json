@@ -2,17 +2,210 @@
   "schema": 1,
   "note": "版本注册表。规则见仓库根目录 VERSIONS.md，校验用 python3 -B scripts/check_versions.py。新增版本、文档或实验目录后必须在这里登记，否则校验失败。",
   "versions": {
+    "v3": {
+      "title": "V3 · 冻结驾驶与 FlashRender 单前视回放",
+      "status": "离线对照",
+      "entry": "V3/README.md",
+      "paths": {
+        "code": [
+          "V3",
+          "V3/vendor"
+        ],
+        "training": [
+          "V3/train.py",
+          "V3/can.py",
+          "V3/turn/train.py",
+          "V3/memory/train.py",
+          "V3/memory/gate.py",
+          "V3/visibility/track_head.py"
+        ],
+        "docs": [
+          "V3/README.md",
+          "V3/PLAN.md",
+          "V3/DATA.md",
+          "V3/revision/README.md",
+          "V3/revision/PLAN.md",
+          "V3/turn/README.md",
+          "V3/turn/PLAN.md",
+          "V3/turn/FIT.md",
+          "V3/turn/SUPPLEMENT.md",
+          "V3/memory/README.md",
+          "V3/memory/PLAN.md",
+          "V3/memory/READOUT.md",
+          "V3/visibility/PLAN.md",
+          "V3/visibility/CONTROLS.md",
+          "V3/visibility/README.md",
+          "V3/continuity/PLAN.md",
+          "V3/continuity/README.md",
+          "V3/late/PLAN.md",
+          "V3/late/README.md"
+        ],
+        "weights": [
+          "V3/weights.json",
+          "weights/FlashRender",
+          "runs/v3-flashrender-20261213/causal/adapter.pt",
+          "runs/v3-control-20261213/stage2.json",
+          "runs/v3-turn-20261213/fit/adapter.pt",
+          "runs/v3-turn-20261213/fit/portable.pt",
+          "runs/v3-memory-20261213/fit/adapter.pt",
+          "runs/v3-memory-20261213/readout/gate.pt",
+          "runs/v3-visibility-20261214/trackfit/track.pt"
+        ],
+        "data": [
+          "runs/v2-camera-wide-20261213/wide",
+          "runs/v2-camera-landmarks-20261213/shots",
+          "runs/v3-memory-20261213/data",
+          "runs/v3-memory-20261213/history"
+        ],
+        "evidence": [
+          "runs/v3-flashrender-20261213/data_audit.json",
+          "runs/v3-flashrender-20261213/causal/summary.json",
+          "runs/v3-flashrender-20261213/replay/model.json",
+          "runs/v3-flashrender-20261213/replay/scores.json",
+          "runs/v3-flashrender-20261213/replay/verification.json",
+          "runs/v3-flashrender-20261213/replay/native.json",
+          "runs/v3-flashrender-20261213/replay/viewer.html",
+          "runs/v3-flashrender-20261213/replay/report.html",
+          "runs/v3-flashrender-20261213/replay/comparison.mp4",
+          "runs/v3-control-20261213/report.html",
+          "runs/v3-control-20261213/diagnostics.html",
+          "runs/v3-control-20261213/padding.json",
+          "runs/v3-control-20261213/second-loaded.json",
+          "runs/v3-control-20261213/paired-aligned-memory-fast-basefast-meanflow.json",
+          "runs/v3-control-20261213/comparison.mp4",
+          "runs/v3-control-20261213/border.json",
+          "runs/v3-turn-20261213/report.html",
+          "runs/v3-turn-20261213/comparison.mp4",
+          "runs/v3-turn-20261213/fit/summary.json",
+          "runs/v3-turn-20261213/sensor/metrics.json",
+          "runs/v3-turn-20261213/tuned/metrics.json",
+          "runs/v3-turn-20261213/verification.json",
+          "runs/v3-turn-20261213/summary.json",
+          "runs/v3-turn-20261213/fit/learning.svg",
+          "runs/v3-turn-20261213/fit/conversion.json",
+          "runs/v3-turn-20261213/vertical/index.json",
+          "runs/v3-memory-20261213/data/audit.json",
+          "runs/v3-memory-20261213/history/audit.json",
+          "runs/v3-memory-20261213/long/metrics.json",
+          "runs/v3-memory-20261213/track/metrics.json",
+          "runs/v3-memory-20261213/fit/summary.json",
+          "runs/v3-memory-20261213/readout/summary.json",
+          "runs/v3-memory-20261213/vehicles/train.json",
+          "runs/v3-memory-20261213/report.html",
+          "runs/v3-memory-20261213/comparison.mp4",
+          "runs/v3-memory-20261213/fit/curves.svg",
+          "runs/v3-memory-20261213/diagnostics/case.png",
+          "runs/v3-memory-20261213/diagnostics/case.json",
+          "runs/v3-memory-20261213/diagnostics/codec.json",
+          "runs/v3-memory-20261213/summary.json",
+          "runs/v3-memory-20261213/focus/metrics.json",
+          "runs/v3-memory-20261213/guard/metrics.json",
+          "runs/v3-memory-20261213/vehicles/guard-scores.json",
+          "runs/v3-memory-20261213/tests.log",
+          "runs/v3-visibility-20261214/bound/metrics.json",
+          "runs/v3-visibility-20261214/trackfit/summary.json",
+          "runs/v3-visibility-20261214/trackfit/calibration.json",
+          "runs/v3-visibility-20261214/layer-tests.log",
+          "runs/v3-visibility-20261214/primary.json",
+          "runs/v3-visibility-20261214/curves.svg",
+          "runs/v3-visibility-20261214/object/metrics.json",
+          "runs/v3-visibility-20261214/object/viewer/index.html",
+          "runs/v3-visibility-20261214/object/viewer/curve-01.png",
+          "runs/v3-visibility-20261214/object/viewer/comparison.mp4",
+          "runs/v3-visibility-20261214/layers/metrics.json",
+          "runs/v3-visibility-20261214/layers/viewer/index.html",
+          "runs/v3-visibility-20261214/object-test.log",
+          "runs/v3-visibility-20261214/layers-test.log",
+          "runs/v3-visibility-20261214/trackfit/route_check.json",
+          "runs/v3-visibility-20261214/summary.json",
+          "runs/v3-visibility-20261214/trackfit/tracks.json",
+          "runs/v3-visibility-20261214/launch.log",
+          "runs/v3-visibility-20261214/launch-end.log",
+          "runs/v3-visibility-20261214/control.log",
+          "runs/v3-continuity-20261214/README.md",
+          "runs/v3-continuity-20261214/comparison.json",
+          "runs/v3-continuity-20261214/ids/manifest.json",
+          "runs/v3-continuity-20261214/identity/protocol.json",
+          "runs/v3-continuity-20261214/probe.json",
+          "runs/v3-continuity-20261214/rotate/metrics.json",
+          "runs/v3-continuity-20261214/balance/metrics.json",
+          "runs/v3-continuity-20261214/blend/metrics.json",
+          "runs/v3-continuity-20261214/drift/metrics.json",
+          "runs/v3-continuity-20261214/stable/metrics.json",
+          "runs/v3-continuity-20261214/stable/curves.svg",
+          "runs/v3-continuity-20261214/stable/viewer/index.html",
+          "runs/v3-continuity-20261214/stable/viewer/comparison.mp4",
+          "runs/v3-continuity-20261214/stable/viewer/curve-01.png",
+          "runs/v3-continuity-20261214/vehicles/stable-scores.json",
+          "runs/v3-continuity-20261214/identity/stable.json",
+          "runs/v3-continuity-20261214/stable-audit.log",
+          "runs/v3-continuity-20261214/host-tests.log",
+          "runs/v3-continuity-20261214/geometry-tests.log",
+          "runs/v3-continuity-20261214/pixels.log",
+          "runs/v3-continuity-20261214/recovered.log",
+          "runs/v3-continuity-20261214/stable/viewer/early-late.png",
+          "runs/v3-continuity-20261214/recompute.log",
+          "runs/v3-continuity-20261214/right-pairs.json",
+          "runs/v3-late-20261214/README.md",
+          "runs/v3-late-20261214/smooth/metrics.json",
+          "runs/v3-late-20261214/smooth/verdict.json",
+          "runs/v3-late-20261214/smooth/audit.json",
+          "runs/v3-late-20261214/smooth/viewer/index.html",
+          "runs/v3-late-20261214/smooth/viewer/comparison.mp4",
+          "runs/v3-late-20261214/smooth/viewer/curve-07.png",
+          "runs/v3-late-20261214/smooth/comparison.png",
+          "runs/v3-late-20261214/vehicles/smooth-scores.json",
+          "runs/v3-late-20261214/identity/smooth.json",
+          "runs/v3-late-20261214/support/verdict.json",
+          "runs/v3-late-20261214/generated.log",
+          "runs/v3-late-20261214/scoring-test.log",
+          "runs/v3-late-20261214/motion-test.log",
+          "runs/v3-late-20261214/smooth-verify.log",
+          "runs/v3-late-20261214/smooth-page.log"
+        ],
+        "runs": [
+          "runs/v3-flashrender-20261213",
+          "runs/v3-control-20261213",
+          "runs/v3-turn-20261213",
+          "runs/v3-memory-20261213",
+          "runs/v3-visibility-20261214",
+          "runs/v3-continuity-20261214",
+          "runs/v3-late-20261214",
+          "runs/v3-occlusion-20261214"
+        ]
+      },
+      "verify": "python3 -B V3/fetch.py --check",
+      "reproduce": "bash V3/run.sh V3.replay --tag rerun-v3 --controls"
+    },
     "v1": {
       "title": "V1 · 单前视生成 8 个未来帧并给出 3 条候选轨迹",
       "status": "已封存，可复算",
       "entry": "V1/index.html",
       "paths": {
-        "code": ["V1/code", "V1/configs", "V1/licenses"],
-        "training": ["V1/training"],
-        "weights": ["V1/weights"],
-        "data": ["V1/data"],
-        "docs": ["V1/README.md", "V1/docs"],
-        "evidence": ["V1/evaluation", "V1/manifests", "V1/figures", "V1/SHA256SUMS"],
+        "code": [
+          "V1/code",
+          "V1/configs",
+          "V1/licenses"
+        ],
+        "training": [
+          "V1/training"
+        ],
+        "weights": [
+          "V1/weights"
+        ],
+        "data": [
+          "V1/data"
+        ],
+        "docs": [
+          "V1/README.md",
+          "V1/docs"
+        ],
+        "evidence": [
+          "V1/evaluation",
+          "V1/manifests",
+          "V1/figures",
+          "V1/SHA256SUMS"
+        ],
         "runs": [
           "runs/v1-archive-check-20261208",
           "runs/acceptance-20261201",
@@ -39,8 +232,14 @@
       "status": "已封存；被 V2 的在线生成链路取代",
       "entry": "docs/miniworld-online-verification.md",
       "paths": {
-        "code": ["scripts/miniworld_conditioned.py", "scripts/miniworld_runtime.py"],
-        "weights": ["weights/miniworld", "weights/dinov3-vitl16"],
+        "code": [
+          "scripts/miniworld_conditioned.py",
+          "scripts/miniworld_runtime.py"
+        ],
+        "weights": [
+          "weights/miniworld",
+          "weights/dinov3-vitl16"
+        ],
         "docs": [
           "docs/miniworld-single-camera.md",
           "docs/miniworld-expanded-experiment.md",
@@ -78,18 +277,34 @@
           "V2/atlas_factor",
           "V2/atlas_memory"
         ],
-        "training": ["V2/training"],
-        "weights": ["weights/miniworld", "weights/dinov3-vitl16", "weights/navdp", "Depth Pro 2/models"],
-        "data": ["data", "samples"],
+        "training": [
+          "V2/training"
+        ],
+        "weights": [
+          "weights/miniworld",
+          "weights/dinov3-vitl16",
+          "weights/navdp",
+          "Depth Pro 2/models"
+        ],
+        "data": [
+          "data",
+          "samples"
+        ],
         "docs": [
           "V2/README.md",
           "V2/evaluation-plan.md",
           "V2/architecture.svg",
           "docs/V2-设计方案.md",
           "docs/V2-已验证的改进.md",
-          "docs/V2-网络结构详解.html"
+          "docs/V2-网络结构详解.html",
+          "docs/V1-V2-结构与时延对照.html",
+          "docs/V2-在线配置.html",
+          "docs/本轮工作记录.html"
         ],
-        "evidence": ["V2/SHA256SUMS", "V2/evidence.sha256"],
+        "evidence": [
+          "V2/SHA256SUMS",
+          "V2/evidence.sha256"
+        ],
         "runs": [
           "runs/v2-atlas-views-20261209",
           "runs/v2-atlas-fine-ablation",
@@ -130,7 +345,25 @@
           "runs/v2-two-latency-20261209",
           "runs/v2-vehicle-motion-20261208",
           "runs/v2-viewcheck-20261209",
-          "runs/v2-wan-live-20261209"
+          "runs/v2-wan-live-20261209",
+          "runs/v2-decode-precision",
+          "runs/v2-longhorizon-lora-20261211",
+          "runs/v2-latency-20261211",
+          "runs/v2-short-horizon-20261211",
+          "runs/v2-horizon-review-20261213",
+          "runs/v2-straight-live-20261213",
+          "runs/v2-reproduction-review-20261213",
+          "runs/v2-driver-rejoin-20261213",
+          "runs/v2-yaw-20261213",
+          "runs/v2-heading-20261213",
+          "runs/v2-joint-20261213",
+          "runs/v2-camera-rgb-20261213",
+          "runs/v2-camera-landmarks-20261213",
+          "runs/v2-camera-wide-20261213",
+          "runs/v2-camera-parallax-20261213",
+          "runs/v2-atlas-transfer-20261213",
+          "runs/v2-camera-h-20261213",
+          "runs/v2-camera-i-20261213"
         ]
       },
       "verify": "cd V2 && sha256sum -c SHA256SUMS",
@@ -141,113 +374,818 @@
       "status": "随仓库维护",
       "entry": "AGENTS.md",
       "paths": {
-        "code": ["scripts", "tests"],
-        "docs": ["AGENTS.md", "README.md", "docs/DGX-SPARK.md", "docs/资料来源.md", "docs/FSD-V15-技术架构图解.html", "docs/DepthPro2", "data/README.md"],
-        "data": ["data"],
-        "runs": ["runs/navdp-setup-20261202.log", "runs/navdp-setup-minimal-20261202.log"]
+        "code": [
+          "scripts",
+          "tests"
+        ],
+        "docs": [
+          "AGENTS.md",
+          "README.md",
+          "docs/DGX-SPARK.md",
+          "docs/资料来源.md",
+          "docs/FSD-V15-技术架构图解.html",
+          "docs/拆解FSD-v15-视频图文笔记.html",
+          "docs/fsd-v15-video-notes.html",
+          "docs/拆解 FSD v15.html",
+          "docs/DepthPro2",
+          "data/README.md"
+        ],
+        "data": [
+          "data"
+        ],
+        "runs": [
+          "runs/navdp-setup-20261202.log",
+          "runs/navdp-setup-minimal-20261202.log"
+        ]
       },
       "verify": "python3 -B -m pytest -q tests",
       "reproduce": "不适用；此处只放跨版本共用的出处、环境与接口说明"
     }
   },
   "documents": {
-    "docs/INDEX.md": {"versions": ["shared"], "kind": "文档地图"},
-    "docs/资料来源.md": {"versions": ["shared"], "kind": "出处核对"},
-    "docs/FSD-V15-技术架构图解.html": {"versions": ["shared"], "kind": "Tesla 设计图解"},
-    "docs/DGX-SPARK.md": {"versions": ["shared"], "kind": "机器与容器环境"},
-    "docs/Depth-Pro-2-多相机轨迹预测网络设计.html": {"versions": ["v1"], "kind": "网络设计"},
-    "docs/Depth-Pro-2-轨迹网络结构.svg": {"versions": ["v1"], "kind": "结构图"},
-    "docs/DepthPro2-UVE与MiniWorld结构详解.html": {"versions": ["miniworld"], "kind": "结构详解"},
-    "docs/NavDP-适配.md": {"versions": ["v1"], "kind": "上游适配"},
-    "docs/前视图与参考深度.png": {"versions": ["v1"], "kind": "插图"},
-    "docs/uve-dinov3-six-views.png": {"versions": ["v1"], "kind": "插图"},
-    "docs/miniworld-single-camera.md": {"versions": ["miniworld"], "kind": "接口与标定"},
-    "docs/miniworld-expanded-experiment.md": {"versions": ["miniworld"], "kind": "实验记录"},
-    "docs/miniworld-online-verification.md": {"versions": ["miniworld"], "kind": "在线核验"},
-    "docs/miniworld-sealed-test-cache-release.md": {"versions": ["miniworld"], "kind": "封存数据契约"},
-    "docs/V2-设计方案.md": {"versions": ["v2"], "kind": "方案"},
-    "docs/V2-已验证的改进.md": {"versions": ["v2"], "kind": "结果台账"},
-    "docs/V2-网络结构详解.html": {"versions": ["v2"], "kind": "网络说明"},
-    "docs/DepthPro2/文章.md": {"versions": ["shared"], "kind": "论文笔记"},
-    "docs/DepthPro2/Depth Pro 2 - 2611.26603.pdf": {"versions": ["shared"], "kind": "论文原件"},
-    "docs/DepthPro2/images/01.gif": {"versions": ["shared"], "kind": "论文插图"},
-    "docs/DepthPro2/images/02.jpg": {"versions": ["shared"], "kind": "论文插图"},
-    "docs/DepthPro2/images/03.png": {"versions": ["shared"], "kind": "论文插图"},
-    "docs/DepthPro2/images/04.png": {"versions": ["shared"], "kind": "论文插图"},
-    "docs/DepthPro2/images/05.png": {"versions": ["shared"], "kind": "论文插图"},
-    "docs/DepthPro2/images/06.png": {"versions": ["shared"], "kind": "论文插图"},
-    "docs/DepthPro2/images/07.png": {"versions": ["shared"], "kind": "论文插图"},
-    "docs/figures/miniworld-uve-block.png": {"versions": ["miniworld"], "kind": "结构图"},
-    "docs/figures/miniworld-uve-block.svg": {"versions": ["miniworld"], "kind": "结构图"},
-    "docs/figures/miniworld-uve-dataflow.png": {"versions": ["miniworld"], "kind": "结构图"},
-    "docs/figures/miniworld-uve-dataflow.svg": {"versions": ["miniworld"], "kind": "结构图"}
+    "V3/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "模型与复核"
+    },
+    "V3/PLAN.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "预定口径"
+    },
+    "V3/DATA.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "数据审计"
+    },
+    "docs/INDEX.md": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "文档地图"
+    },
+    "docs/资料来源.md": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "出处核对"
+    },
+    "docs/FSD-V15-技术架构图解.html": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "Tesla 设计图解"
+    },
+    "docs/DGX-SPARK.md": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "机器与容器环境"
+    },
+    "docs/Depth-Pro-2-多相机轨迹预测网络设计.html": {
+      "versions": [
+        "v1"
+      ],
+      "kind": "网络设计"
+    },
+    "docs/Depth-Pro-2-轨迹网络结构.svg": {
+      "versions": [
+        "v1"
+      ],
+      "kind": "结构图"
+    },
+    "docs/DepthPro2-UVE与MiniWorld结构详解.html": {
+      "versions": [
+        "miniworld"
+      ],
+      "kind": "结构详解"
+    },
+    "docs/NavDP-适配.md": {
+      "versions": [
+        "v1"
+      ],
+      "kind": "上游适配"
+    },
+    "docs/前视图与参考深度.png": {
+      "versions": [
+        "v1"
+      ],
+      "kind": "插图"
+    },
+    "docs/uve-dinov3-six-views.png": {
+      "versions": [
+        "v1"
+      ],
+      "kind": "插图"
+    },
+    "docs/miniworld-single-camera.md": {
+      "versions": [
+        "miniworld"
+      ],
+      "kind": "接口与标定"
+    },
+    "docs/miniworld-expanded-experiment.md": {
+      "versions": [
+        "miniworld"
+      ],
+      "kind": "实验记录"
+    },
+    "docs/miniworld-online-verification.md": {
+      "versions": [
+        "miniworld"
+      ],
+      "kind": "在线核验"
+    },
+    "docs/miniworld-sealed-test-cache-release.md": {
+      "versions": [
+        "miniworld"
+      ],
+      "kind": "封存数据契约"
+    },
+    "docs/V2-设计方案.md": {
+      "versions": [
+        "v2"
+      ],
+      "kind": "方案"
+    },
+    "docs/V2-已验证的改进.md": {
+      "versions": [
+        "v2"
+      ],
+      "kind": "结果台账"
+    },
+    "docs/V2-网络结构详解.html": {
+      "versions": [
+        "v2"
+      ],
+      "kind": "网络说明"
+    },
+    "docs/V1-V2-结构与时延对照.html": {
+      "versions": [
+        "v2"
+      ],
+      "kind": "两代结构与时延账目"
+    },
+    "docs/DepthPro2/文章.md": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "论文笔记"
+    },
+    "docs/DepthPro2/Depth Pro 2 - 2611.26603.pdf": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "论文原件"
+    },
+    "docs/DepthPro2/images/01.gif": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "论文插图"
+    },
+    "docs/DepthPro2/images/02.jpg": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "论文插图"
+    },
+    "docs/DepthPro2/images/03.png": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "论文插图"
+    },
+    "docs/DepthPro2/images/04.png": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "论文插图"
+    },
+    "docs/DepthPro2/images/05.png": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "论文插图"
+    },
+    "docs/DepthPro2/images/06.png": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "论文插图"
+    },
+    "docs/DepthPro2/images/07.png": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "论文插图"
+    },
+    "docs/figures/miniworld-uve-block.png": {
+      "versions": [
+        "miniworld"
+      ],
+      "kind": "结构图"
+    },
+    "docs/figures/miniworld-uve-block.svg": {
+      "versions": [
+        "miniworld"
+      ],
+      "kind": "结构图"
+    },
+    "docs/figures/miniworld-uve-dataflow.png": {
+      "versions": [
+        "miniworld"
+      ],
+      "kind": "结构图"
+    },
+    "docs/figures/miniworld-uve-dataflow.svg": {
+      "versions": [
+        "miniworld"
+      ],
+      "kind": "结构图"
+    },
+    "docs/V2-在线配置.html": {
+      "versions": [
+        "v2"
+      ],
+      "kind": "在线配置快照"
+    },
+    "docs/本轮工作记录.html": {
+      "versions": [
+        "v2"
+      ],
+      "kind": "时延优化与数据盘点"
+    },
+    "docs/拆解FSD-v15-视频图文笔记.html": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "第三方视频图文笔记"
+    },
+    "docs/fsd-v15-video-notes.html": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "第三方视频笔记"
+    },
+    "docs/拆解 FSD v15.html": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "第三方视频解读"
+    },
+    "V3/revision/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "相机对齐、权重与速度对照"
+    },
+    "V3/revision/PLAN.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "预定口径"
+    },
+    "V3/turn/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "宽图检索与相机微调"
+    },
+    "V3/turn/PLAN.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "转弯预定口径"
+    },
+    "V3/turn/FIT.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "训练口径"
+    },
+    "V3/turn/SUPPLEMENT.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "补充实验口径"
+    },
+    "V3/memory/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "三秒视觉记忆与车辆监督"
+    },
+    "V3/memory/PLAN.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "三秒记忆验收口径"
+    },
+    "V3/memory/READOUT.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "压缩特征补充验证口径"
+    },
+    "V3/visibility/PLAN.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "车辆记忆与几何支持验收口径"
+    },
+    "V3/visibility/CONTROLS.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "车辆保留分数与机制对照"
+    },
+    "V3/visibility/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "车辆记忆、跨层特征和留出验证"
+    },
+    "V3/continuity/PLAN.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "单前视连续跟踪与提速验收口径"
+    },
+    "V3/continuity/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "连续车辆跟踪、受限视差与分档推理回放"
+    },
+    "V3/late/PLAN.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "后四帧预测、遮挡与末帧召回验收口径"
+    },
+    "V3/late/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "后四帧车辆运动与遮挡恢复实测"
+    }
   },
   "experiments": {
-    "runs/acceptance-20261201": {"version": "v1", "group": "环境", "note": "DGX Spark 首轮复现记录"},
-    "runs/data-audit-20261201": {"version": "v1", "group": "数据", "note": "本地导航与驾驶缓存核查"},
-    "runs/comma-pilot-20261202": {"version": "v1", "group": "训练", "note": "首轮真实道路视频训练"},
-    "runs/comma-full-20261202": {"version": "v1", "group": "训练", "note": "comma2k19 全量训练任务"},
-    "runs/navdp-intern-full-20261202": {"version": "v1", "group": "训练", "note": "InternData-N1 / NavDP 全量"},
-    "runs/depthpro2-uve-20261203": {"version": "v1", "group": "编码器", "note": "Depth Pro 2 UVE 实验状态"},
-    "runs/prompt-review-20261203": {"version": "v1", "group": "审阅", "note": ""},
-    "runs/tensorboard-20261203": {"version": "v1", "group": "日志", "note": ""},
-    "runs/reality-view-20261203": {"version": "v1", "group": "图像扩散", "note": "图像扩散与 Reality View"},
-    "runs/reality-grid-20261204": {"version": "v1", "group": "图像扩散", "note": "8×8 与 14×14 冻结特征对照"},
-    "runs/online-replay-20261204": {"version": "v1", "group": "训练", "note": "本地回放的在线训练模拟"},
-    "runs/training-completion-20261204-1140": {"version": "v1", "group": "训练", "note": ""},
-    "runs/training-review-20261204-1050": {"version": "v1", "group": "训练", "note": ""},
-    "runs/training-review-20261204-1320": {"version": "v1", "group": "训练", "note": ""},
-    "runs/v1-archive-check-20261208": {"version": "v1", "group": "归档", "note": "V1 归档完整性核对"},
-
-    "runs/miniworld-single-20261207": {"version": "miniworld", "group": "单相机", "note": ""},
-    "runs/miniworld-expanded-20261207": {"version": "miniworld", "group": "规模", "note": "224 窗、1,000 步；test 未过质量门槛"},
-    "runs/miniworld-motion-20261207": {"version": "miniworld", "group": "运动", "note": ""},
-    "runs/miniworld-optimize-20261207": {"version": "miniworld", "group": "速度", "note": ""},
-    "runs/miniworld-online-20261208": {"version": "miniworld", "group": "在线", "note": ""},
-    "runs/miniworld-verified-online-20261208": {"version": "miniworld", "group": "在线", "note": ""},
-    "runs/miniworld-online-source-code-validation": {"version": "miniworld", "group": "在线", "note": "源码一致性核验"},
-
-    "runs/v2-blur-timing-20261208": {"version": "v2", "group": "画质", "note": ""},
-    "runs/v2-last-kv-20261208": {"version": "v2", "group": "调度", "note": "最后一块缓存是否需要提交"},
-    "runs/v2-latency-20261208": {"version": "v2", "group": "速度", "note": "逐模块计时"},
-    "runs/v2-live-20261208-1551": {"version": "v2", "group": "在线", "note": ""},
-    "runs/v2-motion-baseline-20261208": {"version": "v2", "group": "运动", "note": ""},
-    "runs/v2-motion-full-20261208": {"version": "v2", "group": "运动", "note": "第四版运动修正全量训练"},
-    "runs/v2-motion-full-live-20261208": {"version": "v2", "group": "运动", "note": "全量运动修正在线演示"},
-    "runs/v2-motion-interim-20261208-2020": {"version": "v2", "group": "运动", "note": "中期验证"},
-    "runs/v2-motion-opt-20261208": {"version": "v2", "group": "运动", "note": "单路前视优化实验"},
-    "runs/v2-primary-recheck-20261208": {"version": "v2", "group": "复核", "note": ""},
-    "runs/v2-rgb-opt-20261208": {"version": "v2", "group": "画质", "note": "前视画面的起点与推理速度"},
-    "runs/v2-shared-flow-20261208": {"version": "v2", "group": "光流", "note": ""},
-    "runs/v2-vehicle-motion-20261208": {"version": "v2", "group": "运动", "note": "车辆位移与画面"},
-    "runs/v2-denoise8-20261208": {"version": "v2", "group": "采样", "note": "每组 8 次去噪核验"},
-    "runs/v2-atlas-views-20261209": {"version": "v2", "group": "封存", "note": "61 帧 online 证据，code.sha256 绑定 25 个源文件"},
-    "runs/v2-atlas-fine-ablation": {"version": "v2", "group": "封存", "note": "补齐 cache_velocity 离线对照；0/4 通过"},
-    "runs/v2-atlas-factor-20261209": {"version": "v2", "group": "负结果", "note": "124,736 参数、24 步、0/4 通过，未部署"},
-    "runs/v2-atlas-memory-20261209": {"version": "v2", "group": "转头", "note": ""},
-    "runs/v2-atlas-review-20261209": {"version": "v2", "group": "审阅", "note": "Atlas 对 V2 转头的启发"},
-    "runs/v2-camera-diagnosis-20261209": {"version": "v2", "group": "相机", "note": ""},
-    "runs/v2-camera-live-20261209": {"version": "v2", "group": "相机", "note": "在线相机轨迹选择"},
-    "runs/v2-denoise2-20261209": {"version": "v2", "group": "采样", "note": "两次去噪能否预测 0.8 秒后"},
-    "runs/v2-denoise4-20261209": {"version": "v2", "group": "采样", "note": "四次去噪同录像实测"},
-    "runs/v2-denoise-stages-20261209": {"version": "v2", "group": "采样", "note": "去噪步数与画质归因"},
-    "runs/v2-live-latency-opt-20261209": {"version": "v2", "group": "速度", "note": "两次去噪的在线发布对照"},
-    "runs/v2-pan-atlas-p0-20261209": {"version": "v2", "group": "转头", "note": "车灯未画出的定位"},
-    "runs/v2-pan-contrast-20261209": {"version": "v2", "group": "转头", "note": "找回正确的纹理"},
-    "runs/v2-pan-direct-20261209": {"version": "v2", "group": "转头", "note": ""},
-    "runs/v2-pan-fill-20261209": {"version": "v2", "group": "转头", "note": ""},
-    "runs/v2-pan-lamp-yaw-20261209": {"version": "v2", "group": "转头", "note": ""},
-    "runs/v2-pan-live-20261209": {"version": "v2", "group": "转头", "note": ""},
-    "runs/v2-pan-memory-20261209": {"version": "v2", "group": "转头", "note": "历史视觉记忆"},
-    "runs/v2-pan-pilot-20261209": {"version": "v2", "group": "转头", "note": "四窗试训，按预案停止扩大"},
-    "runs/v2-pan-retrieval-20261209": {"version": "v2", "group": "转头", "note": "多位置检索与交叉"},
-    "runs/v2-pan-shape-20261209": {"version": "v2", "group": "转头", "note": "灯形、背景错亮"},
-    "runs/v2-pan-training-plan-20261209": {"version": "v2", "group": "转头", "note": "训练方案与验收要求"},
-    "runs/v2-pan-wan-local-20261209": {"version": "v2", "group": "转头", "note": "Wan 解码后局部图像监督"},
-    "runs/v2-two-latency-20261209": {"version": "v2", "group": "速度", "note": "每块一次去噪的耗时"},
-    "runs/v2-viewcheck-20261209": {"version": "v2", "group": "视角", "note": ""},
-    "runs/v2-wan-live-20261209": {"version": "v2", "group": "在线", "note": "Wan 解码与首批画面发布"}
+    "runs/v3-flashrender-20261213": {
+      "version": "v3",
+      "group": "单前视离线回放",
+      "note": "FlashRender 第三阶段，短序列与冻结驾驶。历史输入和监督标签分开。"
+    },
+    "runs/acceptance-20261201": {
+      "version": "v1",
+      "group": "环境",
+      "note": "DGX Spark 首轮复现记录"
+    },
+    "runs/data-audit-20261201": {
+      "version": "v1",
+      "group": "数据",
+      "note": "本地导航与驾驶缓存核查"
+    },
+    "runs/comma-pilot-20261202": {
+      "version": "v1",
+      "group": "训练",
+      "note": "首轮真实道路视频训练"
+    },
+    "runs/comma-full-20261202": {
+      "version": "v1",
+      "group": "训练",
+      "note": "comma2k19 全量训练任务"
+    },
+    "runs/navdp-intern-full-20261202": {
+      "version": "v1",
+      "group": "训练",
+      "note": "InternData-N1 / NavDP 全量"
+    },
+    "runs/depthpro2-uve-20261203": {
+      "version": "v1",
+      "group": "编码器",
+      "note": "Depth Pro 2 UVE 实验状态"
+    },
+    "runs/prompt-review-20261203": {
+      "version": "v1",
+      "group": "审阅",
+      "note": ""
+    },
+    "runs/tensorboard-20261203": {
+      "version": "v1",
+      "group": "日志",
+      "note": ""
+    },
+    "runs/reality-view-20261203": {
+      "version": "v1",
+      "group": "图像扩散",
+      "note": "图像扩散与 Reality View"
+    },
+    "runs/reality-grid-20261204": {
+      "version": "v1",
+      "group": "图像扩散",
+      "note": "8×8 与 14×14 冻结特征对照"
+    },
+    "runs/online-replay-20261204": {
+      "version": "v1",
+      "group": "训练",
+      "note": "本地回放的在线训练模拟"
+    },
+    "runs/training-completion-20261204-1140": {
+      "version": "v1",
+      "group": "训练",
+      "note": ""
+    },
+    "runs/training-review-20261204-1050": {
+      "version": "v1",
+      "group": "训练",
+      "note": ""
+    },
+    "runs/training-review-20261204-1320": {
+      "version": "v1",
+      "group": "训练",
+      "note": ""
+    },
+    "runs/v1-archive-check-20261208": {
+      "version": "v1",
+      "group": "归档",
+      "note": "V1 归档完整性核对"
+    },
+    "runs/miniworld-single-20261207": {
+      "version": "miniworld",
+      "group": "单相机",
+      "note": ""
+    },
+    "runs/miniworld-expanded-20261207": {
+      "version": "miniworld",
+      "group": "规模",
+      "note": "224 窗、1,000 步；test 未过质量门槛"
+    },
+    "runs/miniworld-motion-20261207": {
+      "version": "miniworld",
+      "group": "运动",
+      "note": ""
+    },
+    "runs/miniworld-optimize-20261207": {
+      "version": "miniworld",
+      "group": "速度",
+      "note": ""
+    },
+    "runs/miniworld-online-20261208": {
+      "version": "miniworld",
+      "group": "在线",
+      "note": ""
+    },
+    "runs/miniworld-verified-online-20261208": {
+      "version": "miniworld",
+      "group": "在线",
+      "note": ""
+    },
+    "runs/miniworld-online-source-code-validation": {
+      "version": "miniworld",
+      "group": "在线",
+      "note": "源码一致性核验"
+    },
+    "runs/v2-blur-timing-20261208": {
+      "version": "v2",
+      "group": "画质",
+      "note": ""
+    },
+    "runs/v2-last-kv-20261208": {
+      "version": "v2",
+      "group": "调度",
+      "note": "最后一块缓存是否需要提交"
+    },
+    "runs/v2-latency-20261208": {
+      "version": "v2",
+      "group": "速度",
+      "note": "逐模块计时"
+    },
+    "runs/v2-live-20261208-1551": {
+      "version": "v2",
+      "group": "在线",
+      "note": ""
+    },
+    "runs/v2-motion-baseline-20261208": {
+      "version": "v2",
+      "group": "运动",
+      "note": ""
+    },
+    "runs/v2-motion-full-20261208": {
+      "version": "v2",
+      "group": "运动",
+      "note": "第四版运动修正全量训练"
+    },
+    "runs/v2-motion-full-live-20261208": {
+      "version": "v2",
+      "group": "运动",
+      "note": "全量运动修正在线演示"
+    },
+    "runs/v2-motion-interim-20261208-2020": {
+      "version": "v2",
+      "group": "运动",
+      "note": "中期验证"
+    },
+    "runs/v2-motion-opt-20261208": {
+      "version": "v2",
+      "group": "运动",
+      "note": "单路前视优化实验"
+    },
+    "runs/v2-primary-recheck-20261208": {
+      "version": "v2",
+      "group": "复核",
+      "note": ""
+    },
+    "runs/v2-rgb-opt-20261208": {
+      "version": "v2",
+      "group": "画质",
+      "note": "前视画面的起点与推理速度"
+    },
+    "runs/v2-shared-flow-20261208": {
+      "version": "v2",
+      "group": "光流",
+      "note": ""
+    },
+    "runs/v2-vehicle-motion-20261208": {
+      "version": "v2",
+      "group": "运动",
+      "note": "车辆位移与画面"
+    },
+    "runs/v2-denoise8-20261208": {
+      "version": "v2",
+      "group": "采样",
+      "note": "每组 8 次去噪核验"
+    },
+    "runs/v2-atlas-views-20261209": {
+      "version": "v2",
+      "group": "封存",
+      "note": "61 帧 online 证据，code.sha256 绑定 25 个源文件"
+    },
+    "runs/v2-atlas-fine-ablation": {
+      "version": "v2",
+      "group": "封存",
+      "note": "补齐 cache_velocity 离线对照；0/4 通过"
+    },
+    "runs/v2-atlas-factor-20261209": {
+      "version": "v2",
+      "group": "负结果",
+      "note": "124,736 参数、24 步、0/4 通过，未部署"
+    },
+    "runs/v2-atlas-memory-20261209": {
+      "version": "v2",
+      "group": "转头",
+      "note": "长摇镜历史筛选与局部训练，24 步，4 条行程均未通过完整验收，未部署"
+    },
+    "runs/v2-atlas-review-20261209": {
+      "version": "v2",
+      "group": "审阅",
+      "note": "Atlas 对 V2 转头的启发"
+    },
+    "runs/v2-camera-diagnosis-20261209": {
+      "version": "v2",
+      "group": "相机",
+      "note": ""
+    },
+    "runs/v2-camera-live-20261209": {
+      "version": "v2",
+      "group": "相机",
+      "note": "在线相机轨迹选择"
+    },
+    "runs/v2-denoise2-20261209": {
+      "version": "v2",
+      "group": "采样",
+      "note": "两次去噪能否预测 0.8 秒后"
+    },
+    "runs/v2-denoise4-20261209": {
+      "version": "v2",
+      "group": "采样",
+      "note": "四次去噪同录像实测"
+    },
+    "runs/v2-denoise-stages-20261209": {
+      "version": "v2",
+      "group": "采样",
+      "note": "去噪步数与画质归因"
+    },
+    "runs/v2-live-latency-opt-20261209": {
+      "version": "v2",
+      "group": "速度",
+      "note": "两次去噪的在线发布对照"
+    },
+    "runs/v2-pan-atlas-p0-20261209": {
+      "version": "v2",
+      "group": "转头",
+      "note": "车灯未画出的定位"
+    },
+    "runs/v2-pan-contrast-20261209": {
+      "version": "v2",
+      "group": "转头",
+      "note": "找回正确的纹理"
+    },
+    "runs/v2-pan-direct-20261209": {
+      "version": "v2",
+      "group": "转头",
+      "note": ""
+    },
+    "runs/v2-pan-fill-20261209": {
+      "version": "v2",
+      "group": "转头",
+      "note": ""
+    },
+    "runs/v2-pan-lamp-yaw-20261209": {
+      "version": "v2",
+      "group": "转头",
+      "note": ""
+    },
+    "runs/v2-pan-live-20261209": {
+      "version": "v2",
+      "group": "转头",
+      "note": ""
+    },
+    "runs/v2-pan-memory-20261209": {
+      "version": "v2",
+      "group": "转头",
+      "note": "历史视觉记忆"
+    },
+    "runs/v2-pan-pilot-20261209": {
+      "version": "v2",
+      "group": "转头",
+      "note": "四窗试训，按预案停止扩大"
+    },
+    "runs/v2-pan-retrieval-20261209": {
+      "version": "v2",
+      "group": "转头",
+      "note": "多位置检索与交叉"
+    },
+    "runs/v2-pan-shape-20261209": {
+      "version": "v2",
+      "group": "转头",
+      "note": "灯形、背景错亮"
+    },
+    "runs/v2-pan-training-plan-20261209": {
+      "version": "v2",
+      "group": "转头",
+      "note": "训练方案与验收要求"
+    },
+    "runs/v2-pan-wan-local-20261209": {
+      "version": "v2",
+      "group": "转头",
+      "note": "Wan 解码后局部图像监督"
+    },
+    "runs/v2-two-latency-20261209": {
+      "version": "v2",
+      "group": "速度",
+      "note": "每块一次去噪的耗时"
+    },
+    "runs/v2-viewcheck-20261209": {
+      "version": "v2",
+      "group": "视角",
+      "note": ""
+    },
+    "runs/v2-wan-live-20261209": {
+      "version": "v2",
+      "group": "在线",
+      "note": "Wan 解码与首批画面发布"
+    },
+    "runs/v2-decode-precision": {
+      "version": "v2",
+      "group": "速度",
+      "note": "解码精度与采样解码并发探针；三项候选均被否"
+    },
+    "runs/v2-longhorizon-lora-20261211": {
+      "version": "v2",
+      "group": "长时视频",
+      "note": "去噪器 LoRA 长时微调；训练臂为静止视角，摇镜臂后半段无真实像素"
+    },
+    "runs/v2-latency-20261211": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "逐模块延时计量；VAE 解码换 channels_last，端到端 9.30→8.60 秒，按 POLICY 对实拍重评通过"
+    },
+    "runs/v2-short-horizon-20261211": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "短时域对照：4 帧历史 + 9 帧输出（0.8 秒）端到端 0.83 秒，首帧与 6 秒版本逐像素一致；质量未评"
+    },
+    "runs/v2-horizon-review-20261213": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "8782 既有发布记录与长短时域同角度复核，白天开发片段，4 个左摇角度"
+    },
+    "runs/v2-straight-live-20261213": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "8782 直行按截止车速外推。保留摇镜和环绕，验证直行与左摇同帧输出。"
+    },
+    "runs/v2-reproduction-review-20261213": {
+      "version": "v2",
+      "group": "审阅",
+      "note": "复核历史双分支调用与 8782 日夜直行结果，区分当前视图和未来预测。"
+    },
+    "runs/v2-driver-rejoin-20261213": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "8782 共用一次截止编码。驾驶首选与恒速直行的同窗对照，记录轨迹独立复核。"
+    },
+    "runs/v2-camera-i-20261213": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "I 版离线验证。冻结驾驶与 H3。在 Wan 解码前训练外围颜色和相机响应修正，同窗对照 F、G、H。"
+    },
+    "runs/v2-camera-h-20261213": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "离线 H 版。先做实拍位置干预，再验证特征写入、位置监督、多帧读取和相机条件。冻结驾驶，同窗比较 F、G、H。"
+    },
+    "runs/v2-atlas-transfer-20261213": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "Atlas 原论文与 G 版的离线对照。复核匹配点权重、转角跟随与缓存边界，记录后续实验设计。"
+    },
+    "runs/v2-camera-parallax-20261213": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "G 离线验证。冻结联合驾驶，用截止宽图深度和预测平移校正检索中心，核验局部交叉注意力、地标纹理和转角。"
+    },
+    "runs/v2-camera-wide-20261213": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "单前视左右外围特征与 MiniWorld 独立条件分支。冻结 E 的驾驶及相机修正，核验同场时延、转角和三种视野区域。"
+    },
+    "runs/v2-camera-landmarks-20261213": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "联合驾驶保持冻结，使用跨帧地标和按转角分组的梯度平衡。新行程与原窗口分别核验。"
+    },
+    "runs/v2-camera-rgb-20261213": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "保留联合驾驶头。Wan 解码后感知、局部边缘与转角监督。23 个原窗口及 24 个弯道的同机位对照。"
+    },
+    "runs/v2-joint-20261213": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "联合训练驾驶位置和朝向，用真实弯道微调 MiniWorld 相机条件，47 窗三组对照与 8782 在线核验。"
+    },
+    "runs/v2-heading-20261213": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "学习朝向头。历史车速与方向盘转角，原 23 窗和留出日期弯道分开复核。"
+    },
+    "runs/v2-yaw-20261213": {
+      "version": "v2",
+      "group": "在线推理",
+      "note": "驾驶首选相机稳定朝向、原朝向和固定朝向。23 个相同窗口逐项复算，8782 保留原版。"
+    },
+    "runs/v3-control-20261213": {
+      "version": "v3",
+      "group": "单前视离线回放",
+      "note": "分开检查给定实拍的重拍控制与因果预测。固定驾驶，对照第二、三阶段权重、源机位对齐、四帧记忆和两步采样。"
+    },
+    "runs/v3-turn-20261213": {
+      "version": "v3",
+      "group": "单前视转弯与历史检索",
+      "note": "保留第三阶段与冻结驾驶。取消越界复制、宽图特征检索、相机适配器微调。另测同一传感器的竖向扩幅。"
+    },
+    "runs/v3-memory-20261213": {
+      "version": "v3",
+      "group": "单前视三秒历史与车辆监督",
+      "note": "冻结驾驶，固定47窗。扩展历史、输入车辆运动补偿、相机适配器微调、补充压缩特征实验。"
+    },
+    "runs/v3-visibility-20261214": {
+      "version": "v3",
+      "group": "单前视车辆可见性与多层特征",
+      "note": "固定驾驶、相机与 47 窗。限制视觉校正，比较车辆运动、细节保留与跨层特征。"
+    },
+    "runs/v3-continuity-20261214": {
+      "version": "v3",
+      "group": "单前视车辆连续跟踪与 FlashRender 加速",
+      "note": "冻结驾驶和生成权重，同一 47 窗。验证历史车辆编号、横向视差、视野边界、旋转缓存与步数。"
+    },
+    "runs/v3-occlusion-20261214": {
+      "version": "v3",
+      "group": "遮挡实验",
+      "note": "登记时目录为空，尚无实验结果。"
+    },
+    "runs/v3-late-20261214": {
+      "version": "v3",
+      "group": "单前视转弯后四帧和遮挡恢复",
+      "note": "与 stable 同 47 个窗口。冻结驾驶和生成权重，复核末帧召回、后四帧画质和连续性。"
+    }
   },
-  "pending_removal": ["runs/v2-atlas-fine-20261210"],
-  "ignored": [".deps", ".venvs", ".cache", ".pytest_cache", "__pycache__", "source", "references"]
+  "pending_removal": [
+    "runs/v2-atlas-fine-20261210"
+  ],
+  "ignored": [
+    ".deps",
+    ".venvs",
+    ".cache",
+    ".pytest_cache",
+    "__pycache__",
+    "source",
+    "references"
+  ]
 }

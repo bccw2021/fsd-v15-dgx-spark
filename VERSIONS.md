@@ -13,6 +13,7 @@ python3 -B scripts/check_versions.py
 | **V1** | `V1/code` `V1/configs` | `V1/docs` `docs/Depth-Pro-2-*.html` `docs/NavDP-适配.md` | `V1/weights` | `V1/data` | `V1/manifests` `V1/SHA256SUMS` `V1/evaluation` | 已封存，`sha256sum -c` 可复算 |
 | **MiniWorld 支线** | `scripts/miniworld_*.py` | `docs/miniworld-*.md` `docs/DepthPro2-UVE与MiniWorld结构详解.html` | `weights/miniworld` `weights/dinov3-vitl16` | 独立测试缓存 | `runs/miniworld-*`（7 个） | 已封存，被 V2 在线链路取代 |
 | **V2** | `V2/` `V2/atlas_views/` | `V2/README.md` `docs/V2-*.md` `docs/V2-网络结构详解.html` | `weights/miniworld` `weights/dinov3-vitl16` `weights/navdp` `Depth Pro 2/models` | `data/` `samples/` | `V2/SHA256SUMS` `runs/v2-*`（40 个） | 在线运行中，`atlas_views` 为当前路径 |
+| **V3** | `V3/` | [说明](V3/README.md) [数据](V3/DATA.md) [相机与权重对照](V3/revision/README.md) [转弯与检索](V3/turn/README.md) [三秒记忆](V3/memory/README.md) [车辆记忆](V3/visibility/README.md) [连续跟踪与提速](V3/continuity/README.md) [后四帧与遮挡](V3/late/README.md) | `V3/weights.json` `weights/FlashRender` 与共用驾驶权重 | comma2k19 历史回放 | `runs/v3-flashrender-20261213` `runs/v3-control-20261213` `runs/v3-turn-20261213` `runs/v3-memory-20261213` `runs/v3-visibility-20261214` `runs/v3-continuity-20261214` `runs/v3-late-20261214` | 离线研究，保留 V2 服务 |
 | **共用** | `scripts/` `tests/` | `AGENTS.md` `README.md` `docs/DGX-SPARK.md` `docs/资料来源.md` `docs/FSD-V15-技术架构图解.html` | — | `data/README.md` | — | 随仓库维护 |
 
 `V1/` 是自包含目录，`V2/` 只含代码。这个不对称是历史形成的，不是设计。

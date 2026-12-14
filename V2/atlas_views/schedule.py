@@ -32,11 +32,14 @@ class Velocities:
         return out,prev is not None
 
 def initial_noise(seed,n,device):
-    if n not in (16,31):raise ValueError(n)
+    if n not in (3,16,31):raise ValueError(n)
     # Generate in time-major order. Share the same noise at the common latent end times.
     gen=torch.Generator(device=device).manual_seed(seed)
     x=torch.randn(31,1,48,16,28,device=device,generator=gen)
-    return x[::2 if n==16 else 1].permute(1,2,0,3,4).contiguous()
+    if n==31:return x.permute(1,2,0,3,4).contiguous()
+    # 16 frames take every other latent; the 3-frame short shot keeps the same
+    # first three, so both horizons share noise at the same times.
+    return x[::2][:n].permute(1,2,0,3,4).contiguous()
 
 @torch.no_grad()
 def sample(model,start,cond,noise,opt,progress=None):
@@ -122,5 +125,47 @@ def sample(model,start,cond,noise,opt,progress=None):
         if finished and progress is not None:progress(min(n,size*(finished[-1]+1)))
     if history.raw or (opt.clean and (written!=chunks or record['inactive_nonzero_t'])):
         raise AssertionError('unfinished state')
+    if not torch.equal(z[:,:,:1],start) or not torch.isfinite(z).all():raise ValueError('invalid latent output')
+    return z,record
+
+@torch.no_grad()
+def sample_whole(model,start,cond,noise,steps=2,progress=None):
+    """Whole-sequence sampler: every latent frame in one forward, `steps` forwards total.
+
+    The streaming profile above spends 17 forwards because it commits clean
+    context one chunk at a time. Here the whole sequence is denoised jointly on
+    the model's own shift-mapped timestep line, which is the schedule the
+    training loss uses. Frame zero stays the clean cutoff latent.
+    """
+    net=model.net
+    b,c,n,h,w=noise.shape
+    if start.shape!=(b,c,1,h,w) or cond.shape[:2]!=(b,n):raise ValueError('inconsistent condition')
+    if n>model.trained_num_frames:raise ValueError('too many frames for the position table')
+    steps=int(steps)
+    if steps<1 or steps>16:raise ValueError(steps)
+    line=model.shift_timestep(torch.linspace(1.,0.,steps+1,device=noise.device,dtype=torch.float32),
+                              model.timestep_shift)
+    z=noise.clone();z[:,:,:1]=start
+    record=dict(mode='whole',steps=steps,chunk=n,delay=0,cfg=model.cfg_scale,shift=model.timestep_shift,
+                clean=True,correction=False,forwards=0,rounds=[])
+    for i in range(steps):
+        t0,t1=float(line[i]),float(line[i+1])
+        if t0==t1:continue
+        # Diffusion forcing trains with per-frame timesteps: early frames are
+        # cleaner than late ones. Ramp t across the sequence instead of running
+        # every frame at the same noise level.
+        ramp=torch.arange(n,device=z.device,dtype=z.dtype)/n
+        t=(torch.full((b,n),t0,device=z.device,dtype=z.dtype)*ramp).contiguous()
+        t[:,0]=0.
+        # forward_with_cache accepts any frame count and applies the trained
+        # block-causal mask; net.forward() is pinned to the 32-frame table.
+        v,_=net.forward_with_cache(z,t,cond,past_kv_list=None,current_position_offset=0,
+                                   return_kv=False,chunk_size=model.df_chunk_size)
+        record['forwards']+=1
+        # Frame zero is the clean context; every later frame integrates its own dt.
+        dtf=((t0-t1)*ramp).view(1,1,n,1,1)
+        z[:,:,1:]=z[:,:,1:]+dtf[:,:,1:]*v[:,:,1:]
+        record['rounds'].append(dict(t=t0,next_t=t1))
+        if progress is not None:progress(i+1,steps)
     if not torch.equal(z[:,:,:1],start) or not torch.isfinite(z).all():raise ValueError('invalid latent output')
     return z,record

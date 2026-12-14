@@ -11,6 +11,36 @@ main{display:grid;grid-template-columns:297px minmax(0,1fr);gap:17px;padding-bot
 @media(max-width:1120px){main{grid-template-columns:258px minmax(0,1fr)}.panel{padding:15px}.source img{width:52px;height:36px}.seg button{font-size:13px}.cardtop{padding:7px}.cardtop .signal:before{display:none}}
 @media(max-width:880px){.sub{display:none}main{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}aside .section{margin-bottom:0}#sourceGroup{grid-row:span 3}#error{grid-column:1/-1}.go{grid-column:1/-1}.panel{padding:14px}header{height:63px}}
 @media(max-width:580px){main,header{width:95%}header{gap:6px}.brand{gap:6px}.brand svg{width:22px}h1{font-size:17px}#health{font-size:12px}.main .panel,aside.panel{padding:11px}aside{display:block}aside .section{margin-bottom:12px}#sources{display:flex;gap:6px}.source{flex:1;display:block;min-width:92px;max-width:50%;margin:0;font-size:13px}.source small{font-size:11px}.source img{display:block;width:100%;height:48px;margin-bottom:5px}.source span{display:block}.source:after{display:none}.source[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--green)}.source[aria-pressed=true] span{color:var(--green)}#cards,.footgrid{grid-template-columns:minmax(0,1fr)}h2{font-size:16px}.heading{gap:9px}#history{width:100%;max-width:100%}.timing{font-size:12px}#pos{width:100%;text-align:right}.help{min-height:0}.main{scroll-margin:8px}}
+#cards.single .frame{max-height:max(320px,calc(100svh - 415px))}
+.meta .stages{border-bottom:1px solid var(--line);padding:0 0 12px}
+#pairTools,.driverTitle,.driverLegend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+#pairTools{margin-top:14px;font-size:13px;color:var(--muted)}
+#pairTools button{color:var(--aqua);font-size:13px}
+#pairTools :is(#pairYawButton,#pairHeadButton,#pairJointButton){color:var(--green);background:#213834;border-color:#426153}
+#pairText{flex:1;min-width:min(210px,100%)}
+#dataset{flex:1}#selectedClips button{display:block;width:100%;padding:5px 7px;margin-top:5px;text-align:left;color:var(--green);font-size:12px;overflow-wrap:anywhere}
+#drivers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px;font-variant-numeric:tabular-nums}
+#drivers.single{grid-template-columns:minmax(0,1fr)}
+.driverPanel{background:#0d1a21;border-radius:9px;padding:13px 14px;font-size:13px;overflow-wrap:anywhere;min-width:0}
+.driverTitle b{font-size:14px}.driverTitle span,.driverNote,.driverHint{color:var(--muted)}
+.driverGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:8px 18px;align-items:center;margin-top:6px}
+.driverPlot{min-width:0}.driverPlot svg{display:block;width:100%;max-width:590px;margin:auto}
+.driverLegend{justify-content:center;font-size:12px;gap:3px 12px}
+.driverLegend i{display:inline-block;width:15px;border-top:2px solid;margin-right:5px;vertical-align:middle}
+.driverTable{width:100%;font-size:13px;border-collapse:collapse;margin:8px 0;text-align:right}
+.driverTable th,.driverTable td{padding:5px 3px;border-bottom:1px solid #283b43}
+.driverTable th{font-weight:500;color:var(--muted)}.driverTable :is(th,td):first-child{text-align:left}
+.pairTable{margin:7px 0 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pairTable caption{text-align:left;color:var(--muted);padding:5px 3px}
+.pairTable td{white-space:nowrap}
+.pairScroll{overflow-x:auto}
+.driverEvidence code{display:block;margin:4px 0}
+.driverHint{font-size:12px;margin:6px 0 0}.driverNote{margin:4px 0}
+.driverPanel summary{color:var(--aqua)}.driverPanel details p{margin:3px 0}
+.driverData{min-width:0}.driverData b{font-weight:600}
+#cards.paired .overlay{max-width:calc(100% - 20px)}
+@media(min-width:881px) and (max-width:1040px),(max-width:740px){#drivers{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:580px){.driverPanel{padding:9px}.driverTitle b{font-size:13px}.driverLegend{gap:2px 8px}.driverTable{font-size:12px}#pairTools button{width:100%}.frame .overlay{font-size:11px;left:5px;top:5px}}
 </style>
 <header><div class="brand">
 <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12V6h7M23 6h7v6M30 20v6h-7M9 26H2v-6"/><path d="M5 16Q16 4 27 16Q16 28 5 16Z"/><circle cx="16" cy="16" r="3"/></svg>
@@ -20,9 +50,14 @@ main{display:grid;grid-template-columns:297px minmax(0,1fr);gap:17px;padding-bot
 <div class="section" id="sourceGroup"><h3>输入画面</h3>
 <nav class="seg" id="compare" aria-label="输入数量"><button data-key="one" aria-pressed="true">单路</button><button data-key="multi" aria-pressed="false">多源对比</button></nav>
 <div id="sources"></div>
-<details><summary>添加本地数据集</summary><p>在服务目录的 <code>sources/数据集名/</code> 中放入 PNG 或 JPEG。每张图片最多 16 MiB 和 1600 万像素。服务会自动刷新列表。最多同时对比 4 路。</p></details></div>
-<div class="section"><h3><label for="trajectory">相机轨迹</label></h3><select id="trajectory"><option value="pan_left">向左摇镜 · 30°</option><option value="pan_right">向右摇镜 · 30°</option><option value="orbit_left">向左环绕 · 60°</option><option value="orbit_right">向右环绕 · 60°</option></select></div>
+<div class="selectrow"><label for="dataset"><strong>数据集片段</strong></label><select id="dataset" aria-label="数据集片段"><option value="">未选择</option></select></div>
+<div id="selectedClips" aria-label="已选片段"></div>
+<details><summary>添加本地数据集</summary><p>在上方下拉框中选择 comma2k19 的任意片段，每段带完整的 16 帧历史与车速。也可以把 PNG 或 JPEG 放进服务目录的 <code>sources/数据集名/</code>，每张最多 16 MiB 和 1600 万像素，服务会自动刷新列表。自选图片只输入一帧，没有历史运动。最多同时对比 4 路。</p></details></div>
+<div class="section"><h3><label for="trajectory">相机轨迹</label></h3><select id="trajectory" aria-describedby="pathnote"><option value="straight">按车速直行</option><option value="driver_joint" disabled>驾驶首选 · 联合版</option><option value="driver_head" disabled>驾驶首选 · 学习朝向</option><option value="driver_stable" disabled>驾驶首选 · 稳定朝向</option><option value="driver" disabled>驾驶首选 · 原朝向</option><option value="pan_left" selected>向左摇镜 · 30°</option><option value="pan_right">向右摇镜 · 30°</option><option value="orbit_left">向左环绕 · 60°</option><option value="orbit_right">向右环绕 · 60°</option></select><div id="pathnote" role="status" hidden></div></div>
 <div class="section"><h3>推理模式</h3><nav id="modes" class="seg" aria-label="推理模式"><button data-key="fast" aria-pressed="true">快速</button><button data-key="fine" aria-pressed="false">细致</button><button data-key="dense" aria-pressed="false">密集视角<span style="font-size:10px;border:1px solid #efc685;color:#efc685;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px">实验</span></button></nav><div id="help" class="help"></div></div>
+<div class="section selectrow"><label for="forwards"><strong>去噪前向</strong></label><select id="forwards" aria-label="去噪前向次数"><option value="">流式 17 次</option><option value="2">整段 2 次</option><option value="4">整段 4 次</option><option value="8">整段 8 次</option></select></div>
+<div class="section selectrow"><label for="decode_calls"><strong>解码调用</strong></label><select id="decode_calls" aria-label="解码调用次数"><option value="8">8 次</option><option value="2">2 次</option><option value="1">1 次</option></select></div>
+<div class="section selectrow"><label for="horizon"><strong>预测时域</strong></label><select id="horizon" aria-label="预测时域"><option value="long">6.0 秒 · 61 帧</option><option value="short">0.8 秒 · 9 帧</option></select></div>
 <div class="section selectrow"><label for="seed"><strong>随机种子</strong></label><input type="number" min="0" max="2147483647" step="1" value="17" id="seed"></div>
 <div class="go"><button id="run" disabled>开始生成</button><p class="warn" role="alert" id="error"></p></div>
 </aside>
@@ -32,17 +67,21 @@ main{display:grid;grid-template-columns:297px minmax(0,1fr);gap:17px;padding-bot
 <div id="cards"></div>
 <div id="transport" hidden>
 <input type="range" min="0" max="60" step="1" value="0" id="timeline" aria-label="同步帧号">
-<div class="ticks"><span>0 秒</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 秒</span></div>
+<div class="ticks" id="ticks"><span>0 秒</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 秒</span></div>
 <div class="playback"><button id="play">▶ 播放</button><button id="prev" aria-label="上一帧">‹ 上一帧</button><button id="next" aria-label="下一帧">下一帧 ›</button>
 <select id="speed" aria-label="回放速度"><option value="1">1 倍</option><option value="0.5">0.5 倍</option><option value="0.25">0.25 倍</option></select><output id="pos" aria-live="off"></output></div>
 </div>
+<div id="pairTools" hidden><span id="pairText"></span><button id="pairJointButton" hidden></button><button id="pairHeadButton" hidden></button><button id="pairYawButton" hidden></button><button id="pairButton"></button></div>
+<div class="pairScroll"><table class="driverTable pairTable" id="pairStats" hidden></table></div>
+<div class="pairScroll"><table class="driverTable pairTable" id="pairTrajectory" hidden></table></div>
+<div id="drivers" hidden aria-label="驾驶轨迹与记录对照"></div>
 <div id="statusnote"></div>
 <p class="fineprint"><strong style="color:#efc685">长镜头实验</strong>　实测有些画面会逐渐失去车辆和道路轮廓。建议先看快速模式。细致与密集视角均为对照项：密集视角离线实测有效覆盖仅 <strong>44.6%</strong>、每案约 <strong>43.9 秒</strong>，未通过任何验收，仅用于检查；细致一组的离线增量对照见 <code>runs/v2-atlas-fine-ablation</code>。生成结果不能用作驾驶依据。</p>
-<p class="fineprint">视频播放为每秒 10 帧。模型生成用时单列。第 0 帧到第 60 帧相隔 6 秒。页面用无损图逐帧对齐，下载视频经过压缩。</p>
+<p class="fineprint" id="fineprint-fps">视频播放为每秒 10 帧。模型生成用时单列。第 0 帧到第 60 帧相隔 6 秒。页面用无损图逐帧对齐，下载视频经过压缩。</p>
 </div>
 <div class="panel footgrid">
 <div><b>怎样看清转头误差？</b><p>暂停后逐帧看车灯和护栏边缘。注意边缘是否重叠、细节是否闪动，以及新露出区域有没有被涂成一片。</p></div>
-<div><b>比较时固定了什么？</b><p>每路使用相同的轨迹、模式与种子。白天和夜间都来自 comma2k19。这两路各输入 16 帧。nuScenes 和自选图片只输入一帧。生成的侧向画面没有独立实拍验证。</p><a href="http://127.0.0.1:8781/#camera">打开原八帧演示 ↗</a></div>
+<div><b>比较时固定了什么？</b><p>多源对比固定轨迹类型、模式与种子。同路对比固定输入、起点与噪声。直行取本路截止车速。comma2k19 画面分支短版读 4 帧，长版读 16 帧。驾驶分支另需四组历史，共 16 帧。单张图片没有车速和轨迹。侧向画面缺少独立实拍验证。</p><a href="http://127.0.0.1:8781/#camera">打开原八帧演示 ↗</a></div>
 </div>
 </section>
 </main>
@@ -53,21 +92,56 @@ const modes={fast:'快速',fine:'细致',dense:'密集视角'};
 const tips={fast:'61 帧。已完成的画面写入干净历史缓存。这是唯一有离线证据支持的模式。',fine:'对照项。61 帧。干净缓存＋上一步速度修正。离线补测 0/4 通过，边缘错位与周期纹理均更差。',dense:'实验模式。先生成 121 帧并处理细节，再取出原来的 61 个机位。保留速度修正。离线实测有效覆盖 44.6%，每案约 43.9 秒，未通过任何验收。'};
 const phase={queued:'等待推理',running:'正在推理',encoding:'正在编码',ready:'已生成',failed:'生成未完成'};
 const trajectory=Object.fromEntries(Array.from($('trajectory').options,o=>[o.value,o.text]));
-let config=null, selected=['day'], multi=false, mode='fast', active='', job=null, boards=[], playing=false, frame=0, tick=0, version=0, polling=false, sending=false;
+let config=null, selected=['day'], multi=false, mode='fast', active='', job=null, boards=[], playing=false, frame=0, tick=0, version=0, polling=false, sending=false, total=61;
+let against=null,pairView=null,fetchingStatus=false,loadNumber=0;
+const jobPattern=/^[0-9]{19}-[a-f0-9]{10}$/;
 function tag(t,cls,txt){const a=document.createElement(t);if(cls)a.className=cls;if(txt!==undefined)a.textContent=txt;return a}
 function btns(group,key){for(const b of all('#'+group+' button'))b.setAttribute('aria-pressed',String(key===b.dataset.key))}
 function err(e){$('error').textContent=e?.message||e||''}
 async function api(url,options){const r=await fetch(url,options);const v=await r.json();if(!r.ok)throw Error(v.error||'请求失败');return v}
 function sourceUrl(id){return '/api/sources/'+id+'.png'}
 function previewImg(id){let pic=tag('img');pic.alt='输入图';pic.src=sourceUrl(id);pic.onerror=()=>{pic.alt='暂无预览'};return pic}
+const hasSpeed=id=>id==='day'||id==='night'||id.startsWith('ds-');
+const yawNames={driver:'原朝向',driver_stable:'稳定朝向',driver_head:'学习朝向',driver_joint:'联合版'};
+const isDriver=k=>Object.hasOwn(yawNames,k);
+const driverReady=k=>isDriver(k)&&config?.capabilities?.driver===true&&config.capabilities[k]===true;
+const isCurve=s=>s.split==='curve'||s.name?.startsWith('curve · ');
+const clipName=s=>(s.name||s.source||'').replace(/^curve · /,'弯道 · ');
+const jointPair=(a,b)=>a?.trajectory==='driver_joint'||b?.trajectory==='driver_joint';
+const yawTargets=k=>({
+  pairJointButton:k==='driver_joint'?'driver_head':'driver_joint',
+  pairHeadButton:k==='driver_head'||k==='driver_joint'?'driver_stable':'driver_head',
+  pairYawButton:k==='driver'||k==='straight'?'driver_stable':'driver'
+});
 function eligibility(){
+  const key=$('trajectory').value, straight=key==='straight', driver=isDriver(key);
+  const missing=(driver||straight)&&selected.some(id=>!hasSpeed(id));
+  const unavailable=driver&&(!driverReady(key)||$('horizon').value!=='short');
+  for(const option of $('trajectory').options)if(isDriver(option.value))option.disabled=!driverReady(option.value);
+  $('horizon').disabled=driver;
+  $('pathnote').hidden=!straight&&!driver;
+  $('pathnote').className=missing||unavailable?'help err':'help';
+  const yawNote={driver_joint:'实验模式。联合预测位置和朝向。MiniWorld 使用弯道微调的相机条件适配器。回放时转角跟随更好，但 24 个弯道窗口的感知画质都下降了。',
+    driver_head:'实验模式。沿用首选轨迹的位置。用历史车速、方向盘转角和设备类别预测朝向。',
+    driver_stable:'稳定版结合历史画面运动和首选轨迹的弯曲程度估算朝向。',
+    driver:'原版用两段预测位移估算朝向。低速时可能转得过多。'};
+  $('pathnote').textContent=missing?'所选图片缺少历史和车速。请改选白天、夜间或道路片段。':unavailable?'当前服务暂不支持此驾驶模式。':driver?yawNote[key]+' 只生成前 0.8 秒。'+(multi?'':'生成后可同帧对比。'):'沿前视方向匀速前进。速度取自截止时刻的车辆记录。';
   $('run').textContent=multi?'生成对比 · '+selected.length+' 路':'开始生成';
-  $('run').disabled=sending || !config || config.worker==='offline'|| !selected.length|| (multi&&selected.length<2)|| selected.length>4;
+  $('run').disabled=missing || unavailable || (mode==='dense'&&$('horizon').value==='short') || sending || !config || config.worker==='offline'|| !selected.length|| (multi&&selected.length<2)|| selected.length>4;
+  $('pairButton').disabled=sending||(!pairView&&(!driverReady('driver')||config?.worker==='offline'));
+  for(const [id,target] of Object.entries(yawTargets(job?.trajectory))){
+    $(id).disabled=sending||!driverReady(target)||config?.worker==='offline';
+  }
 }
 function sources(){
-  btns('compare',multi?'multi':'one');btns('modes',mode);$('help').textContent=tips[mode];
+  const short=$('horizon').value==='short';
+  document.querySelector('#modes button[data-key="dense"]').disabled=short;
+  for(const id of ['forwards','decode_calls'])$(id).parentElement.hidden=short;
+  btns('compare',multi?'multi':'one');btns('modes',mode);
+  $('help').textContent=short?'当前重建 1 帧，预测 8 帧。'+(mode==='fine'?'启用速度修正。':'')+'密集视角仅支持 6 秒。':tips[mode];
   $('sources').replaceChildren();
-  for(const s of config?.sources||[]){
+  const list=config?.sources||[], fixed=list.filter(s=>!s.id.startsWith('ds-')), clips=list.filter(s=>s.id.startsWith('ds-'));
+  for(const s of fixed){
     const b=tag('button','source');b.dataset.id=s.id;b.setAttribute('aria-pressed',String(selected.includes(s.id)));
     const text=tag('span','',s.name);text.append(tag('small','',s.dataset));b.append(previewImg(s.id),text);
     b.onclick=()=>{
@@ -77,131 +151,670 @@ function sources(){
       else return err('最多同时比较四路。');
       prepare();
     };$('sources').append(b)
-  }eligibility();
+  }
+  const sel=$('dataset'), clipList=JSON.stringify(clips);
+  if(sel.dataset.catalog!==clipList){
+    sel.dataset.catalog=clipList;
+    const hint=new Option(clips.length?'选择片段（'+clips.length+'）':'没有可用片段','');
+    hint.disabled=true;
+    sel.replaceChildren(hint);
+    for(const [label,group] of [['新增弯道',clips.filter(isCurve)],['原有窗口',clips.filter(c=>!isCurve(c))]]){
+      if(!group.length)continue;
+      const options=tag('optgroup');options.label=label+'（'+group.length+'）';
+      for(const c of group)options.append(new Option(clipName(c),c.id));
+      sel.append(options);
+    }
+  }
+  sel.disabled=!clips.length;
+  const picked=selected.filter(k=>k.startsWith('ds-'));
+  sel.value=multi?'':picked[0]||'';
+  $('selectedClips').replaceChildren();
+  if(multi)for(const id of picked){
+    const b=tag('button','', clipName(clips.find(c=>c.id===id)||{name:id})+'　× 移除');
+    b.onclick=()=>{selected=selected.filter(k=>k!==id);prepare()};
+    $('selectedClips').append(b);
+  }
+  eligibility();
 }
 function prepare(){
   err('');sources();
   if(!active||job?.finished)showInput();
 }
+function jobAddress(id,other){
+  const address=new URL(location.href);
+  for(const [key,value] of [['job',id],['against',other]])value?address.searchParams.set(key,value):address.searchParams.delete(key);
+  window.history.replaceState(null,'',address);
+}
+function resetExtras(){
+  $('drivers').replaceChildren();$('drivers').hidden=true;$('pairTools').hidden=true;
+  for(const id of ['pairStats','pairTrajectory']){$(id).replaceChildren();$(id).hidden=true}
+  $('cards').classList.remove('paired');pairView=null;against=null;
+}
 function showInput(){
   active='';job=null;stop();version++;boards=[];$('history').value='';$('transport').hidden=true;
-  $('title').textContent='输入预览';$('subtitle').textContent=trajectory[$('trajectory').value]+'　·　'+modes[mode]+'　·　输出 61 帧';
+  loadNumber++;resetExtras();jobAddress();
+  setTotal($('horizon').value==='short'?9:61);
+  $('title').textContent='输入预览';$('subtitle').textContent=trajectory[$('trajectory').value]+'　·　'+modes[mode]+'　·　输出 '+($('horizon').value==='short'?9:61)+' 帧';
   $('cards').replaceChildren();$('cards').classList.toggle('single',selected.length===1);
   for(const k of selected){const s=config?.sources.find(x=>x.id===k);if(s)addCard({...s,source:k},true)}
   $('statusnote').textContent=multi?'选择两到四张图片。GPU 会按顺序生成，再同步播放。':'选择一种轨迹，点击「开始生成」。这里显示的是输入实拍。';
 }
 function addCard(item,preview){
-  const box=tag('article'),top=tag('div','cardtop'),name=tag('b','',item.dataset+' · '+item.name),status=tag('span','signal aqua',preview?'输入':'等待推理'),holder=tag('div','frame'),img=previewImg(item.source);
-  const track=tag('div','track'),fill=tag('i'),caption=tag('div','overlay','输入图'),timing=tag('div','timing'),canvas=tag('canvas');
+  const box=tag('article'),top=tag('div','cardtop'),name=tag('b','',item.dataset+' · '+clipName(item)),status=tag('span','signal aqua',preview?'输入':'等待推理'),holder=tag('div','frame'),img=previewImg(item.source);
+  const track=tag('div','track'),fill=tag('i'),caption=tag('div','overlay','输入图'),timing=tag('div','timing'),stages=tag('div','stats stages'),canvas=tag('canvas');
   fill.style.width='0';track.append(fill);top.append(name,status);holder.append(img,caption);box.append(top,holder);if(!preview)box.append(track,timing);$('cards').append(box);
-  return {box,status,holder,canvas,fill,timing,ready:false};
+  return {box,status,holder,canvas,fill,timing,stages,ready:false};
 }
 function stop(){playing=false;clearTimeout(tick);$('play').textContent='▶ 播放'}
-function newJob(j){
+function setTotal(n){
+  if(!Number.isInteger(n)||n<2||n===total)return;
+  total=n;
+  $('timeline').max=n-1;
+  if(frame>n-1){frame=n-1;$('timeline').value=frame}
+  const last=((n-1)/10).toFixed(1)+' 秒';
+  const mid=Array.from({length:n>40?5:n-2},(_,i)=>String(((i+1)*(n-1)/((n>40?5:n-2)+1)/10).toFixed(1)));
+  $('ticks').replaceChildren(tag('span','','0 秒'),...mid.map(v=>tag('span','',v)),tag('span','',last));
+  $('fineprint-fps').textContent='视频播放为每秒 10 帧。模型生成用时单列。第 0 帧到第 '+(n-1)+' 帧相隔 '+last+'。页面用无损图逐帧对齐，下载视频经过压缩。';
+}
+function markHistory(){
+  if(active&&!Array.from($('history').options).some(o=>o.value===active)){
+    $('history').add(new Option('当前记录 · '+trajectory[job.trajectory]+' · '+job.items.map(clipName).join(' / '),active));
+  }
+  $('history').value=active;
+}
+function newJob(j,other=null){
   stop();version++;active=j.id;job=j;frame=0;
-  $('history').value=j.id;$('transport').hidden=true;$('cards').replaceChildren();$('cards').classList.toggle('single',j.items.length===1);
+  resetExtras();against=other;jobAddress(j.id,other?.id);
+  setTotal(j.horizon==='short'?9:61);
+  markHistory();$('transport').hidden=true;$('cards').replaceChildren();$('cards').classList.toggle('single',j.items.length===1);
   $('subtitle').textContent=trajectory[j.trajectory]+'　·　'+modes[j.mode]+'　·　种子 '+j.seed;
   boards=j.items.map(item=>addCard(item,false));
+  for(const item of j.items){
+    const panel=tag('div','driverPanel');panel.hidden=true;$('drivers').append(panel);
+  }
 }
 function secs(v){return Number.isFinite(v)?v.toFixed(2)+' 秒':'未测'}
-function detail(node,info){
+const fixed=(v,n=2)=>Number.isFinite(v)?v.toFixed(n):'未测';
+const yawError=(a,b)=>Math.abs((a-b+540)%360-180);
+const yawLabel=a=>!Number.isFinite(a)?'未测':Math.abs(a)<.005?'0°':(a<0?'左转 ':'右转 ')+fixed(Math.abs(a))+'°';
+function trajectoryPlot(d,ref,other){
+  const panel=tag('div','driverPlot');
+  const speed=d.history_speed_mps.at(-1);
+  const paths=d.trajectories.map((points,i)=>({points,label:i===d.selected?'首选 '+(i+1):'候选 '+(i+1),color:i===d.selected?'#c2eb94':['#ffb475','#c6a5fd','#f29cb3'][i],width:i===d.selected?2.9:1.65}));
+  const chosen=paths.splice(d.selected,1)[0];
+  paths.push({points:ref?.baseline_trajectory||d.horizon_seconds.map(t=>[speed*t,0]),label:'恒速',color:'#ebeff5',dash:'6 5'});
+  if(d.joint)paths.push({points:d.joint.base_trajectories[d.joint.base_selected],label:'校正前首选',color:'#ffa953',dash:'8 4',width:2.2});
+  paths.push(chosen);
+  if(ref?.available)paths.push({points:ref.trajectory,label:'记录',color:'#65d8ef',dash:'3 4',width:2.7});
+  // Use the same axes for both panels of a joint comparison.
+  const xy=paths.flatMap(p=>p.points).concat(other?.trajectories?.flat()||[],other?.joint?.base_trajectories[other.joint.base_selected]||[]);
+  const front=xy.map(([x])=>x),x0=Math.min(0,Math.floor(Math.min(...front))),x1=Math.max(1,Math.ceil(Math.max(...front)));
+  const limit=Math.max(.5,Math.ceil(Math.max(...xy.map(([,y])=>Math.abs(y)))*2)/2);
+  const x=v=>41+(v-x0)*343/(x1-x0), y=v=>86-v*58/limit;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 404 183');svg.setAttribute('role','img');
+  svg.setAttribute('aria-label','未来四秒的轨迹。横轴向前，纵轴向左，单位米。');
+  function element(name,attrs,text){
+    const el=document.createElementNS(svg.namespaceURI,name);
+    for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+    if(text!==undefined)el.textContent=text;svg.append(el);return el;
+  }
+  function text(px,py,value,anchor='middle'){
+    element('text',{x:px,y:py,'font-size':12,fill:'#a3b6be','text-anchor':anchor},value);
+  }
+  text(41,15,'左移（米）','start');text(384,15,'前进（米） →','end');
+  for(const dy of [limit,0,-limit]){
+    element('path',{d:'M41 '+y(dy)+' H384',stroke:'#334b54'});text(36,y(dy)+4,String(dy),'end');
+  }
+  for(let i=0;i<=4;i++){
+    const dx=x0+(x1-x0)*i/4;
+    element('path',{d:'M'+x(dx)+' 28 V144',stroke:'#263b45'});text(x(dx),163,String(dx));
+  }
+  for(const p of paths){
+    element('polyline',{points:[[0,0],...p.points].map(([a,b])=>x(a)+','+y(b)).join(' '),fill:'none',stroke:p.color,'stroke-width':p.width||2,'stroke-linejoin':'round','stroke-dasharray':p.dash||'none'});
+    for(const [i,[a,b]] of p.points.entries()){
+      const point=element('circle',{cx:x(a),cy:y(b),r:p===chosen?3.1:2.2,fill:p.color});
+      const hint=document.createElementNS(svg.namespaceURI,'title');hint.textContent=p.label+' · +'+d.horizon_seconds[i]+' 秒 · 前 '+fixed(a)+' 米 · 左 '+fixed(b)+' 米';
+      if(p===chosen&&d.heading?.trajectory_yaw_right_deg)hint.textContent+=' · 朝向 '+yawLabel(d.heading.trajectory_yaw_right_deg[i]);
+      point.append(hint);
+    }
+  }
+  element('circle',{cx:x(0),cy:y(0),r:4,stroke:'#fff',fill:'#132732','stroke-width':2});
+  const legend=tag('div','driverLegend');
+  for(const p of [chosen,...paths.filter(p=>p!==chosen)]){
+    const label=tag('span','',p.label),line=tag('i');line.style.borderColor=p.color;
+    if(p.dash)line.style.borderTopStyle='dashed';
+    label.prepend(line);legend.append(label);
+  }
+  panel.append(svg,legend,tag('p','driverHint','空心圆是当前相机。每点相隔 0.5 秒。两轴独立缩放，注意左右偏差。'));
+  return panel;
+}
+function headingTable(d,open){
+  const details=tag('details','headingOutput'),table=tag('table','driverTable');
+  details.open=!!open;
+  const header=tag('tr');
+  const labelYaw=d.joint?'联合朝向':'学习朝向';
+  for(const label of ['时刻','前进（米）','左移（米）',labelYaw])header.append(tag('th','',label));
+  table.append(header);
+  for(const [i,[x,y]] of d.trajectories[d.selected].entries()){
+    const tr=tag('tr');
+    for(const v of ['+'+fixed(d.horizon_seconds[i],1)+' 秒',fixed(x),fixed(y),yawLabel(d.heading.trajectory_yaw_right_deg[i])]){
+      tr.append(tag('td','',v));
+    }
+    table.append(tr);
+  }
+  details.append(tag('summary','','首选位置与'+labelYaw+' · 未来 4 秒'),table,
+    tag('p','driverHint','表中每行是同一时刻的驾驶预测。朝向相对截止帧，左移为负表示向右。视频只取前 0.8 秒。'));
+  return details;
+}
+function driverPanel(j,item,index,other=null){
+  const box=$('drivers').children[index],d=item.driver,r=item.reference;
+  const trace=item.result?.info?.shared_feature_trace;
+  const stage=(r?'scored':j.finished?'finished':'early')+String(!!trace)+String(!!other);
+  if(!d||box.dataset.phase===stage)return;
+  const wasOpen=box.querySelector('.driverEvidence')?.open, tableOpen=box.querySelector('.headingOutput')?.open;
+  box.dataset.phase=stage;
+  const heading=tag('div','driverTitle');
+  heading.append(tag('b','',other?(index?'② ':'① ')+yawNames[j.trajectory]+' · 驾驶轨迹':clipName(item)+' · 驾驶轨迹'));
+  box.replaceChildren(heading);box.hidden=false;$('drivers').hidden=false;
+  $('drivers').classList.toggle('single',Array.from($('drivers').children).filter(a=>!a.hidden).length===1);
+  if(!d.available){
+    box.append(tag('p','driverNote',d.reason||'该任务没有驾驶预测。'));return;
+  }
+  heading.append(tag('span','','截止原帧 '+d.cutoff_frame+' · 车速 '+fixed(d.history_speed_mps.at(-1))+' 米/秒 · 提交至轨迹写入 '+secs(d.at-j.created)));
+  const grid=tag('div','driverGrid'),data=tag('div','driverData');
+  const role=isDriver(j.trajectory)?(d.camera?trajectory[j.trajectory]+' · 前 0.8 秒':'首选机位未生成'):j.trajectory==='straight'?'画面按截止车速直行':'画面按指定相机轨迹生成';
+  data.append(tag('b','good','首选 '+(d.selected+1)+' / 3　·　'+role));
+  if(j.horizon==='short'&&(d.camera||j.trajectory==='straight')){
+    const [forward,left]=d.camera?d.camera.xy_m.at(-1):[.8*d.history_speed_mps.at(-1),0];
+    const yaw=d.camera?d.camera.yaw_right_deg.at(-1):0;
+    const offset=(n,pos,neg,unit)=>Math.abs(n)<.005?'0'+unit:(n<0?neg:pos)+' '+fixed(Math.abs(n))+unit;
+    const position=(f,l,a)=>[offset(f,'前进','后退',' 米'),offset(l,'左移','右移',' 米'),yawLabel(a)].join(' · ');
+    data.append(tag('p','driverNote','请求 +0.8 秒　'+position(forward,left,yaw)+(d.camera?.stationary_hold?'（停车保持）':'')));
+    if(r?.recorded_08){
+      const [f,l]=r.recorded_08.xy_m,a=r.recorded_08.yaw_right_deg;
+      data.append(tag('p','driverNote','记录 +0.8 秒　'+position(f,l,a)),
+        tag('p','driverHint','位置误差 '+fixed(Math.hypot(f-forward,l-left))+' 米，朝向误差 '+fixed(yawError(a,yaw))+'°。'+(j.trajectory==='driver'?'低速时原版可能转得过多。':'')));
+    }else if(j.finished)data.append(tag('p','driverHint','+0.8 秒的记录机位缺失。位置误差和朝向误差未测。'));
+  }
+  if(r?.available){
+    const table=tag('table','driverTable');
+    for(const [i,cells] of [['误差（米）','8 点平均 ADE','4 秒终点 FDE'],['模型首选',fixed(r.ade_m),fixed(r.fde_m)],['恒速直行',fixed(r.baseline_ade_m),fixed(r.baseline_fde_m)]].entries()){
+      const tr=tag('tr');for(const v of cells)tr.append(tag(i?'td':'th','',v));table.append(tr);
+    }
+    data.append(table,tag('p','driverHint','表中评估未来 4 秒的轨迹。误差越小越好。蓝线来自融合定位估计，仅用于事后核验。'));
+  }else data.append(tag('p','driverNote',r?.reason||(j.finished?'记录轨迹未测。':'驾驶结果已返回。等待画面生成后核验记录轨迹。')));
+  if(d.heading?.trajectory_yaw_right_deg?.length===8)data.append(headingTable(d,tableOpen));
+  if(d.joint){
+    const chosen=d.joint.base_trajectories[d.joint.base_selected].at(-1);
+    const [x,y]=d.trajectories[d.selected].at(-1);
+    data.append(tag('p','driverNote','联合版沿用原分数与首选编号，重新计算 3 条轨迹。橙色虚线是校正前首选。两条首选在 +4 秒相距 '+fixed(Math.hypot(x-chosen[0],y-chosen[1]))+' 米。'));
+    const a=item.result?.info?.detail?.camera_adapter;
+    if(a)data.append(tag('p','driverNote',a.delta_rms>0
+      ?'相机条件已修正。+0.4 秒的权重为 '+fixed(a.gate[1],3)+'，+0.8 秒为 '+fixed(a.gate[2],3)+'。'
+      :'相机条件未改变。转角不超过 0.5° 时不启用修正。'));
+  }
+  const evidence=tag('details','driverEvidence');evidence.open=!!wasOpen;
+  const verified=trace?.packed_verified&&d.shared?.same_storage&&trace.sha256===d.shared.sha256;
+  evidence.append(tag('summary','',verified?'两路共享特征已核对 · 查看得分与来源':'候选得分与特征来源'),tag('p','',d.scores.map((score,i)=>'候选 '+(i+1)+'　'+fixed(score,4)).join('　·　')),tag('p','','模型按最高分选择。得分不代表碰撞概率。'));
+  if(d.shared){
+    if(verified)evidence.append(tag('p','','驾驶头、画面起点和 MiniWorld 视觉条件使用同一份截止特征。'));
+    if(d.shared.endpoint_ids)evidence.append(tag('p','','历史观测原帧 '+d.shared.endpoint_ids.join('、')));
+    evidence.append(tag('p','','截止编码编号 '+d.shared.call+' · 特征形状 '+d.shared.shape.join(' × ')),tag('code','','SHA-256 '+d.shared.sha256));
+  }
+  if(d.camera?.position_method)evidence.append(tag('p','',d.camera.position_method),tag('p','',d.camera.heading_method));
+  if(d.heading)headingEvidence(evidence,d.heading);
+  if(d.joint){
+    const adapter=item.result?.info?.detail?.camera_adapter;
+    evidence.append(tag('p','','分段路程同时使用原候选和历史车载信号。位置校正按记录设备和日期选择标定组。'));
+    evidence.append(tag('code','','位置和朝向联合权重 SHA-256 '+d.joint.checkpoint_sha256));
+    if(adapter)adapterEvidence(evidence,adapter);
+  }
+  if(d.camera?.visual){
+    const v=d.camera.visual;
+    evidence.append(tag('p','','历史画面配对可用 '+v.used+' / '+v.pairs.length+' 组。最终转速 '+fixed(d.camera.yaw_rate_dps)+'°/秒，右转为正。'));
+  }
+  if(r?.available&&Number.isFinite(r.max_alignment_error_ms))evidence.append(tag('p','','记录日期 '+r.date+' · 最大时间偏差 '+fixed(r.max_alignment_error_ms,3)+' 毫秒'));
+  data.append(evidence);grid.append(trajectoryPlot(d,r,other),data);box.append(grid);
+}
+function headingEvidence(evidence,h){
+  if(typeof h.source==='string')evidence.append(tag('p','','朝向来源 · '+h.source+'。'));
+  evidence.append(tag('p','','驾驶轨迹每 0.5 秒输出一点。画面每 0.1 秒使用一个朝向。'));
+  if(h.input_sha256)evidence.append(tag('code','','朝向输入 SHA-256 '+h.input_sha256));
+  if(h.contract!=='comma2k19/can16/joint-v1'&&h.checkpoint_sha256)evidence.append(tag('code','','朝向头权重 SHA-256 '+h.checkpoint_sha256));
+}
+function adapterEvidence(evidence,a){
+  evidence.append(tag('p','','相机条件适配器修正 MiniWorld 接收的射线编码。射线表示相机从哪里看向哪里。画面转动可能偏离请求。'));
+  if(Array.isArray(a.gate))evidence.append(tag('p','','0、+0.4、+0.8 秒的修正权重依次为 '+a.gate.map(k=>fixed(k,3)).join('、')+'。权重为 0 时保留原编码。'));
+  evidence.append(tag('p','','720 通道射线编码的修正幅度（均方根）为 '+fixed(a.delta_rms,6)+'。'),
+    tag('code','','相机适配器权重 SHA-256 '+a.checkpoint_sha256),
+    tag('code','','修正前射线 SHA-256 '+a.raw_ray_sha256),
+    tag('code','','修正后射线 SHA-256 '+a.adapted_ray_sha256));
+}
+function latency(info,published,created,started){
+  const s=info?.seconds||{}, m=s.modules||{}, rows=[];
+  if(Number.isFinite(started)&&Number.isFinite(created))rows.push(['排队等待',secs(Math.max(0,started-created))]);
+  if(Number.isFinite(s.compute))rows.push(['模型计算',secs(s.compute)]);
+  const parts=[['depthpro','DepthPro 编码'],['seed','起点映射'],['refiner','起点细化'],['driver','驾驶轨迹预测'],['heading','稳定朝向估计'],['heading_head','学习朝向预测'],['joint_driver','联合预测位置和朝向'],['camera_adapter','相机条件适配器'],['detail','跨帧细节'],['sampler.forward','去噪前向'],['vae','Wan 解码步']];
+  const shown=parts.filter(([k])=>Number.isFinite(m[k]?.seconds));
+  if(shown.length)for(const [k,label] of shown)rows.push(['　'+label+' ×'+m[k].calls,k.startsWith('heading')||k==='joint_driver'||k==='camera_adapter'?fixed(1000*m[k].seconds,2)+' 毫秒':secs(m[k].seconds)]);
+  else{
+    if(Number.isFinite(s.sampler))rows.push(['　去噪与缓存',secs(s.sampler)]);
+    if(Number.isFinite(s.wan))rows.push(['　Wan 解码',secs(s.wan)]);
+    if(Number.isFinite(s.input_depth_start)||Number.isFinite(s.conditioning))rows.push(['　编码与条件',secs((s.input_depth_start||0)+(s.conditioning||0))]);
+  }
+  if(Number.isFinite(s.select_and_save))rows.push(['　取帧保存',secs(s.select_and_save)]);
+  if(Number.isFinite(published?.encode_s))rows.push(['视频编码',secs(published.encode_s)]);
+  if(Number.isFinite(published?.at)&&Number.isFinite(created))rows.push(['提交到发布完成',secs(published.at-created)]);
+  if(Number.isFinite(info?.peak_GiB))rows.push(['峰值显存',info.peak_GiB.toFixed(2)+' GiB']);
+  return rows;
+}
+function detail(node,info,stages){
   if(!info)return;
-  const labels={input_depth_start:'输入、视觉编码和起点',conditioning:'相机条件和跨帧细节',sampler:'MiniWorld 去噪与缓存',wan:'Wan 解码',select_and_save:'取帧和保存',compute:'模型计算合计',total:'取帧保存完成'};
+  const labels={input_depth_start:info.seconds?.modules?.driver?'输入、编码、起点和驾驶':'输入、视觉编码和起点',conditioning:'相机条件和跨帧细节',sampler:'MiniWorld 去噪与缓存',wan:'Wan 解码',select_and_save:'取帧和保存',compute:'模型计算合计',total:'取帧保存完成'};
   const items=Object.entries(info.seconds||{}).filter(([k,v])=>Number.isFinite(v)).map(([k,v])=>[labels[k]||k,secs(v)]);
-  if(!items.length)return;
+  if(!items.length&&!stages.childElementCount)return;
   if(Number.isFinite(info.peak_GiB))items.push(['模型峰值显存',info.peak_GiB.toFixed(2)+' GiB']);
-  if(info.history)items.push(['输入帧数',info.history+' 帧']);
+  if(info.history)items.push(['画面分支历史',info.history+' 帧']);
+  if(info.shared_feature_trace)items.push(['驾驶分支历史',info.shared_feature_trace.driver_history+' 帧']);
   if(info.internal)items.push(['内部生成',info.internal+' 帧']);
   if(info.detail&&Number.isFinite(info.detail.coverage))items.push(['历史投影覆盖估计',(100*info.detail.coverage).toFixed(1)+'%']);
   if(info.trace?.commits)items.push(['干净缓存提交',info.trace.commits.length+' 块']);
-  const d=tag('details','meta'),grid=tag('div','stats');d.append(tag('summary','','查看模型计时'));for(const [k,v] of items)grid.append(tag('span','',k),tag('span','',v));d.append(grid);node.append(d);
+  const d=tag('details','meta'),grid=tag('div','stats');d.append(tag('summary','','查看模型计时'),stages);for(const [k,v] of items)grid.append(tag('span','',k),tag('span','',v));d.append(grid);node.append(d);
+}
+function showTiming(board,item,created){
+  const info=item.result.info,rows=latency(info,item.published,created,item.result.start);
+  board.stages.replaceChildren(...rows.flatMap(([k,v])=>[tag('span','',k),tag('span','',v)]));
+  board.stages.hidden=!rows.length;
+  detail(board.box,info,board.stages);
+}
+function comparable(j){
+  return j?.finished&&j.horizon==='short'&&j.items.length===1&&hasSpeed(j.items[0].source)
+    &&j.items[0].stage==='ready'&&j.items[0].published?.frames===9&&(j.trajectory==='straight'||isDriver(j.trajectory));
+}
+const sameFields=(a,b,keys)=>keys.every(k=>a?.[k]!=null&&JSON.stringify(a[k])===JSON.stringify(b?.[k]));
+const numbers=(values,n)=>Array.isArray(values)&&values.length===n&&values.every(Number.isFinite);
+const points=(p,n)=>Array.isArray(p)&&p.length===n&&p.every(xy=>numbers(xy,2));
+const digestProof=h=>typeof h==='string'&&/^[0-9a-f]{64}$/.test(h);
+function jointEvidence(j,d){
+  const c=d.camera,h=d.heading,z=d.joint,a=j.items[0].result.info.detail?.camera_adapter;
+  return h.contract==='comma2k19/can16/joint-v1'&&c.heading_mode==='driver_joint'&&a?.contract==='v2-joint/ray720/rank32/v1'&&
+    digestProof(z?.checkpoint_sha256)&&digestProof(z.input_sha256)&&sameFields(z,h,['checkpoint_sha256','input_sha256','contract'])&&
+    z.base_selected===d.selected&&numbers(z.base_scores,3)&&z.base_scores.every((v,i)=>v===d.scores[i])&&
+    Array.isArray(z.base_trajectories)&&z.base_trajectories.length===3&&z.base_trajectories.every(path=>points(path,8))&&
+    JSON.stringify(c.xy_m)===JSON.stringify(z.raw_xy_m)&&
+    d.trajectories[d.selected].every((p,i)=>p.every((v,k)=>v===c.raw_selected_xy_m?.[i]?.[k]))&&
+    c.xy_m[0].every(x=>x===0)&&c.yaw_right_deg[0]===0&&c.times_s[0]===0&&
+    c.xy_m[5].every((v,k)=>Math.abs(v-d.trajectories[d.selected][0][k])<=1e-6)&&
+    digestProof(a?.checkpoint_sha256)&&digestProof(a.raw_ray_sha256)&&digestProof(a.adapted_ray_sha256)&&
+    typeof a.method==='string'&&a.method.length>0&&numbers(a.gate,3)&&a.gate.every((v,i)=>
+      v>=0&&v<=1&&Math.abs(v-Math.min(1,Math.max(0,(Math.abs(c.yaw_right_deg[4*i])-.5)/2.5)))<=1e-5)&&
+    Number.isFinite(a.delta_rms)&&a.delta_rms>=0&&(a.delta_rms===0)===(a.raw_ray_sha256===a.adapted_ray_sha256)&&
+    (a.delta_rms===0||a.gate.some(v=>v>0));
+}
+function sharedProof(j,d){
+  const i=j.items[0],info=i.result.info,t=info.shared_feature_trace;
+  return d?.available&&d.seed===j.seed&&info.seed===j.seed&&info.trajectory===j.trajectory&&
+    info.source===i.source&&info.mode===j.mode&&t?.packed_verified&&t.same_storage&&d.shared?.same_storage&&
+    t.controls_camera===isDriver(j.trajectory)&&digestProof(t.sha256)&&numbers(t.calls,16)&&
+    new Set(t.calls).size===16&&t.call===t.calls.at(-1)&&sameFields(t,d.shared,['sha256','calls','endpoint_ids','shape','call']);
+}
+function sameInput(a,b){
+  if(!comparable(a)||!comparable(b)||a.trajectory===b.trajectory||a.mode!==b.mode||a.seed!==b.seed||a.items[0].source!==b.items[0].source)return false;
+  const left=a.items[0].result?.info,right=b.items[0].result?.info;
+  if(!['input_sha','start_sha','noise_sha'].every(key=>left?.[key]&&left[key]===right?.[key]))return false;
+  const x=a.items[0].driver,y=b.items[0].driver;
+  const cutoffA=x?.cutoff_frame??left.straight?.cutoff_frame,cutoffB=y?.cutoff_frame??right.straight?.cutoff_frame;
+  if(!Number.isInteger(cutoffA)||cutoffA!==cutoffB)return false;
+  const valid=d=>d?.available&&d.seed===a.seed&&numbers(d.history_timestamp_s,4)&&numbers(d.horizon_seconds,8)
+    &&Array.isArray(d.trajectories)&&d.trajectories.length===3&&d.trajectories.every(t=>points(t,8))
+    &&numbers(d.scores,3)&&d.selected===d.scores.indexOf(Math.max(...d.scores))&&d.selected===d.camera?.selected
+    &&points(d.camera.xy_m,9)&&numbers(d.camera.yaw_right_deg,9)&&numbers(d.camera.times_s,9);
+  for(const [j,d] of [[a,x],[b,y]]){
+    if(j.trajectory!=='driver_head'&&j.trajectory!=='driver_joint')continue;
+    const h=d?.heading;
+    if(!valid(d)||!h?.source||!h.checkpoint_sha256||!h.input_sha256||!h.right_positive
+      ||!numbers(h.trajectory_yaw_right_deg,8)||!numbers(h.trajectory_times_s,8)
+      ||!h.trajectory_times_s.every((t,i)=>t===d.horizon_seconds[i])
+      ||!numbers(h.steering_timestamp_s,16)||!numbers(h.steering_angle_deg,16)
+      ||!h.steering_timestamp_s.every(t=>t<=d.history_timestamp_s.at(-1))
+      ||!numbers(h.times_s,8)||!numbers(h.yaw_right_deg,8)||h.yaw_right_deg[4]!==h.trajectory_yaw_right_deg[0]
+      ||!h.times_s.every((t,i)=>Math.abs(t-(i+1)/10)<1e-6&&Math.abs(t-d.camera.times_s[i+1])<1e-6)
+      ||!h.yaw_right_deg.every((angle,i)=>Math.abs(angle-d.camera.yaw_right_deg[i+1])<1e-6))return false;
+    if(j.trajectory==='driver_joint'&&!jointEvidence(j,d))return false;
+  }
+  if(jointPair(a,b)){
+    // Compare the frozen RoadNavDP inputs and original candidates, not the refined trajectories.
+    const [model,baseline]=a.trajectory==='driver_joint'?[x,y]:[y,x];
+    const previous=a.trajectory==='driver_joint'?b:a;
+    if(!sharedProof(a,x)||!sharedProof(b,y)||baseline.joint||previous.items[0].result.info.detail?.camera_adapter||
+       !sameFields(left,right,['feature_sha','shared_noise_sha'])||!sameFields(x.shared,y.shared,['sha256','endpoint_ids','shape'])||
+       !sameFields(x,y,['source_sha256','history_ids','history_timestamp_s','history_speed_mps','speed_timestamp_s',
+         'encoder_weights_sha256','checkpoint_sha256','calibration_sha256','horizon_seconds','scores','selected'])||
+       !model.horizon_seconds.every((t,i)=>t===(i+1)/2)||
+       JSON.stringify(model.joint.base_trajectories)!==JSON.stringify(baseline.trajectories))return false;
+    if(previous.trajectory==='driver_head'&&(!digestProof(baseline.heading.checkpoint_sha256)||
+       !sameFields(x.heading,y.heading,['input_sha256','device','steering_timestamp_s','steering_angle_deg'])))return false;
+    if(previous.trajectory==='straight')return true;
+    if(!valid(baseline)||!sameFields(x.camera,y.camera,['times_s']))return false;
+    const path=baseline.trajectories[baseline.selected];
+    // Earlier driver cameras linearly interpolated the first two waypoints.
+    return baseline.camera.xy_m.every((p,i)=>p.every((v,k)=>{
+      const f=i/5,a=path[0][k],b=path[1][k];
+      const expected=baseline.camera.stationary_hold?0:f<=1?f*a:a+(b-a)*(f-1);
+      return Math.abs(v-expected)<1e-6;
+    }));
+  }
+  // Historical straight runs do not necessarily have a driver prediction.
+  if(!isDriver(a.trajectory)||!isDriver(b.trajectory))return true;
+  return valid(x)&&valid(y)&&sameFields(left,right,['feature_sha'])&&left.trajectory===a.trajectory&&right.trajectory===b.trajectory
+    &&sameFields(x,y,['source_sha256','history_ids','history_timestamp_s','history_speed_mps','speed_timestamp_s',
+      'encoder_weights_sha256','checkpoint_sha256','calibration_sha256','horizon_seconds','trajectories','scores','selected'])
+    &&sameFields(x.shared,y.shared,['sha256'])&&sameFields(x.camera,y.camera,['times_s','xy_m']);
+}
+function pairStats(a,b){
+  const table=$('pairStats'),items=[a.items[0],b.items[0]],r=items[0].reference?.recorded_08;
+  const refs=items.map(item=>item.reference);
+  const sameRecord=items.every(({driver:d,reference:v})=>v?.available&&v.cutoff_frame===d.cutoff_frame&&v.clip_sha256===d.source_sha256)
+    &&sameFields(refs[0],refs[1],['snapshot','route','folder','cutoff_timestamp_s','clip_sha256']);
+  const matched=sameRecord&&r?.frame===items[0].driver.cutoff_frame+16&&numbers(r.xy_m,2)&&Number.isFinite(r.yaw_right_deg)
+    &&sameFields(r,items[1].reference?.recorded_08,['frame','xy_m','yaw_right_deg']);
+  const note=matched?'融合定位记录 · 原帧 '+r.frame+' · '+yawLabel(r.yaw_right_deg):'缺少一致的定位记录，误差未测';
+  table.hidden=false;
+  table.replaceChildren(tag('caption','','+0.8 秒机位核验　'+note+'。误差按相机请求计算，不代表画质。'));
+  function row(cells,header=false){
+    const tr=tag('tr');for(const text of cells)tr.append(tag(header?'th':'td','',text));table.append(tr);
+  }
+  row(['画面顺序','请求朝向','朝向误差','位置误差'],true);
+  for(const [i,j] of [a,b].entries()){
+    const c=items[i].driver.camera,yaw=c.yaw_right_deg.at(-1),[x,y]=c.xy_m.at(-1);
+    row([(i?'② ':'① ')+yawNames[j.trajectory],yawLabel(yaw),
+      matched?fixed(yawError(yaw,r.yaw_right_deg))+'°':'未测',matched?fixed(Math.hypot(x-r.xy_m[0],y-r.xy_m[1]))+' 米':'未测']);
+  }
+  if(!jointPair(a,b))return;
+  const trajectoryTable=$('pairTrajectory'),ref=refs[0];
+  const matchedLong=sameRecord&&points(ref.trajectory,8)&&numbers(ref.future_frame_indices,8)
+    &&ref.future_frame_indices.every((frame,i)=>frame===ref.cutoff_frame+10*(i+1))
+    &&sameFields(ref,refs[1],['future_frame_indices','future_timestamp_s','trajectory']);
+  const matchedAngles=matchedLong&&numbers(ref.recorded_yaw_right_deg,8)&&sameFields(ref,refs[1],['recorded_yaw_right_deg']);
+  trajectoryTable.hidden=false;
+  const head=tag('tr');
+  for(const label of ['首选轨迹','平均距离 ADE','末点距离 FDE','平均角差','末点角差'])head.append(tag('th','',label));
+  trajectoryTable.replaceChildren(tag('caption','','未来 4 秒 · 每 0.5 秒一个点，共 8 点。误差越小越好。'+
+    (!matchedLong?'缺少相同记录，误差未测。':!matchedAngles?'缺少同一组记录朝向，角差未测。':'')),head);
+  const mean=xs=>xs.reduce((s,x)=>s+x,0)/xs.length;
+  for(const [i,j] of [a,b].entries()){
+    const d=items[i].driver,pred=d.heading?.trajectory_yaw_right_deg;
+    const distances=matchedLong?d.trajectories[d.selected].map(([x,y],k)=>Math.hypot(x-ref.trajectory[k][0],y-ref.trajectory[k][1])):null;
+    const angles=matchedAngles&&numbers(pred,8)?pred.map((v,k)=>yawError(v,ref.recorded_yaw_right_deg[k])):null;
+    const tr=tag('tr');
+    for(const text of [(i?'② ':'① ')+yawNames[j.trajectory],distances?fixed(mean(distances))+' 米':'未测',
+      distances?fixed(distances.at(-1))+' 米':'未测',angles?fixed(mean(angles))+'°':'未测',angles?fixed(angles.at(-1))+'°':'未测']){
+      tr.append(tag('td','',text));
+    }
+    trajectoryTable.append(tr);
+  }
+}
+function pairControls(j){
+  $('pairTools').hidden=!comparable(j)||(!against&&!driverReady('driver'));
+  if($('pairTools').hidden)return;
+  if(against&&!sameInput(j,against)){
+    against=null;jobAddress(j.id);err('同帧核验未通过。请用相同的录像、截止帧和种子重新生成。需核对原始候选、得分、首选及各版本的模型记录。');
+  }
+  for(const [id,target] of Object.entries(yawTargets(j.trajectory))){
+    $(id).hidden=!!against||!driverReady(target);
+    $(id).textContent='对比'+yawNames[target];
+  }
+  if(!against){
+    $('pairText').textContent='沿用本次录像、截止帧、模式和种子。';
+    $('pairButton').textContent=isDriver(j.trajectory)?'生成恒速直行对照':'对比驾驶首选 · 原朝向';
+    return;
+  }
+  const other=against.items[0],p=other.published;
+  $('cards').classList.remove('single');$('cards').classList.add('paired');
+  pairView=addCard(other,false);
+  pairView.canvas.width=p.width;pairView.canvas.height=p.height;
+  pairView.status.textContent='对照';pairView.status.className='signal aqua';
+  pairView.holder.replaceChildren(pairView.canvas,tag('div','overlay',trajectory[against.trajectory]+' · 模型生成'));
+  pairView.fill.style.width='100%';
+  const link=tag('a','','打开对照记录 ↗');link.href='?job='+against.id;link.target='_blank';link.rel='noopener';
+  pairView.timing.append(tag('span','','推理 '+secs(other.result.inference_s)),tag('span','','提交到就绪 '+secs(p.at-against.created)),link);
+  showTiming(pairView,other,against.created);
+  if(!j.items[0].driver&&other.driver)driverPanel(against,other,0);
+  const yawPair=isDriver(j.trajectory)&&isDriver(against.trajectory);
+  const cutoff=j.items[0].driver?.cutoff_frame??other.driver?.cutoff_frame;
+  $('pairText').textContent='截止原帧 '+cutoff+' · 已核对输入、起点和噪声。'+(yawPair?'三条候选、得分、首选与 9 帧位置一致，只换朝向估计。':j.items[0].driver?'下方轨迹对应本次任务。':'下方轨迹来自对照任务。');
+  if(yawPair){
+    pairStats(j,against);
+    if(jointPair(j,against)){
+      $('pairText').textContent='截止原帧 '+cutoff+' · 已核对输入、视觉特征、起点和噪声。原始三条候选、分数与首选编号一致。联合版重新计算位置、朝向和生成条件。';
+      if(j.trajectory==='driver_head'||against.trajectory==='driver_head')$('pairText').textContent+='两版使用相同的历史车速和方向盘角。';
+    }else if(j.trajectory==='driver_head'||against.trajectory==='driver_head'){
+      $('pairText').textContent+='学习版另读历史方向盘转角和设备类别。';
+      if(against.trajectory==='driver_head'){
+        const info=headingTable(other.driver,false);
+        headingEvidence(info,other.driver.heading);
+        $('drivers').querySelector('.driverData')?.append(info);
+      }
+    }
+  }
+  $('pairButton').textContent='退出对比';
 }
 function update(j){
   const before=job?.finished&&boards.some(b=>b.ready);job=j;
   $('title').textContent=j.finished?(j.items.some(i=>i.stage==='failed')?'任务结束 · 请查看提示':j.items.length===1?'生成结果':'同步对比'):'正在生成 · '+j.items.filter(i=>i.stage==='ready').length+' / '+j.items.length+' 路已完成';
   let count=0;
   for(const [i,x] of j.items.entries()){
+    driverPanel(j,x,i);
     const b=boards[i];b.status.textContent=phase[x.stage];b.status.className='signal '+(x.stage==='ready'?'good':x.error?'warn':'aqua');
     if(x.stage==='ready'){
       count++;
       if(b.ready)continue;
       b.ready=true;b.fill.style.width='100%';b.canvas.width=x.published.width;b.canvas.height=x.published.height;
-      b.holder.replaceChildren(b.canvas,tag('div','overlay','模型生成'));
+      setTotal(x.published.frames);
+      const straight=x.result.info?.straight;
+      const label=isDriver(j.trajectory)?trajectory[j.trajectory]+' · 模型生成':Number.isFinite(straight?.speed_mps)&&Number.isFinite(straight?.distance_m)
+        ?'模型生成 · '+straight.speed_mps.toFixed(2)+' 米/秒 · 预计直行 '+straight.distance_m.toFixed(2)+' 米':'模型生成';
+      b.holder.replaceChildren(b.canvas,tag('div','overlay',label));
       const link=tag('a','','下载 MP4 ↓');link.href='/api/jobs/'+j.id+'/'+i+'/video.mp4';link.download=x.source+'-'+j.mode+'-'+j.trajectory+'.mp4';
       b.timing.replaceChildren(tag('span','','推理 '+secs(x.result.inference_s)),tag('span','','视频编码 '+secs(x.published.encode_s)),tag('span','','提交到就绪 '+secs(x.published.at-j.created)),link);
-      detail(b.box,x.result.info);
+      delete b.timing.dataset.start;
+      showTiming(b,x,j.created);
       if(!j.finished)paint(0).catch(err)
-    }else if(x.error){b.timing.className='timing err';b.timing.textContent=x.error.message}
+    }else if(x.error){delete b.timing.dataset.start;b.timing.className='timing err';b.timing.textContent=x.error.message}
     else{
       const p=x.progress;const done=p?.total>0?(p.done===0?'提取特征和去噪':'已解码 '+p.done+' / '+p.total+' 内部帧'):'模型准备中';
       b.fill.style.width=(p?.total>0?100*p.done/p.total:0)+'%';
+      if(p?.total>0)b.timing.dataset.start=p.start;else delete b.timing.dataset.start;
+      b.timing.dataset.prefix=done;
       b.timing.textContent=x.stage==='queued'?'等待 GPU 按顺序处理':x.stage==='encoding'?'已生成，正在编码视频':done+' · 已运行 '+secs(Math.max(0,j.server_time-p.start));
     }
   }
-  if(j.finished&&count>0&&!before){$('transport').hidden=false;start(0)}
-  $('statusnote').textContent=j.finished?(count>0?'当前显示已完成的 '+count+' 路。用时间轴同步查看同一机位。左右方向键可逐帧查看。':'没有可播放的画面。请查看上方错误。'):'每次只处理一路。页面会自动更新。切换输入不会修改已提交的任务。';
+  if(j.finished&&count>0&&!before){pairControls(j);$('transport').hidden=false;start(0)}
+  if(pairView){
+    if(jointPair(j,against)&&isDriver(j.trajectory)&&isDriver(against.trajectory)){
+      if($('drivers').children.length===1)$('drivers').append(tag('div','driverPanel'));
+      driverPanel(j,j.items[0],0,against.items[0].driver);
+      driverPanel(against,against.items[0],1,j.items[0].driver);
+    }
+    $('title').textContent=isDriver(j.trajectory)&&isDriver(against.trajectory)
+      ?'同帧对比 · '+yawNames[j.trajectory]+'与'+yawNames[against.trajectory]:'同帧对比 · 驾驶首选与恒速直行';
+    $('subtitle').textContent='① '+trajectory[j.trajectory]+'　② '+trajectory[against.trajectory]+'　·　'+modes[j.mode]+'　·　种子 '+j.seed;
+  }
+  $('statusnote').textContent=j.finished?(count>0?(pairView?'两幅画面均由模型生成。用时间轴对比同一时刻。':'当前显示已完成的 '+count+' 路。用时间轴查看相同的预测时刻。')+'左右方向键可逐帧查看。':'没有可播放的画面。请查看上方错误。'):'每次只处理一路。页面会自动更新。切换输入不会修改已提交的任务。';
+  if(j.finished&&count>0&&jointPair(j,against))$('statusnote').textContent+=' 机位角差只衡量请求朝向。画面实际转角与画质在此处未测。';
 }
 async function paint(n){
   const token=++version, id=active;frame=n;
-  const targets=boards.map((b,i)=>[b,i]).filter(([b])=>b.ready);if(!targets.length)return;
-  const out=await Promise.all(targets.map(([b,i])=>new Promise((resolve,reject)=>{
-    const im=new Image();im.onload=()=>resolve([b,im]);im.onerror=()=>reject(Error('第 '+n+' 帧加载失败。'));im.src='/api/jobs/'+id+'/'+i+'/frames/'+n+'.png';
+  const targets=boards.map((b,i)=>[b,i,id]).filter(([b])=>b.ready);if(!targets.length)return;
+  if(pairView)targets.push([pairView,0,against.id]);
+  const out=await Promise.all(targets.map(([b,i,sourceId])=>new Promise((resolve,reject)=>{
+    const im=new Image();im.onload=()=>resolve([b,im]);im.onerror=()=>reject(Error('第 '+n+' 帧加载失败。'));im.src='/api/jobs/'+sourceId+'/'+i+'/frames/'+n+'.png';
   })));
   if(token!==version||active!==id)return;
-  for(const [b,img] of out)b.canvas.getContext('2d').drawImage(img,0,0);
-  $('timeline').value=n;$('pos').textContent='第 '+n+' / 60 帧　'+(n/10).toFixed(1)+' 秒';
+  for(const [b,img] of out){
+    b.canvas.getContext('2d').drawImage(img,0,0);
+    const j=b===pairView?against:job,index=b===pairView?0:boards.indexOf(b);
+    const yaw=j.items[index].driver?.camera?.yaw_right_deg?.[n];
+    if(isDriver(j.trajectory)&&Number.isFinite(yaw)){
+      const side=pairView?(b===pairView?'② ':'① '):'';
+      b.holder.querySelector('.overlay').textContent=side+trajectory[j.trajectory]+' · 请求 '+yawLabel(yaw);
+    }
+  }
+  $('timeline').value=n;$('pos').textContent='第 '+n+' / '+(total-1)+' 帧　'+(n/10).toFixed(1)+' 秒';
 }
 async function start(n){
   stop();playing=true;$('play').textContent='Ⅱ 暂停';const id=active;
   async function loop(k){
     const t=performance.now();const call=version+1;try{await paint(k)}catch(e){stop();err(e);return}
-    if(playing&&version===call&&id===active)tick=setTimeout(()=>loop((k+1)%61),Math.max(0,100/Number($('speed').value)-(performance.now()-t)));
+    if(playing&&version===call&&id===active)tick=setTimeout(()=>loop((k+1)%total),Math.max(0,100/Number($('speed').value)-(performance.now()-t)));
   }
   loop(n)
 }
-function seek(n){stop();paint(Math.max(0,Math.min(60,n))).catch(err)}
+function seek(n){stop();paint(Math.max(0,Math.min(total-1,n))).catch(err)}
 $('timeline').oninput=e=>seek(Number(e.target.value));$('play').onclick=()=>playing?stop():start(frame);$('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);
 document.addEventListener('keydown',e=>{if($('transport').hidden||['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(frame+(e.key==='ArrowLeft'?-1:1))}});
 for(const b of all('#modes button'))b.onclick=()=>{mode=b.dataset.key;prepare()};
 for(const b of all('#compare button'))b.onclick=()=>{
   multi=b.dataset.key==='multi';
   if(!multi)selected=[selected[0]||'day'];
-  else if(selected.length<2){if(!selected.length)selected=['day'];selected.push(selected[0]==='nuscenes'?'day':'nuscenes')}
+  else if(selected.length<2){if(!selected.length)selected=['day'];selected.push(($('trajectory').value==='straight'||isDriver($('trajectory').value))?(selected[0]==='day'?'night':'day'):(selected[0]==='nuscenes'?'day':'nuscenes'))}
   prepare();
 };
-$('trajectory').onchange=prepare;
-async function load(id){
-  const j=await api('/api/jobs/'+id);
+$('trajectory').onchange=()=>{
+  if(isDriver($('trajectory').value)){
+    $('horizon').value='short';
+    if(mode==='dense')mode='fast';
+  }
+  prepare();
+};
+$('horizon').onchange=()=>{
+  if($('horizon').value==='short'&&mode==='dense')mode='fast';
+  prepare();
+};
+$('dataset').onchange=e=>{
+  const id=e.target.value;
+  if(!id)return;
+  if(!multi){selected=[id]}
+  else if(!selected.includes(id)){
+    if(selected.length>=4){e.target.value='';return err('最多同时比较四路，请先移除一路。')}
+    selected.push(id);
+  }
+  prepare();
+};
+function restore(j){
   selected=j.items.map(x=>x.source);multi=selected.length>1;mode=j.mode;$('trajectory').value=j.trajectory;$('seed').value=j.seed;
-  sources();newJob(j);update(j)
+  $('forwards').value=j.forwards?String(j.forwards):'';$('decode_calls').value=String(j.decode_calls||8);
+  $('horizon').value=j.horizon==='short'?'short':'long';
+  sources();
+}
+async function load(id,otherId){
+  const n=++loadNumber;
+  err('');
+  const j=await api('/api/jobs/'+id);
+  let other=null;
+  if(jobPattern.test(otherId)){
+    try{other=await api('/api/jobs/'+otherId)}
+    catch(e){if(n===loadNumber)err('对照记录不可用，仅显示主任务。')}
+  }
+  if(n!==loadNumber)return;
+  restore(j);newJob(j,other);update(j);
 }
 $('history').onchange=()=>{$('history').value?load($('history').value).catch(err):showInput()};
-$('run').onclick=async()=>{
-  const seed=$('seed').valueAsNumber;if(!Number.isInteger(seed)||seed<0||seed>=2147483648)return err('请输入 0 到 2147483647 的整数。');
+async function submit(other=null,target=$('trajectory').value){
+  if(sending)return;
+  if(isDriver(target)&&!driverReady(target))return err('当前服务暂不支持此驾驶模式。');
+  const seed=other?.seed??$('seed').valueAsNumber;if(!Number.isInteger(seed)||seed<0||seed>=2147483648)return err('请输入 0 到 2147483647 的整数。');
+  const n=++loadNumber;
   sending=true;eligibility();err('');
   try{
-    const j=await api('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sources:selected,mode,trajectory:$('trajectory').value,seed})});
-    newJob(j);await refresh();if(innerWidth<880)$('screen').scrollIntoView({behavior:'smooth'});
+    // 只有改动开关时才带上新字段，默认档位与旧服务兼容。
+    const extra={};
+    if($('horizon').value==='short'){
+      extra.horizon='short';
+    }else{
+      if($('forwards').value)extra.forwards=Number($('forwards').value);
+      if(Number($('decode_calls').value)!==8)extra.decode_calls=Number($('decode_calls').value);
+    }
+    const args=other?{sources:[other.items[0].source],mode:other.mode,seed,horizon:'short',trajectory:target}:{sources:selected,mode,trajectory:target,seed,...extra};
+    const j=await api('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args)});
+    if(n!==loadNumber)return;
+    restore(j);newJob(j,other);$('title').textContent='任务已提交';await pollJob();
+    if(innerWidth<880)$('screen').scrollIntoView({behavior:'smooth'});
   }catch(e){err(e)}finally{sending=false;eligibility()}
+}
+$('run').onclick=()=>submit();
+for(const id of ['pairJointButton','pairHeadButton','pairYawButton'])$(id).onclick=()=>{
+  if(!pairView&&comparable(job))submit(job,yawTargets(job.trajectory)[id]);
 };
+$('pairButton').onclick=()=>{
+  if(pairView){newJob(job);update(job);eligibility()}
+  else if(comparable(job))submit(job,isDriver(job.trajectory)?'straight':'driver');
+};
+async function pollJob(){
+  if(fetchingStatus||!active||job?.finished)return;
+  const id=active,request=loadNumber;
+  fetchingStatus=true;
+  try{
+    const j=await api('/api/jobs/'+id);
+    if(id===active&&request===loadNumber)update(j);
+  }finally{fetchingStatus=false}
+}
 async function refresh(){
   if(polling)return;polling=true;
   try{
     const c=await api('/api/catalog');const first=!config,old=config;config=c;
+    if($('health').dataset.state==='disconnected')err('');
     $('health').dataset.state=c.worker;$('health').textContent=({ready:'GPU 就绪',loading:'正在加载模型',offline:'等待推理进程',busy:'GPU 工作中'})[c.worker];
-    if(first||JSON.stringify(c.sources)!==JSON.stringify(old.sources))sources();
+    const changed=first||Object.keys(yawNames).some(k=>c.capabilities?.[k]!==old.capabilities?.[k]);
+    if(changed||JSON.stringify(c.sources)!==JSON.stringify(old.sources))sources();
+    if(!first&&changed&&job?.finished&&!pairView)pairControls(job);
     if(first||JSON.stringify(c.history)!==JSON.stringify(old.history)){
       $('history').replaceChildren(new Option('输入预览',''));
       for(const x of c.history){
         const t=new Date(x.created*1000).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-        $('history').add(new Option(t+'　'+modes[x.mode]+' · '+trajectory[x.trajectory]+' · '+x.names.join(' / '),x.id))
+        $('history').add(new Option(t+'　'+modes[x.mode]+' · '+trajectory[x.trajectory]+' · '+x.names.map(name=>clipName({name})).join(' / '),x.id))
       }
-      $('history').value=active;
+      markHistory();
     }
-    if(first){if(c.history.length)await load(c.history[0].id);else showInput()}
-    else if(active&&!job?.finished){const id=active,j=await api('/api/jobs/'+id);if(id===active)update(j)}
+    if(first){
+      const pinned=new URL(location.href).searchParams.get('job');
+      if(jobPattern.test(pinned)){
+        try{await load(pinned,new URL(location.href).searchParams.get('against'))}
+        catch(e){showInput();err('指定记录不可用。请从最近生成记录选择，或重新生成。')}
+      }else if(c.history.length)await load(c.history[0].id);
+      else showInput()
+    }
+    else if(active&&!job?.finished)await pollJob();
     eligibility()
-  }catch(e){$('health').textContent='服务连接中断';$('run').disabled=true;err(e)}finally{polling=false}
+  }catch(e){
+    $('health').dataset.state='disconnected';$('health').textContent='服务连接中断';
+    $('run').disabled=true;
+    err('暂时无法读取 '+location.host+' 的数据，正在自动重连。')
+  }finally{polling=false}
 }
-refresh();setInterval(refresh,1150);
+if(location.protocol==='file:'){
+  // The dataset, preview frames and job URLs all require the local HTTP service.
+  const dest=new URL('http://127.0.0.1:8782/');
+  const pinned=new URL(location.href).searchParams.get('job');
+  if(jobPattern.test(pinned))dest.searchParams.set('job',pinned);
+  const other=new URL(location.href).searchParams.get('against');
+  if(jobPattern.test(other))dest.searchParams.set('against',other);
+  $('health').textContent='正在打开本机工作台';
+  const link=tag('a','','打开 8782 工作台并加载数据集');
+  link.href=dest.href;
+  $('statusnote').replaceChildren(link);
+  location.replace(dest.href);
+}else{
+  refresh();setInterval(refresh,1150);
+  // Request only the active job between catalog updates. Driver data can arrive before the video.
+  setInterval(()=>{if(config?.capabilities?.driver&&job&&!job.finished)pollJob().catch(err)},180);
+}
+// 运行中的计时每 0.2 秒自增，不必等下一次轮询。
+setInterval(()=>{
+  for(const b of boards){
+    const s=b.timing?.dataset?.start;
+    if(s)b.timing.textContent=(b.timing.dataset.prefix||'推理中')+' · 已运行 '+secs(Math.max(0,Date.now()/1000-Number(s)));
+  }
+},200);
 </script></html>

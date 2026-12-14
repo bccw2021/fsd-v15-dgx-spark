@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从 0.8 秒到 5.6 秒：V1 与 V2 的结构差异与时延账目</title>
+<style>
+:root{
+  color-scheme: light;
+  --surface:#ffffff; --surface-2:#f5f7f9; --card:#ffffff;
+  --text:#191919; --text-2:#5c6570; --line:#d7dde4; --line-2:#e8edf2;
+  --blue:#257de0; --orange:#f47230; --aqua:#00b894; --gray:#8b95a1;
+  --blue-soft:#e9f2fd; --orange-soft:#fdeee5; --aqua-soft:#e3f7f2; --gray-soft:#eef1f4;
+  --code:#f0f3f6;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --surface:#14171a; --surface-2:#1a1e22; --card:#191d21;
+    --text:#efefef; --text-2:#9c9c9c; --line:#333a41; --line-2:#252b31;
+    --blue:#338ced; --orange:#e76624; --aqua:#00a888; --gray:#8b95a1;
+    --blue-soft:#16283c; --orange-soft:#33211a; --aqua-soft:#122e2a; --gray-soft:#242a30;
+    --code:#22282e;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface);color:var(--text);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:44px 22px 80px}
+h1{font-size:31px;line-height:1.35;margin:0 0 10px;letter-spacing:.01em}
+h2{font-size:22px;margin:44px 0 12px;padding-top:12px;border-top:1px solid var(--line-2)}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:12px 0}
+.lead{font-size:17px;color:var(--text-2);margin:0 0 8px}
+.meta{font-size:13.5px;color:var(--text-2);margin:0 0 26px}
+nav.toc{background:var(--surface-2);border:1px solid var(--line-2);border-radius:14px;padding:16px 20px;margin:22px 0 8px;font-size:14.5px}
+nav.toc ol{margin:8px 0 0;padding-left:22px;columns:2;column-gap:34px}
+nav.toc li{margin:5px 0;break-inside:avoid}
+nav.toc a{text-decoration:none;color:var(--text)}
+nav.toc a:hover{color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:18px 20px;margin:16px 0}
+.note{border-left:3px solid var(--blue);background:var(--blue-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+.warn{border-left:3px solid var(--orange);background:var(--orange-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+figure{margin:26px 0 30px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:14px;padding:18px 14px 10px;overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:680px}
+figcaption{font-size:13.5px;color:var(--text-2);padding:10px 8px 4px;line-height:1.65}
+figcaption b{color:var(--text)}
+svg text{font-family:inherit;font-size:13px;fill:var(--text)}
+svg .t2{fill:var(--text-2);font-size:12px}
+code{background:var(--code);border-radius:5px;padding:1px 5px;font-size:14px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line-2);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:650;color:var(--text-2);font-size:14px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--surface-2)}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--text-2);margin-left:6px;vertical-align:2px}
+.footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line-2);font-size:13.5px;color:var(--text-2)}
+@media (max-width:720px){nav.toc ol{columns:1}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>从 0.8 秒到 5.6 秒：V1 与 V2 的结构差异与时延账目</h1>
+<p class="lead">V1 的推理曾经只要 0.8 秒。现在的在线链路是 5.6 秒。这份文档把两代结构并排放，并说明这 4.8 秒差在哪里——其中一部分是真实的工作量，另一部分是口径，只有很小一部分能靠算子优化拿回来。</p>
+<p class="meta">数字来源：<code>runs/v2-latency-20261211/</code>（本轮实测与门槛）· <code>V1/README.md</code> 与 <code>V1/index.html</code>（封存交付快照）· <code>V2/README.md</code> 与 <code>docs/V2-网络结构详解.html</code>（结构描述）· 8782 一次真实任务记录</p>
+
+<nav class="toc">
+<strong>目录</strong>
+<ol>
+<li><a href="#summary">结论先行</a></li>
+<li><a href="#shapes">两代结构并排</a></li>
+<li><a href="#pipeline">当前链路逐段</a></li>
+<li><a href="#ledger">时延账目</a></li>
+<li><a href="#caliber">0.8 秒的口径</a></li>
+<li><a href="#linear">为什么 6 秒时域贵 7.6 倍</a></li>
+<li><a href="#compile">编译的收益与暖机的坑</a></li>
+<li><a href="#gate">实拍门槛</a></li>
+<li><a href="#repro">复现与文件</a></li>
+<li><a href="#limits">局限</a></li>
+</ol>
+</nav>
+
+<h2 id="summary">结论先行</h2>
+
+<div class="card">
+<p><strong>一、0.8 秒与 5.6 秒不是同一把尺子。</strong>V1 的交付文档写的是「64 个窗口的『采样加解码』均小于 0.8 秒，此项省略观测编码和条件准备」。同口径的 V1 全链路中位数是 <strong>1.226 秒</strong>（811 次推理，P95 1.370 秒）。</p>
+<p><strong>二、同尺对比是 1.226 → 5.61 秒，差 4.6 倍。</strong>其中最大的一项是未来帧数：8 帧 → 61 帧，<strong>7.6 倍</strong>。解码是逐帧因果的，帧数基本线性地乘到耗时上。</p>
+<p><strong>三、结构确实变了，但方向是「把后处理搬进条件」。</strong>V1 按「直行 + 其他五种相机模式」分别出图，只有直行模式再走一遍纹理与运动细节恢复，转头画面靠离线旋转投影改善。V2 把相机运动写成位姿射线与可见性条件，一次生成就覆盖所有轨迹，细节恢复变成 64 个通道的条件，不再有事后投影。</p>
+<p><strong>四、算子优化已经做到 9.30 → 5.61 秒（1.66 倍）。</strong>再往下不是算子问题：工作量本身是 V1 的 7.6 倍。要回到 1 秒量级，要动的是时域长度，不是内核。</p>
+</div>
+
+<h2 id="shapes">两代结构并排</h2>
+
+<p>你给出的那张早期流程图，对应的是 V1：Depth Pro 2 特征 → MiniWorld 生成 → Wan 解码 → 直行模式单独恢复细节、其余五种模式直接显示 → 再对转头画面做离线旋转投影。它的隐含前提是：<em>相机看哪里，由「模式」决定，而模式是生成之后才处理的事</em>。</p>
+
+<p>V2 把这件事提前到了条件里：同一份视觉特征先被压成起点潜码，再和相机射线、可见性、跨帧细节一起打包，MiniWorld 在生成时就知道镜头要往哪转、转多少。</p>
+
+<figure>
+<svg viewBox="0 0 1040 430" role="img" aria-label="V1 与 V2 结构对照：V1 在生成后按模式处理并做事后投影，V2 把相机运动写进条件，一次生成覆盖所有轨迹">
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--text-2)"/>
+    </marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" style="fill:var(--blue)"/>
+    </marker>
+  </defs>
+
+  <text x="14" y="26" style="font-weight:650">V1 · 先生成，再按模式补</text>
+
+  <rect x="14" y="44" width="150" height="64" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="89" y="70" text-anchor="middle">4 帧历史</text>
+  <text x="89" y="90" text-anchor="middle" class="t2">0.3 秒 · 256×448</text>
+
+  <rect x="196" y="44" width="150" height="64" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="271" y="70" text-anchor="middle">Depth Pro 2-S</text>
+  <text x="271" y="90" text-anchor="middle" class="t2">冻结编码</text>
+
+  <rect x="378" y="44" width="150" height="64" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="453" y="70" text-anchor="middle">MiniWorld</text>
+  <text x="453" y="90" text-anchor="middle" class="t2">两块 × 八步</text>
+
+  <rect x="560" y="44" width="130" height="64" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="625" y="78" text-anchor="middle">Wan 解码</text>
+  <text x="625" y="96" text-anchor="middle" class="t2">8 帧 · 0.8 秒</text>
+
+  <rect x="722" y="20" width="290" height="52" rx="9" style="fill:var(--aqua-soft);stroke:var(--line)"/>
+  <text x="867" y="43" text-anchor="middle">直行模式：细节恢复分支</text>
+  <text x="867" y="61" text-anchor="middle" class="t2">历史画面 + 浅层特征 → 更清晰的画面</text>
+
+  <rect x="722" y="82" width="290" height="52" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="867" y="105" text-anchor="middle">其余五种模式：直接显示生成画面</text>
+  <text x="867" y="123" text-anchor="middle" class="t2">转头画面另做离线旋转投影</text>
+
+  <path d="M164,76 L194,76" style="stroke:var(--text-2);fill:none" marker-end="url(#a1)"/>
+  <path d="M346,76 L376,76" style="stroke:var(--text-2);fill:none" marker-end="url(#a1)"/>
+  <path d="M528,76 L558,76" style="stroke:var(--text-2);fill:none" marker-end="url(#a1)"/>
+  <path d="M690,66 L720,50" style="stroke:var(--text-2);fill:none" marker-end="url(#a1)"/>
+  <path d="M690,86 L720,104" style="stroke:var(--text-2);fill:none" marker-end="url(#a1)"/>
+
+  <text x="14" y="196" style="font-weight:650">V2 · 把相机运动写进条件，一次生成</text>
+
+  <rect x="14" y="214" width="150" height="64" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="89" y="240" text-anchor="middle">16 帧历史</text>
+  <text x="89" y="260" text-anchor="middle" class="t2">0.1 秒间隔</text>
+
+  <rect x="196" y="214" width="168" height="64" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="280" y="240" text-anchor="middle">DepthPro2-UVE</text>
+  <text x="280" y="260" text-anchor="middle" class="t2">流式 · 4 帧一窗</text>
+
+  <rect x="396" y="214" width="150" height="64" rx="9" style="fill:var(--blue-soft);stroke:var(--blue)"/>
+  <text x="471" y="234" text-anchor="middle">条件包</text>
+  <text x="471" y="252" text-anchor="middle" class="t2">1172 通道</text>
+  <text x="471" y="269" text-anchor="middle" class="t2">射线 / 可见性 / 细节</text>
+
+  <rect x="578" y="214" width="150" height="64" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="653" y="240" text-anchor="middle">MiniWorld</text>
+  <text x="653" y="260" text-anchor="middle" class="t2">流式 · 17 次前向</text>
+
+  <rect x="760" y="214" width="160" height="64" rx="9" style="fill:var(--gray-soft);stroke:var(--line)"/>
+  <text x="840" y="240" text-anchor="middle">Wan 流式解码</text>
+  <text x="840" y="260" text-anchor="middle" class="t2">61 帧 · 6.0 秒</text>
+
+  <rect x="396" y="310" width="524" height="52" rx="9" style="fill:var(--surface);stroke:var(--line)"/>
+  <text x="658" y="333" text-anchor="middle">所有轨迹共用一次生成：直行、转头、绕行都由射线条件决定</text>
+  <text x="658" y="351" text-anchor="middle" class="t2">不再按模式重生成，也不再有事后旋转投影</text>
+
+  <path d="M164,246 L194,246" style="stroke:var(--text-2);fill:none" marker-end="url(#a1)"/>
+  <path d="M364,246 L394,246" style="stroke:var(--blue);fill:none" marker-end="url(#a2)"/>
+  <path d="M546,246 L576,246" style="stroke:var(--blue);fill:none" marker-end="url(#a2)"/>
+  <path d="M728,246 L758,246" style="stroke:var(--text-2);fill:none" marker-end="url(#a1)"/>
+  <path d="M840,278 L840,308" style="stroke:var(--text-2);fill:none" marker-end="url(#a1)"/>
+</svg>
+<figcaption><b>图 1</b>　两代结构的差别不在骨干，而在「相机看哪里」这件事发生在生成之前还是之后。V1 之后（按模式重生成、直行单独补细节、转头事后投影），V2 之前（射线与可见性进入条件包）。</figcaption>
+</figure>
+
+<table>
+<thead><tr><th>维度</th><th>V1（早期）</th><th>V2（当前在线）</th></tr></thead>
+<tbody>
+<tr><td>历史输入</td><td>4 帧，约 0.3 秒</td><td>16 帧，0.1 秒间隔</td></tr>
+<tr><td>未来输出</td><td>8 帧，0.8 秒，10 fps</td><td>61 帧，6.0 秒，10 fps</td></tr>
+<tr><td>分辨率</td><td>256×448</td><td>256×448</td></tr>
+<tr><td>相机运动</td><td>直行 + 其他五种模式，各自出图</td><td>位姿射线 + 可见性条件，一次生成</td></tr>
+<tr><td>细节恢复</td><td>只有直行模式走纹理/运动分支</td><td>64 通道细节条件，所有轨迹共用</td></tr>
+<tr><td>转头画面</td><td>离线旋转投影</td><td>条件里直接含射线与可见性</td></tr>
+<tr><td>采样</td><td>分两块，每块八步整流流</td><td>chunk=2，2 步，17 次前向（含 8 次干净上下文写缓存）</td></tr>
+<tr><td>轨迹</td><td>独立分支：4 帧 + CAN → 3×8 位置</td><td>同一份特征，3 条候选 × 8 个位置</td></tr>
+<tr><td>全链路时延</td><td>中位数 1.226 秒（811 次）</td><td>5.61 秒（实验口径）· 6.03 秒（服务口径）</td></tr>
+</tbody>
+</table>
+
+<h2 id="pipeline">当前链路逐段</h2>
+
+<p>下面这一段描述的是 <code>V2/atlas_views/</code>，也就是 8782 上实际在跑的那条。形状按「批量 × 通道 × 时间 × 高 × 宽」书写。</p>
+
+<table>
+<thead><tr><th>阶段</th><th>实际计算</th><th>形状 / 次数</th></tr></thead>
+<tbody>
+<tr><td>观测编码</td><td>DepthPro2-UVE 流式编码，4 帧一个窗口，每 4 帧重置一次</td><td>16 次调用，输出 UVE 特征 384×16×28 与深度</td></tr>
+<tr><td>起点映射</td><td>冻结的 seed mapper + refiner，把截止帧特征读成当前潜码</td><td>1×48×1×16×28</td></tr>
+<tr><td>条件打包</td><td>射线 720 + UVE 384 + 掩码 1 + 可见性 1 + 辅助坐标 2 + 细节 64</td><td>1×16×1172×16×28</td></tr>
+<tr><td>流式采样</td><td>MiniWorld 0.5B（1152 维、28 层、16 头），chunk=2、2 步、错峰 1、CFG=1</td><td>17 次前向 = 9 轮更新 + 8 次干净上下文写 KV</td></tr>
+<tr><td>流式解码</td><td>Wan 2.2 VAE 逐帧因果解码，8 次调用</td><td>61 帧，256×448</td></tr>
+<tr><td>取帧与保存</td><td>按轨迹时刻选帧，写 <code>rgb.npy</code> / <code>poses.npy</code></td><td>61 帧 @10 Hz</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<p><strong>为什么采样要 17 次前向，而不是 2 次。</strong>流式路径把「已经确定的帧」以 <code>t=0</code> 的干净上下文写进 KV 缓存，后续帧才能看见它们。而注意力调制依赖时间步 <code>t</code>：<code>t&gt;0</code> 时写入的 KV 与 <code>t=0</code> 的 KV 不是同一份数值。所以 8 个块除了 9 轮更新，还要 8 次专门的 commit 前向。这个次数不能靠调参压掉，只能靠重训或换调度。</p>
+</div>
+
+<h2 id="ledger">时延账目</h2>
+
+<p>同一输入、同一种子、同一轨迹，GPU 空闲，3 次取中位数。实验口径与线上服务口径分开列，因为服务在每个模块前后各同步一次并写进度文件。</p>
+
+<table>
+<thead><tr><th>阶段</th><th class="num">起点</th><th class="num">+ channels_last</th><th class="num">+ 解码器编译</th><th class="num">+ 采样器编译</th></tr></thead>
+<tbody>
+<tr><td>Wan 解码（8 次）</td><td class="num">5.26 s</td><td class="num">4.65 s</td><td class="num">2.71 s</td><td class="num">2.71 s</td></tr>
+<tr><td>去噪前向（17 次）</td><td class="num">3.12 s</td><td class="num">3.12 s</td><td class="num">3.12 s</td><td class="num">2.09 s</td></tr>
+<tr><td>DepthPro 编码（16 次）</td><td class="num">0.19 s</td><td class="num">0.20 s</td><td class="num">0.20 s</td><td class="num">0.20 s</td></tr>
+<tr><td>跨帧细节（1 次）</td><td class="num">0.11 s</td><td class="num">0.11 s</td><td class="num">0.11 s</td><td class="num">0.11 s</td></tr>
+<tr><td>射线 / 打包 / 起点 / 取帧</td><td class="num">&lt;0.01 s</td><td class="num">&lt;0.01 s</td><td class="num">&lt;0.01 s</td><td class="num">&lt;0.01 s</td></tr>
+<tr><td><strong>计算合计</strong></td><td class="num"><strong>8.98 s</strong></td><td class="num"><strong>8.08 s</strong></td><td class="num"><strong>6.15 s</strong></td><td class="num"><strong>5.20 s</strong></td></tr>
+<tr><td><strong>端到端</strong></td><td class="num"><strong>9.30 s</strong></td><td class="num"><strong>8.50 s</strong></td><td class="num"><strong>6.57 s</strong></td><td class="num"><strong>5.61 s</strong></td></tr>
+</tbody>
+</table>
+
+<div class="card">
+<p><strong>内核级定位。</strong>两侧都是访存受限，不是算力受限。</p>
+<table>
+<thead><tr><th>采样 3.03 s</th><th class="num">占比</th><th>解码 5.20 s</th><th class="num">占比</th></tr></thead>
+<tbody>
+<tr><td>flash 注意力</td><td class="num">28.0%</td><td>卷积（implicit gemm）</td><td class="num">24.4%</td></tr>
+<tr><td>逐元素算子（合计）</td><td class="num">44.2%</td><td>逐元素算子（合计）</td><td class="num">54.0%</td></tr>
+<tr><td>矩阵乘（cutlass）</td><td class="num">13.3%</td><td>NCHW↔NHWC 布局转换</td><td class="num">10.6%</td></tr>
+<tr><td>KV 缓存 <code>torch.cat</code></td><td class="num">6.7%</td><td>DtoD 拷贝</td><td class="num">1.7%</td></tr>
+</tbody>
+</table>
+<p>解码那 10.6% 的布局转换来自 cuDNN 在 bf16 下把每个卷积转成 NHWC 再转回来，<code>channels_last</code> 消掉的就是这一段。两侧合计九成以上的时间花在逐元素与访存上，这也是为什么编译（融合逐元素链、去掉每调用开销）比换算法有效。</p>
+</div>
+
+<h2 id="caliber">0.8 秒的口径</h2>
+
+<div class="warn">
+<p>V1 交付文档的原句是：<strong>「64 个窗口的『采样加解码』均小于 0.8 秒，此项省略观测编码和条件准备。」</strong>同一份文档里，811 次端到端推理的中位数是 <strong>1.226 秒</strong>，P95 是 1.370 秒。</p>
+<p>所以「0.8 秒」是<em>未来 8 帧的采样加解码</em>，不含观测编码、条件准备、取帧与保存。现在报告 5.61 秒，含了全链路。拿 0.8 对 5.6，会把口径差算成优化差。</p>
+</div>
+
+<p>同尺比较应该是这样：</p>
+
+<table>
+<thead><tr><th></th><th class="num">V1</th><th class="num">V2（本轮之前）</th><th class="num">V2（本轮之后）</th></tr></thead>
+<tbody>
+<tr><td>未来帧数</td><td class="num">8</td><td class="num">61</td><td class="num">61</td></tr>
+<tr><td>全链路口径</td><td class="num">1.226 s 中位数</td><td class="num">9.30 s</td><td class="num">5.61 s</td></tr>
+<tr><td>相对 V1</td><td class="num">1.0×</td><td class="num">7.6×</td><td class="num">4.6×</td></tr>
+</tbody>
+</table>
+
+<p>这组数放在一起看很清楚：帧数比是 7.6 倍，而 V1 到 V2 改动前的耗时比恰好也是 7.6 倍。也就是说，<strong>本轮之前，多出来的时间几乎全部可以用「多生成 53 帧」解释</strong>，不是链路结构变笨了。本轮把耗时比压到 4.6 倍，相当于在同样的 7.6 倍工作量下多拿回了约 40% 的效率。</p>
+
+<h2 id="linear">为什么 6 秒时域贵 7.6 倍</h2>
+
+<p>解码是逐帧因果的：每多一帧，卷积、逐元素与特征缓存都要多走一遍。实测 61 帧耗时 2.71 秒，即约 <strong>44 毫秒/帧</strong>。V1 的 8 帧按同一速率约 0.36 秒——这与 V1 文档中「采样加解码小于 0.8 秒」是自洽的。</p>
+
+<table>
+<thead><tr><th>时域</th><th class="num">帧数</th><th class="num">潜码帧</th><th class="num">采样前向</th><th class="num">解码（实测）</th><th class="num">采样（实测）</th></tr></thead>
+<tbody>
+<tr><td>0.8 秒（V1）</td><td class="num">8</td><td class="num">3</td><td class="num">2 块 × 8 步</td><td class="num">约 0.36 s（按速率推算）</td><td class="num">未单独记录</td></tr>
+<tr><td>6.0 秒（V2）</td><td class="num">61</td><td class="num">16</td><td class="num">17 次</td><td class="num">2.71 s</td><td class="num">2.09 s</td></tr>
+</tbody>
+</table>
+
+<p>采样侧不是线性的：17 次前向的组成是「8 个块各 1 次 commit + 9 轮更新」，块数由潜码帧数决定。压回 0.8 秒后（3 个潜码帧、2 个块）前向次数降到 5 次，端到端实测 <strong>0.83 秒</strong>：采样 0.28 秒，解码 0.42 秒（2 次调用），DepthPro 编码 4 次。同批 6 秒时域是 5.54 秒，也就是 <strong>6.7 倍</strong>，与 53 帧的差距基本对齐。</p>
+
+<div class="note">
+<p>0.83 秒是<strong>延时测量，不是质量结论</strong>。短时域只验证了形状与延时，没有对实拍做 SSIM / PSNR / LPIPS，也没有跑 23 个开发窗口的门槛。模型在 0.8 秒时域上是否退化，本轮没有测；条件包里的细节分支、可见性掩码与位姿射线都按短时域重新走过，但权重没在这个时域上训练过。来源见 <code>runs/v2-short-horizon-20261211</code>。</p>
+</div>
+
+<h2 id="compile">编译的收益与暖机的坑</h2>
+
+<p>两项编译的收益（实测，同一潜码/同一窗口）：</p>
+
+<table>
+<thead><tr><th>目标</th><th class="num">编译前</th><th class="num">编译后</th><th class="num">加速</th><th>输出差异</th></tr></thead>
+<tbody>
+<tr><td>Wan 解码步</td><td class="num">4.63 s</td><td class="num">2.72 s</td><td class="num">1.70×</td><td>逐像素最大差 14，均值 0.20</td></tr>
+<tr><td>去噪前向</td><td class="num">3.11 s</td><td class="num">2.09 s</td><td class="num">1.49×</td><td>潜码最大差 0.104</td></tr>
+</tbody>
+</table>
+
+<p>但编译的代价不在图上，在加载期。这张图只有在<strong>与真实调用完全相同的状态</strong>下才会被复用，任何一处不一致，代价都会落到第一个真实任务上。本轮一共踩到五种，每一种的表象都是「任务里多出几十秒」，原因却各不相同：</p>
+
+<table>
+<thead><tr><th>失真</th><th class="num">首个任务代价</th><th>原因</th></tr></thead>
+<tbody>
+<tr><td>dtype 不一致</td><td class="num">98 s</td><td>暖机用 bf16，真实调用是 float32</td></tr>
+<tr><td>缺 autocast</td><td class="num">55.8 s / 462 s</td><td><code>run()</code> 在 bf16 autocast 内，暖机不在</td></tr>
+<tr><td>grad 状态不一致</td><td class="num">33.9 s</td><td><code>run()</code> 带 <code>@torch.no_grad()</code>，暖机在 grad 开启下</td></tr>
+<tr><td>编译顺序</td><td class="num">31.1 s</td><td>编译采样器会使解码的图失效</td></tr>
+<tr><td>只暖一遍</td><td class="num">94.8 s</td><td>这张图要连续两遍才稳定命中</td></tr>
+</tbody>
+</table>
+
+<p>最终的做法：在所有编译动作之后暖机，循环到某一遍低于 10 秒为止，并把每遍秒数打进日志。实测收敛过程是 <strong>147.7 / 93.9 / 2.7 秒</strong>（实验容器）与 <strong>102.1 / 81.4 / 2.7 秒</strong>（线上）。没有达标时打 <code>WARNING decoder warm miss</code>，而不是把代价甩给第一个任务。</p>
+
+<div class="warn">
+<p><strong>启动代价是实打实的。</strong>冷启动（编译缓存为空、两边都编译）<strong>634.5 秒</strong>。把 <code>TORCHINDUCTOR_CACHE_DIR</code> 与 <code>TRITON_CACHE_DIR</code> 指到宿主目录后，产物会留在 <code>runs/v2-atlas-views-20261209/torch-cache</code>（831 MB），容器 <code>--rm</code> 也不丢。缓存命中后启动逐次下降：380.6 → 225.3 → 174.2 → 187.7 秒，最近一次线上是 314.0 秒。</p>
+<p>这条链路适合长驻服务，不适合频繁重启。要进常驻产品，得另想折叠办法（预生成缓存、把编译产物随镜像分发，或限制动态形状）。</p>
+</div>
+
+<h2 id="gate">实拍门槛</h2>
+
+<p>编译改变算子融合与舍入顺序，输出不再逐位一致，所以每一项都要按 <code>runs/v2-latency-20261208/POLICY.md</code> 对实拍重评：同一份输入、同一种子、开发集 23 个窗口，逐帧比较 SSIM 与 PSNR。</p>
+
+<table>
+<thead><tr><th>方案</th><th class="num">平均 SSIM</th><th class="num">差</th><th class="num">平均 PSNR</th><th class="num">差</th><th class="num">更好窗口</th><th class="num">最差窗口</th></tr></thead>
+<tbody>
+<tr><td><code>channels_last</code></td><td class="num">0.58887</td><td class="num">−0.00090</td><td class="num">18.038</td><td class="num">−0.0066 dB</td><td class="num">6/23</td><td class="num">−0.00184</td></tr>
+<tr><td>解码步编译</td><td class="num">0.58890</td><td class="num">−0.00086</td><td class="num">18.038</td><td class="num">−0.0064 dB</td><td class="num">6/23</td><td class="num">−0.00169</td></tr>
+<tr><td>去噪前向编译</td><td class="num">0.59045</td><td class="num">+0.00158</td><td class="num">18.059</td><td class="num">+0.021 dB</td><td class="num">19/23</td><td class="num">−0.00182</td></tr>
+<tr><td>两边都编译</td><td class="num">0.59056</td><td class="num">+0.00169</td><td class="num">18.060</td><td class="num">+0.022 dB</td><td class="num">19/23</td><td class="num">−0.00140</td></tr>
+</tbody>
+</table>
+
+<p>四项都在容差内（SSIM 降幅 ≤0.002、PSNR 降幅 ≤0.10 dB）。采样侧编译不是拿质量换速度——它在这 23 个窗口上反而更好，合并后最差窗口也只有 −0.0014。LPIPS 未测：当前镜像没有 LPIPS 实现，只报了 SSIM 与 PSNR。</p>
+
+<h2 id="repro">复现与文件</h2>
+
+<pre><code># 逐模块计时与内核剖析
+bash runs/v2-latency-20261211/run.sh probe
+bash runs/v2-latency-20261211/run.sh kernels
+
+# 编译对照与实拍门槛
+bash runs/v2-latency-20261211/run.sh compile2 --part decode
+bash runs/v2-latency-20261211/run.sh compilegate --part decode  --split dev
+bash runs/v2-latency-20261211/run.sh compilegate --part sampler --split dev
+V2_COMPILE=0 V2_COMPILE_SAMPLER=0 bash runs/v2-latency-20261211/run.sh compilegate --part both --split dev
+
+# 整数特化与建图数量、暖机是否命中
+bash runs/v2-latency-20261211/run.sh specialize
+V2_COMPILE=1 V2_COMPILE_SAMPLER=1 bash runs/v2-latency-20261211/run.sh warmcheck
+
+# 端到端
+V2_COMPILE=0 bash runs/v2-latency-20261211/run.sh endtoend --tag eager
+V2_COMPILE=1 bash runs/v2-latency-20261211/run.sh endtoend --tag compile
+V2_COMPILE=1 V2_COMPILE_SAMPLER=1 bash runs/v2-latency-20261211/run.sh endtoend --tag both</code></pre>
+
+<table>
+<thead><tr><th>路径</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>runs/v2-latency-20261211/README.md</code></td><td>本轮完整记录：分项、内核、候选对照、门槛、暖机</td></tr>
+<tr><td><code>runs/v2-latency-20261211/probe/*.json</code></td><td>全部原始结果（逐模块、内核、编译、门槛、端到端）</td></tr>
+<tr><td><code>V2/atlas_views/runtime.py</code></td><td>编译开关、暖机与自检、分项计时</td></tr>
+<tr><td><code>V1/README.md</code> · <code>V1/index.html</code></td><td>V1 结构与 1.226 秒的来源</td></tr>
+<tr><td><code>V2/README.md</code></td><td>V2 主路径结构与冻结状态</td></tr>
+</tbody>
+</table>
+
+<p>设备 NVIDIA GB10，镜像 <code>sha256:eea3fe49…d95b</code>，torch 2.10.0a0+b558c98。实验样本 <code>day / pan_left / fast / seed 17</code>；门槛样本为长时实验开发集 23 个窗口。</p>
+
+<h2 id="limits">局限</h2>
+
+<ul>
+<li>0.8 秒与 5.6 秒的对照里，V1 的数字来自封存快照（不同机器状态、不同代码），V2 的数字是本轮实测。两代不是同一次实验的配对，只能按「量级与工作量」比较，不能当成严格的 A/B。</li>
+<li>实拍门槛只在静止视角臂的 23 个开发窗口上做。轨迹臂（转头、绕行）与 dense 121 帧路径未测；dense 路径的潜码帧数是 31，编译图需要重新建一轮。</li>
+<li>0.83 秒的短时域只测了延时，没有质量结论：未对实拍做图像相似度，也未跑开发窗口门槛。</li>
+<li>KV 缓存预分配（6.7% 的 <code>torch.cat</code>，约 0.2 秒）没有做。预分配缓冲会让注意力读到非连续切片，有反噬风险，收益上限只有已实现部分的十分之一。</li>
+<li>图像相似度不证明交通语义、安全或碰撞避免。本文只讨论结构与耗时。</li>
+</ul>
+
+<div class="footer">
+研究原型，无实车控制。结构与数字以 <code>runs/v2-latency-20261211/</code> 的原始结果与源码为准；本文把它们整理成一份可对照的账目。
+</div>
+
+</main>
+</body>
+</html>

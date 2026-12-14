@@ -1,0 +1,56 @@
+{
+  "repo": "https://github.com/byeongjun-park/FlashRender",
+  "commit": "fb8ac6b21a80e3d3befc9a0b664648b791e6ee75",
+  "files": {
+    "wan_video_new.py": {
+      "path": "diffsynth/pipelines/wan_video_new.py",
+      "git_blob": "87ccc0e37e84dfd279209ad145dee75f9cd5ef60",
+      "sha256": "7be813fe56844eab1b64081043fffe4d5e44da22cac1f63ca65e2a48f6fbee0a"
+    },
+    "wan_video_dit.py": {
+      "path": "diffsynth/models/wan_video_dit.py",
+      "git_blob": "6973877d85dcb0494314375dd0b548d0a2f0efe2",
+      "sha256": "5832e95f379411c37b249a6cbf543a0e45f9e614ee7995b0cac55a4195dac745"
+    },
+    "wan_video_text_encoder.py": {
+      "path": "diffsynth/models/wan_video_text_encoder.py",
+      "git_blob": "c28873722ee92f23914712c9d5b2c3a26fd2adb7",
+      "sha256": "2c4c5bfd26eab7ab29b10dee1142f2337a351a097d43cdce59e437eb34936626"
+    },
+    "wan_video_vae.py": {
+      "path": "diffsynth/models/wan_video_vae.py",
+      "git_blob": "d24e29d9398f95a59cbd1466542c6e7059f7c7af",
+      "sha256": "1678b8e66311a9cf08f95df980b00dc84c497cee7bb99d13146388415967b8ae"
+    },
+    "model_utils.py": {
+      "path": "flashrender_utils/model_utils.py",
+      "git_blob": "fa315dd19cec39fa55dd82be8491baf5e86a8d4e",
+      "sha256": "598c0932e3e6ee708e52a2c6f6192c9849876c5e5682fa2d3d19c8ada6777075"
+    },
+    "wan_video_image_encoder.py": {
+      "path": "diffsynth/models/wan_video_image_encoder.py",
+      "git_blob": "5ca878b1fd6ed6dc00420f092f87479fb65ef63a",
+      "sha256": "dfc48c2c3eb87f988d30ca0691aeebd7383bdeba05abf7be02c24217a0a11563"
+    },
+    "flow_match.py": {
+      "path": "diffsynth/schedulers/flow_match.py",
+      "git_blob": "584637d2f9267a98ebd65d19a7ff4f8ff8cd7f0e",
+      "sha256": "d62535ed6064bffe4845c1801dc65bf06f53f413245ee05792e63b7d43565107"
+    },
+    "wan_video_camera_controller.py": {
+      "path": "diffsynth/models/wan_video_camera_controller.py",
+      "git_blob": "b11a6ffcd5c3328c4181214249eaf376b18550d6",
+      "sha256": "36be890b4b966de391387e3dffb63de63b599b0d1b5c8716704fda3fede8eaa7"
+    },
+    "LICENSE": {
+      "path": "LICENSE",
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "utils.py": {
+      "path": "diffsynth/models/utils.py",
+      "git_blob": "86104d043a54350dfaf74eb5626bfcc0eb1d68e2",
+      "sha256": "7e01eb68ec3de8cdf620832bab0dacb73ac797cb766f7926ce2860edc04bc11c"
+    }
+  }
+}

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第267集 · 拆解 FSD v15 · 视频图文拆解</title>
+<style>
+  :root{
+    --bg:#f7f8f7; --panel:#fff; --ink:#17211e; --ink2:#4a5b55; --line:#dbe3de;
+    --accent:#0f6b52; --accent2:#b4520f; --mark:#e8f3ee; --code:#eef1ef;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1413; --panel:#151d1b; --ink:#e6eeea; --ink2:#9fb3ac; --line:#28332f;
+      --accent:#5fd3ad; --accent2:#e8944f; --mark:#1a2a25; --code:#1d2725;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{display:grid; grid-template-columns:250px minmax(0,1fr); gap:0; max-width:1400px; margin:0 auto}
+  @media (max-width:900px){ .wrap{grid-template-columns:1fr} nav.toc{display:none} }
+
+  nav.toc{
+    position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto;
+    padding:28px 18px 40px 26px; border-right:1px solid var(--line);
+  }
+  nav.toc h4{margin:0 0 12px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink2)}
+  nav.toc a{display:block; padding:4px 0; color:var(--ink2); text-decoration:none; font-size:13.5px; border-left:2px solid transparent; padding-left:10px}
+  nav.toc a:hover{color:var(--accent); border-left-color:var(--accent)}
+
+  main{padding:44px 40px 100px; min-width:0}
+  @media (max-width:600px){ main{padding:28px 18px 70px} }
+
+  header.hero{margin-bottom:36px; padding-bottom:26px; border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); font-weight:600}
+  h1{font-size:clamp(26px,4vw,38px); line-height:1.28; margin:12px 0 14px; letter-spacing:-.01em}
+  .sub{color:var(--ink2); font-size:16px; margin:0 0 20px; max-width:60ch}
+
+  .orig{font-size:13px; color:var(--ink2); margin:-6px 0 14px; padding-left:10px; border-left:2px solid var(--line)}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none}
+  .meta li{font-size:12.5px; color:var(--ink2); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:4px 12px}
+  .meta b{color:var(--ink); font-weight:600}
+
+  h2{font-size:22px; margin:52px 0 8px; letter-spacing:-.01em; scroll-margin-top:24px}
+  h2 .num{color:var(--accent); font-variant-numeric:tabular-nums; margin-right:10px; font-size:16px; font-weight:700}
+  h3{font-size:16.5px; margin:30px 0 6px}
+  p{margin:0 0 14px; max-width:74ch}
+  ul,ol{margin:0 0 16px; padding-left:22px; max-width:74ch}
+  li{margin:5px 0}
+  strong{font-weight:650}
+  code{background:var(--code); padding:1px 6px; border-radius:4px; font-size:13.5px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  a{color:var(--accent)}
+
+  figure{margin:22px 0 26px; padding:0}
+  figure img{width:100%; height:auto; display:block; border-radius:8px; border:1px solid var(--line); background:#000}
+  figcaption{font-size:13px; color:var(--ink2); margin-top:8px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap}
+  .ts{font-variant-numeric:tabular-nums; font-size:11.5px; font-weight:600; color:var(--accent); background:var(--mark); border-radius:5px; padding:1px 7px; white-space:nowrap}
+
+  .lead{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:8px; padding:18px 20px; margin:22px 0 8px}
+  .lead p:last-child{margin-bottom:0}
+  .warn{border-left-color:var(--accent2)}
+  .warn .ts{color:var(--accent2); background:transparent}
+
+  table{width:100%; border-collapse:collapse; margin:18px 0 24px; font-size:14px}
+  th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  th{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink2); font-weight:600}
+  td.n{font-variant-numeric:tabular-nums; white-space:nowrap}
+  tbody tr:hover{background:var(--panel)}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  @media (max-width:700px){ .grid2{grid-template-columns:1fr} }
+
+  footer{margin-top:60px; padding-top:22px; border-top:1px solid var(--line); color:var(--ink2); font-size:13px; max-width:74ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc">
+  <h4>目录</h4>
+  <a href="#tldr">00 · 一句话结论</a>
+  <a href="#s1">01 · 起点：从灰白方块到实景</a>
+  <a href="#s2">02 · 换掉的不是渲染层</a>
+  <a href="#s3">03 · 3B 与 1B 两条支路</a>
+  <a href="#s4">04 · 从 50 步压到 1 步</a>
+  <a href="#s5">05 · 实时的真相：不重画</a>
+  <a href="#s6">06 · 车顶视角来自云端</a>
+  <a href="#s7">07 · 算力账与带宽账</a>
+  <a href="#s8">08 · HW3 的取舍</a>
+  <a href="#s9">09 · 争议：生成 ≠ 已观测</a>
+  <a href="#s10">10 · 一套编码器喂三个产品</a>
+  <a href="#numbers">11 · 数字速查</a>
+  <a href="#review">12 · 阅读之后（非视频观点）</a>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">视频图文拆解 · 第 267 集</div>
+  <h1>不靠游戏引擎，怎么实时画出「GTA」</h1>
+  <p class="sub">一条 11 分钟科普视频，把特斯拉 FSD v15 实景渲染的技术路径讲了一遍：换掉整条渲染管线、把扩散压到一步、用上一帧当起点。本文按视频顺序整理要点，配关键画面。</p>
+  <p class="orig">原片标题：第267集：拆解FSD v15：不靠游戏引擎，怎么实时画出「GTA」？　#vibe知识大赏</p>
+  <ul class="meta">
+    <li>来源 <b>抖音 · @大刘科普</b></li>
+    <li>集数 <b>第 267 集</b></li>
+    <li>话题 <b>#vibe知识大赏</b></li>
+    <li>时长 <b>11:10</b></li>
+    <li>画面 <b>1920×1080 / 30fps</b></li>
+    <li>抓取 <b>2026-12-11</b></li>
+    <li>关键帧 <b>23 张</b></li>
+  </ul>
+</header>
+
+<section id="tldr">
+<h2><span class="num">00</span>一句话结论</h2>
+<div class="lead">
+  <p>视频的核心主张是：<strong>这次提升的重点不是「渲得更像」，而是把渲染管线整个换掉。</strong>旧方案是「检测 → 追踪 → 查素材库 → 渲染」的分层管线；新方案只有一句——相机像素进，一个通用视觉编码器出特征，再由生成模型直接把像素画出来。</p>
+  <p>支撑这个主张的是三个技术支点，以及一个必须跨过的硬约束：</p>
+  <ul>
+    <li><strong>复用</strong>：同一份视觉特征同时供感知、驾驶和画面生成用，不再各自单独算。</li>
+    <li><strong>提速</strong>：生成从几十步迭代压到一步计算。</li>
+    <li><strong>增量</strong>：每帧不从噪声重画，而是拿上一帧当起点。</li>
+    <li><strong>硬约束</strong>：这套东西吃带宽，只有 AI4（HW4）的量级撑得住。</li>
+  </ul>
+  <p>作者也自己点出了代价：屏幕上的画面<strong>是被生成的，不是被观测到的</strong>——这是全片最该记住的一句。</p>
+</div>
+</section>
+
+<section id="s1">
+<h2><span class="num">01</span>起点：从灰白方块到实景视图</h2>
+<p>视频从车内的中控屏切入。屏幕上有一块「实景视图」，能看到路面反光、悬浮在半空的立体箭头，观感接近三维游戏。</p>
+
+<figure>
+  <img src="assets/01-reality-view.jpg" alt="车内中控屏上的实景视图" loading="lazy">
+  <figcaption><span class="ts">00:00</span>开场：车内中控屏的实景视图，路面有反光，前方有立体箭头。</figcaption>
+</figure>
+
+<p>而在此之前，车主熟悉的是另一种画面：灰白色的方块车、简单的车道线。视频把两者并排放在一起对照——左边是旧界面，右边是实景视图。</p>
+
+<figure>
+  <img src="assets/02-old-vs-new.jpg" alt="旧界面灰白方块与实景视图的对比" loading="lazy">
+  <figcaption><span class="ts">00:44</span>左：旧界面的灰白小方块。右：实景视图。同一段路的两种呈现。</figcaption>
+</figure>
+
+<p>关键在于，作者否掉了最容易想到的解释。他认为秘密<strong>不在于渲染层有多强</strong>——不是把同样的一堆方块画得更精细，而是方块本身不再是中间表示。</p>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>换掉的不是渲染层，是整条管线</h2>
+<p>旧管线的结构大致是分层的：先检测目标，再跨帧追踪，然后去素材库里找对应的三维模型，最后交给渲染。这套流程要养一套专门的资源体系，每一层都有各自的开销。</p>
+
+<p>视频给出的替代方案是一个叫 <strong>UVE（通用视觉编码器）</strong>的东西。它的位置很直白：<em>像素进，像素出</em>，中间那串中间表示被省掉了。</p>
+
+<figure>
+  <img src="assets/04-uve-encoder.jpg" alt="UVE 通用视觉编码器示意" loading="lazy">
+  <figcaption><span class="ts">01:44</span>画面上标注的「通用视觉编码器」，一个典型的三维特征体。</figcaption>
+</figure>
+
+<figure>
+  <img src="assets/06-pixel-in-out.jpg" alt="像素进、UVE、像素出的信号流" loading="lazy">
+  <figcaption><span class="ts">02:32</span>信号流被压缩成两段：左侧像素输入，中间 UVE，右侧像素输出。</figcaption>
+</figure>
+
+<p>训练数据这块，视频给的是量级描述：多路 500 万像素摄像头采集，车队规模用一个不断跳动的计数器表示，人工标注了三维框。画面里的计数器是动画，截图定格在 <code>967,793+</code>，仍在增长。</p>
+
+<figure>
+  <img src="assets/03-fleet-counter.jpg" alt="车队素材计数器" loading="lazy">
+  <figcaption><span class="ts">01:47</span>车队素材计数器，数字在滚动递增；同时可见 <code>5 MP</code> 摄像头与 <code>18 Hz</code> 字段。</figcaption>
+</figure>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>3B 与 1B 两条支路</h2>
+<p>编码器并不只有一条输出。视频画了一张分叉图：主干之后分成两路，一路是 <strong>3B</strong> 的通用视觉编码器，另一路是 <strong>1B</strong> 的生成式模型。前者服务于理解和驾驶，后者服务于画面生成。</p>
+
+<figure>
+  <img src="assets/05-3b-1b-branch.jpg" alt="3B 主干分叉出 1B 支路" loading="lazy">
+  <figcaption><span class="ts">02:24</span>主干分叉，一条给 3B 通用视觉编码器，另一条给 1B。</figcaption>
+</figure>
+
+<p>视频里还出现了几个模型规模与素材量：车顶虚拟视角用的是一个 10 亿参数模型，配有 17,386 条对应素材；画面上另有一个 48,924 的计数。</p>
+
+<figure>
+  <img src="assets/12-17386-assets.jpg" alt="车顶虚拟视角素材量" loading="lazy">
+  <figcaption><span class="ts">05:56</span>「车顶虚拟视角」对应素材：1B 模型，17,386 条（画面单位为「底对」）。</figcaption>
+</figure>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>从 50 步压到 1 步：MeanFlow</h2>
+<p>如果按传统扩散来做，画面是一步一步从噪声里「雕」出来的。视频给的对照很直观：扩散需要 <strong>50 步</strong>，而且每一步都在改整张图。</p>
+
+<figure>
+  <img src="assets/07-diffusion-50.jpg" alt="扩散 50 步的轨迹示意" loading="lazy">
+  <figcaption><span class="ts">03:20</span>扩散：50 步，轨迹在潜空间里来回折返。</figcaption>
+</figure>
+
+<p>中间一代办法是整流流：让路径尽量走直线，把步数压到 <strong>8 步</strong>。</p>
+
+<figure>
+  <img src="assets/08-meanflow-1.jpg" alt="MeanFlow 一步完成的示意" loading="lazy">
+  <figcaption><span class="ts">04:00</span>MeanFlow：不再逐步积分，而是直接算出「从噪点到画面的平均位移」。</figcaption>
+</figure>
+
+<p>而视频给出的「算法底牌」是 <strong>MeanFlow</strong>——条件均值流模型。它不再沿着一条路径逐步走，而是直接估计起点到终点的<strong>平均位移向量</strong>，于是把步数压到 <strong>1 步</strong>。</p>
+
+<div class="lead">
+  <p>作者特意强调：这里追求的不是「把路线拉直」，而是<strong>换一个量去算</strong>。拉直仍然是分段逼近，一步到位则是直接求解平均速度——这是两种不同的思路，不只是参数调节。</p>
+</div>
+
+<p>画面上出现了 2025 年的论文与页眉 <code>MeanFlow</code>，以及形如 <code>u(ε, r, t)</code> 的条件均值流记号。作者把它归为 2025 年的学术研究，特斯拉把它工程化落地。</p>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>实时的真相：不重画，只接着画</h2>
+<p>这是全片技术含量最高、也最容易被忽略的一段。<strong>并不是每一帧都从纯噪声开始生成。</strong></p>
+
+<figure>
+  <img src="assets/09-carry-previous-frame.jpg" alt="拿上一帧加噪作为起点，而不是从纯噪声开始" loading="lazy">
+  <figcaption><span class="ts">04:24</span>第 t-1 帧原样保留，只在它上面加噪 <code>ε~N(0,I)</code>，再从那里出发。</figcaption>
+</figure>
+
+<p>做法是：把<strong>上一帧</strong>拿来，加一点噪声当作起点，条件用编码器给出的<strong>最新空间特征</strong>。这样每次只需要生成很短的增量。</p>
+
+<figure>
+  <img src="assets/10-022s-36fps.jpg" alt="每次生成约 0.22 秒，36fps，间隔 8 帧" loading="lazy">
+  <figcaption><span class="ts">04:48</span>每次覆盖约 0.22 秒；36 fps；按 <code>×8</code> 的帧间隔推进。</figcaption>
+</figure>
+
+<p>这解释了两件事。第一，为什么它能实时——算的不是整段视频，是一小段增量。第二，为什么「生成」这件事在车端是可行的——<strong>大部分内容是从上一帧继承的，模型只需要补上新出现的部分</strong>。</p>
+
+<div class="lead warn">
+  <p>顺带一个判断：这也意味着画质的连续性高度依赖「上一帧是对的」。一旦某一帧出了错，错误会作为起点传给下一帧——增量式生成天然会累积漂移。</p>
+</div>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>「车顶视角」不是车上拍的</h2>
+<p>实景视图里有一种视角很难解释：它像是从车顶上方几米处俯视整个场景。视频给出的答案是——<strong>这个视角来自云端，不在车上。</strong></p>
+
+<p>云端把同一条街的多趟采集做离线三维重建，把数据量放大到 <code>×1000</code> 的量级，得到精细的三维数字场景。然后虚拟摄像机被「架」在车顶上方 5 米处，用 1B 模型把三维场景渲染成这个视角的画面。</p>
+
+<figure>
+  <img src="assets/11-cloud-x1000.jpg" alt="云端离线三维重建管线，数据量放大一千倍" loading="lazy">
+  <figcaption><span class="ts">05:40</span>云端离线三维重建管线，画面标注 <code>×1000</code>。</figcaption>
+</figure>
+
+<p>换句话说，车上播放的不是「真实的俯视画面」，而是<strong>用已重建的三维场景渲染出来的合成视角</strong>。这也解释了为什么它只开放给 AI4 平台——车上要跑的是那个渲染模型。</p>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>算力账与带宽账</h2>
+<p>视频后半段转向硬件，这是全片最有信息量的部分，因为它解释了「为什么只有新平台能跑」。</p>
+
+<h3>算力：多一颗加速器</h3>
+<p>主板上，HW3 是两颗 TRIP 神经网络加速器，AI4 是三颗——多出来的那一颗是视频反复强调的「+1」。屏幕上的量表读数约 <strong>150 TOPS</strong>。</p>
+
+<div class="grid2">
+  <figure>
+    <img src="assets/15-150tops.jpg" alt="算力量表读数约 150 TOPS" loading="lazy">
+    <figcaption><span class="ts">06:40</span>落定读数：约 150 TOPS，量程 100–150。</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/14-tops-gauge.jpg" alt="量表动画中途的过渡读数" loading="lazy">
+    <figcaption><span class="ts">06:32</span>同一量表的动画中途：53 TOPS。说明读数是滚动出来的。</figcaption>
+  </figure>
+</div>
+<p>这里要留意：<strong>仪表盘是动画</strong>，中途会出现 53、134 这类过渡值。引用时应当用落定读数，而不是随手截到的某一帧。</p>
+
+<h3>带宽：真正的瓶颈</h3>
+<p>但作者认为算力不是关键，<strong>内存带宽才是</strong>。他先算了一笔账：</p>
+<ul>
+  <li>旧平台用低功耗 LPDDR4，单芯片 <code>128 bit × 4.266 GT/s ≈ 15 GB/s</code>。</li>
+  <li>新平台换成游戏显卡级的 GDDR6，<code>8 × 32 bit = 256 bit</code>，配 <code>256 bit × 12 Gbps</code>，单芯片约 <code>78 GB/s</code>。</li>
+  <li>整包合计约 <strong>384 GB/s</strong>，作者称约为 HW3 的「五倍多」。</li>
+</ul>
+
+<figure>
+  <img src="assets/16-384gbs.jpg" alt="整包带宽约 384 GB/s" loading="lazy">
+  <figcaption><span class="ts">07:04</span><code>8 × 32 bit = 256 bit</code>、<code>256 bit × 12 Gbps</code>，整包 384 GB/s，标注约 5.6 倍。</figcaption>
+</figure>
+
+<p>然后是关键公式：实际性能 <code>P = min(P_peak, B / I)</code>——算力上限和「带宽 ÷ 每字节所需运算」取小。对于十亿参数级的网络，瓶颈落在带宽那一侧。</p>
+
+<p>视频据此推算：<code>10⁹ × 1 byte × 36 fps ≈ 36 GB/s</code>；按 18 Hz 更新则是 <code>10⁹ × 1 × 18 ≈ 54 GB/s</code>。于是同一个模型在 AI4 上能跑到约 <strong>36</strong>，在 HW3 上只有约 <strong>27</strong>（画面标注 <code>36 × 68/90 = 27</code>）。</p>
+
+<figure>
+  <img src="assets/18-36-vs-27.jpg" alt="AI4 36 与 HW3 27 的带宽对比" loading="lazy">
+  <figcaption><span class="ts">07:20</span>同一模型下 AI4 约 36、HW3 约 27，差别来自可用带宽而非算力。</figcaption>
+</figure>
+
+<p>功耗方面，量表读数为 <strong>85 W</strong>，视频标注区间 80–90 W，并明确说明这是<strong>量级估计</strong>。</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>HW3 的取舍：把负载挪出智驾芯片</h2>
+<p>顺着带宽这条线，视频解释了一件事：老平台上很多算法<strong>不是不想跑，是塞不进去</strong>。画面把三样东西列在「智驾芯片」栏里——独立感知头、占据网络、跨帧追踪——然后把它们划到「座舱芯片」一侧，配一句「挪过去」。</p>
+
+<figure>
+  <img src="assets/17-hw3-memory.jpg" alt="HW3 使用的低功耗内存与负载分配" loading="lazy">
+  <figcaption><span class="ts">06:48</span>HW3 用的是常规低功耗内存；右侧是把感知负载挪到座舱芯片的示意。</figcaption>
+</figure>
+
+<p>作者的观点是：新方案靠<strong>复用同一份特征</strong>把这些老感知头整体拿掉，于是「零成本」省下了算力和功耗。这也解释了 AI4 单芯三颗 TRIP 的分工——第三颗只跑「半个」任务（生成模型），把没参与建模的那部分算力榨出来用。</p>
+
+<figure>
+  <img src="assets/19-three-trip.jpg" alt="AI4 单芯三颗 TRIP 的分工" loading="lazy">
+  <figcaption><span class="ts">08:08</span>AI4 单芯三颗 TRIP：前两颗跑驾驶任务，第三颗只需一半。</figcaption>
+</figure>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>争议：生成 ≠ 已观测</h2>
+<p>这是全片态度最鲜明的一段。屏幕上画出本来被遮挡的画面，本质上是<strong>模型补出来的</strong>，不是车真的看到的。</p>
+
+<figure>
+  <img src="assets/23-generated-ahead.jpg" alt="前方被遮挡区域由模型生成" loading="lazy">
+  <figcaption><span class="ts">10:48</span>前方路面被画出来，画面中央标注「生成」。</figcaption>
+</figure>
+
+<p>视频列举了一串现实中的边缘情况：路面打靶向的痕迹、湿滑反光、坑洼、小动物、候选车位，甚至「前面地上掉了截铁链」。这些恰恰是生成模型最容易画错、也最容易画得「看起来对」的东西。</p>
+
+<figure>
+  <img src="assets/20-driver-vs-sr.jpg" alt="驾驶模型与旧 SR 的分工与边缘场景" loading="lazy">
+  <figcaption><span class="ts">08:56</span>左：「开车模型」与「旧 SR」的分工。右：掉落的铁链这类边缘场景。</figcaption>
+</figure>
+
+<div class="lead warn">
+  <p><strong>作者的核心担忧是心理层面的</strong>：过分逼真的画面会让车主以为车「看到了」那些其实没有观测到的东西，从而放松警惕。他给出的立场是——比透过雨夜挡风玻璃看得清是好事，但用户必须清楚这是生成结果，不是已观测事实。</p>
+</div>
+
+<p>这一点在工程上也有对应物：生成分支和驾驶分支如果各算各的，屏幕上画的和你实际依赖的就不是同一套东西。视频用「嘴上画的和心里想的」来形容这种错位。</p>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>一套编码器，喂三个产品</h2>
+<p>最后一个论点关于通用性：同一套视觉编码器不只服务 FSD，也服务 Robotaxi 和 Optimus。车和机器人共享的是<strong>空间理解力</strong>。</p>
+
+<figure>
+  <img src="assets/21-optimus.jpg" alt="FSD、Robotaxi 与 Optimus 共享视觉编码器" loading="lazy">
+  <figcaption><span class="ts">10:00</span>车辆与 Optimus 之间用同一个 UVE 传递空间理解。</figcaption>
+</figure>
+
+<p>视频还提到，互联网上人类搬运物体的视频也可以作为训练素材，用来覆盖现实中难以采集的长尾场景。最后收在一句「全链路死磕」上：AI4 架构、GDDR6、编译器量化、均值流，四件事要同时成立。</p>
+
+<figure>
+  <img src="assets/22-full-stack.jpg" alt="四个环节需要同时成立" loading="lazy">
+  <figcaption><span class="ts">10:24</span>四个环节并列：AI4 架构、GDDR6、编译器量化、均值流。</figcaption>
+</figure>
+
+<figure>
+  <img src="assets/13-platform-boundary.jpg" alt="平台边界：仅限 AI4" loading="lazy">
+  <figcaption><span class="ts">06:16</span>视频明确指出这套功能仅限 AI4（HW4）平台。</figcaption>
+</figure>
+</section>
+
+<section id="numbers">
+<h2><span class="num">11</span>数字速查</h2>
+<p>下表汇总视频画面中出现的数值。<strong>这些是视频的表述，不是官方披露</strong>；部分数字来自动画量表的定格帧，仅供参考。</p>
+
+<table>
+  <thead><tr><th>项目</th><th>视频给出的值</th><th>出处（画面）</th></tr></thead>
+  <tbody>
+    <tr><td>渲染步数对比</td><td class="n">扩散 50 步 / 整流流 8 步 / MeanFlow 1 步</td><td>03:20 – 04:00</td></tr>
+    <tr><td>单次生成覆盖时长</td><td class="n">约 0.22 秒</td><td>04:48</td></tr>
+    <tr><td>帧率与帧间隔</td><td class="n">36 fps，×8</td><td>04:48</td></tr>
+    <tr><td>编码器更新频率</td><td class="n">18 Hz</td><td>01:47</td></tr>
+    <tr><td>摄像头像素</td><td class="n">5 MP</td><td>01:47</td></tr>
+    <tr><td>车队素材计数</td><td class="n">滚动递增，截图定格 967,793+</td><td>01:47</td></tr>
+    <tr><td>车顶视角素材</td><td class="n">17,386 条 / 1B 模型</td><td>05:42</td></tr>
+    <tr><td>云端重建放大倍数</td><td class="n">×1000</td><td>05:36</td></tr>
+    <tr><td>虚拟摄像机高度</td><td class="n">5 m</td><td>05:44</td></tr>
+    <tr><td>加速器数量</td><td class="n">HW3 两颗 TRIP / AI4 三颗</td><td>06:24</td></tr>
+    <tr><td>算力量表读数</td><td class="n">约 150 TOPS（量程 100–150）</td><td>06:40</td></tr>
+    <tr><td>单芯片内存带宽</td><td class="n">LPDDR4 ≈ 15 GB/s → GDDR6 ≈ 78 GB/s</td><td>06:48 – 07:00</td></tr>
+    <tr><td>整包带宽</td><td class="n">约 384 GB/s，约为 HW3 的 5 倍多</td><td>07:04</td></tr>
+    <tr><td>模型吞吐推算</td><td class="n">36 GB/s（36fps）/ 54 GB/s（18Hz）</td><td>07:12</td></tr>
+    <tr><td>同模型可用带宽</td><td class="n">AI4 ≈ 36 / HW3 ≈ 27</td><td>07:20</td></tr>
+    <tr><td>功耗</td><td class="n">85 W（标注区间 80–90，作者称量级估计）</td><td>07:36</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section id="review">
+<h2><span class="num">12</span>阅读之后</h2>
+<p>下面是我的判断，不是视频的观点。</p>
+
+<h3>哪些部分可信度高</h3>
+<ul>
+  <li><strong>步数压缩的方向</strong>：从扩散到整流流再到一步生成，这条路线在生成模型社区是公开的演进方向，把步数压到个位数是公认目标。</li>
+  <li><strong>带宽受限的判断</strong>：用 <code>P = min(P_peak, B/I)</code> 解释十亿参数模型的瓶颈，这个分析方法本身是对的，也和常识一致。</li>
+  <li><strong>增量式生成</strong>：不做全帧重生成、而是拿上一帧做起点，是让视频生成跑进实时区间的通行做法。</li>
+</ul>
+
+<h3>哪些要打问号</h3>
+<ul>
+  <li><strong>画面标注的免责</strong>：部分演示画面带「情景复原，非官方原片」的字样，说明并非真实车端录屏。</li>
+  <li><strong>动画量表的读数</strong>：TOPS 与功耗都是仪表盘动画，中途会出现 53、134 这类过渡值，落定读数才有意义。</li>
+  <li><strong>计数器类数字</strong>：车队素材是滚动计数器，17,386 与 48,924 之类没有单位说明，无法交叉核对。</li>
+  <li><strong>「零成本复用」的措辞</strong>：拿掉独立感知头不等于没有代价，代价转移到了那个 3B 主干上。</li>
+</ul>
+
+<h3>和你手上的复现工作的关系</h3>
+<p>如果你在做单目/多目的端到端轨迹原型，这条视频里有两点是可迁移的，且不依赖特斯拉的具体实现：</p>
+<ul>
+  <li><strong>「一份特征喂多个消费方」这个架构判断是对的。</strong>让感知、驾驶、渲染共享同一个视觉主干，能省掉重复编码。这也是为什么把编码器调用从「每帧一次」改成「每个相机一段序列一次」，收益往往比换更大的主干更明显。</li>
+  <li><strong>增量生成的前提是「上一帧是对的」。</strong>视频自己承认误差会沿时间累积。对应到工程上，就是要监控生成起点的一致性；起点一旦漂移，后面每一帧都在放大它。</li>
+</ul>
+<p>反过来，视频没有回答的问题，恰恰是评估时最要紧的：<strong>生成的画面和驾驶实际依赖的表示，是不是同一个东西？</strong>如果屏幕画得逼真、但驾驶分支用的是另一套特征，那这个「统一」就只统一在了叙事上。</p>
+</section>
+
+<footer>
+  <p>本文是对「第267集：拆解FSD v15：不靠游戏引擎，怎么实时画出「GTA」？」（抖音 @大刘科普，#vibe知识大赏）的整理与解读，图均为视频画面截帧，用于评论与说明。视频中的技术细节、数字与结论均属原作者表述，未经过独立核实；文中已标注哪些属于作者自述的估计值。原文标题与创作者信息归其权利人所有。</p>
+  <p>整理时间 2026-12-11 · 关键帧取自 1920×1080 原片 · 共 23 张</p>
+</footer>
+
+</main>
+</div>
+</body>
+</html>

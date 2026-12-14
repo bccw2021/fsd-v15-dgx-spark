@@ -1,0 +1,98 @@
+[
+  {
+    "name": "LICENSE.txt",
+    "repo": "alibaba-pai/Wan2.1-Fun-V1.1-1.3B-Control-Camera",
+    "revision": "ec24a603095af84616122a2ac309ffd3c82f869d",
+    "length": 11357,
+    "sha256": null,
+    "git": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+  },
+  {
+    "name": "Wan2.1_VAE.pth",
+    "repo": "alibaba-pai/Wan2.1-Fun-V1.1-1.3B-Control-Camera",
+    "revision": "ec24a603095af84616122a2ac309ffd3c82f869d",
+    "length": 507609880,
+    "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+    "git": "5897fba405232a6b07a947d6188d19a8e050ccfb"
+  },
+  {
+    "name": "config.json",
+    "repo": "alibaba-pai/Wan2.1-Fun-V1.1-1.3B-Control-Camera",
+    "revision": "ec24a603095af84616122a2ac309ffd3c82f869d",
+    "length": 312,
+    "sha256": null,
+    "git": "c167e017fbd049dd0c2bc0d6d29fcf5502ff074d"
+  },
+  {
+    "name": "diffusion_pytorch_model.safetensors",
+    "repo": "alibaba-pai/Wan2.1-Fun-V1.1-1.3B-Control-Camera",
+    "revision": "ec24a603095af84616122a2ac309ffd3c82f869d",
+    "length": 3232727784,
+    "sha256": "1a648f6fbb543dd6ac9f2f9af1ca4bc1bbe460482ee4d7984d50565699e97398",
+    "git": "d1a9d61c6054f86e82c7887d9af5bc0d4a2a0b2d"
+  },
+  {
+    "name": "google/umt5-xxl/special_tokens_map.json",
+    "repo": "alibaba-pai/Wan2.1-Fun-V1.1-1.3B-Control-Camera",
+    "revision": "ec24a603095af84616122a2ac309ffd3c82f869d",
+    "length": 6623,
+    "sha256": null,
+    "git": "14855e7052ffbb595057dfd791d293c1c940db2c"
+  },
+  {
+    "name": "google/umt5-xxl/spiece.model",
+    "repo": "alibaba-pai/Wan2.1-Fun-V1.1-1.3B-Control-Camera",
+    "revision": "ec24a603095af84616122a2ac309ffd3c82f869d",
+    "length": 4548313,
+    "sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458",
+    "git": "2fe5f347e9f9367585589ae89e997dfbd5cf802c"
+  },
+  {
+    "name": "google/umt5-xxl/tokenizer.json",
+    "repo": "alibaba-pai/Wan2.1-Fun-V1.1-1.3B-Control-Camera",
+    "revision": "ec24a603095af84616122a2ac309ffd3c82f869d",
+    "length": 16837417,
+    "sha256": "6e197b4d3dbd71da14b4eb255f4fa91c9c1f2068b20a2de2472967ca3d22602b",
+    "git": "7bd4ee3cf5633e49c0e06a3aac2a621559e6222a"
+  },
+  {
+    "name": "google/umt5-xxl/tokenizer_config.json",
+    "repo": "alibaba-pai/Wan2.1-Fun-V1.1-1.3B-Control-Camera",
+    "revision": "ec24a603095af84616122a2ac309ffd3c82f869d",
+    "length": 61728,
+    "sha256": null,
+    "git": "4e1cc1cd85599ce0b47fd0a746af188fe4043ff2"
+  },
+  {
+    "name": "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+    "repo": "alibaba-pai/Wan2.1-Fun-V1.1-1.3B-Control-Camera",
+    "revision": "ec24a603095af84616122a2ac309ffd3c82f869d",
+    "length": 4772359047,
+    "sha256": "628c9998b613391f193eb67ff68da9667d75f492911e4eb3decf23460a158c38",
+    "git": "cbdd1a5bd944b2b4c47e21435106316971ac76d8"
+  },
+  {
+    "name": "models_t5_umt5-xxl-enc-bf16.pth",
+    "repo": "alibaba-pai/Wan2.1-Fun-V1.1-1.3B-Control-Camera",
+    "revision": "ec24a603095af84616122a2ac309ffd3c82f869d",
+    "length": 11361920418,
+    "sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d",
+    "git": "d5dad910304ab4b909a2c8a225a71840606e6de4"
+  },
+  {
+    "name": "config.json",
+    "repo": "byeongjun-park/FlashRender",
+    "revision": "a9a76386c7b5331b86d9f540ec0988fd29b60df0",
+    "length": 1203,
+    "sha256": null,
+    "git": "88c805ddefff03a63ae7f9ee04509ef931b913a9"
+  },
+  {
+    "name": "onpolicy_epoch_5.safetensors",
+    "repo": "byeongjun-park/FlashRender",
+    "revision": "a9a76386c7b5331b86d9f540ec0988fd29b60df0",
+    "length": 1657823568,
+    "sha256": "6152ef1bc25fc664674273e628e5a21dbdd9fe9f7a77264c865c3ade8e100a7c",
+    "git": "08efb9b2e9614e2d1d309ccf70bbe4ca093bf955"
+  }
+]

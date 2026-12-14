@@ -32,7 +32,56 @@ def prepare():
 def default_K():
     f=224/np.tan(np.deg2rad(19))
     return np.array([[f,0,223.5],[0,f,127.5],[0,0,1.]])
+DATASET=ROOT/'runs/v2-pan-contrast-20261209/dataset'
+HEAD_RUN=ROOT/'runs/v2-heading-20261213'
+CURVES=HEAD_RUN/'dataset'
+
+
+def data_dir(key):
+    return CURVES if key.startswith('curve-') else DATASET
+
+
+# 数据集文件用 history_* 命名，推理接口用 rgb/times/speeds/ids。
+DATASET_FIELDS={'rgb':'history','ids':'history_ids','times':'history_time_s','speeds':'history_speed_mps'}
+def dataset(key):
+    rows={r['key']:r for r in json.loads((data_dir(key)/'index.json').read_text())}
+    if key not in rows:raise ValueError(f'unknown dataset clip {key}')
+    row=rows[key];p=data_dir(key)/f'{key}.npz'
+    if not p.is_file():raise FileNotFoundError(p)
+    if sha(p)!=row['sha256']:raise ValueError(f'dataset clip {key} changed')
+    with np.load(p) as z:
+        raw={k:z[k] for k in (*DATASET_FIELDS.values(),'K','history_speed_time_s')}
+    obs={k:raw[v] for k,v in DATASET_FIELDS.items()}
+    obs['K']=raw['K']
+    if int(max(obs['ids']))!=row['anchor']:raise ValueError(f'dataset clip {key} anchor mismatch')
+    if not (raw['history_speed_time_s']<=obs['times']).all():raise ValueError(f'dataset clip {key} speed times exceed history')
+    return obs
+
+
+def speed_age(source, obs):
+    """Verify the actual cutoff sample against the original CAN history only."""
+    if source in ('day','night'):
+        row=json.loads((RUN/'inputs'/f'{source}.json').read_text())
+    elif isinstance(source,str) and source.startswith('ds-'):
+        row=next(r for r in json.loads((data_dir(source[3:])/'index.json').read_text()) if r['key']==source[3:])
+    else:
+        raise ValueError('该来源没有实测车速。')
+    clip=data_dir(row['key'])/(row['key']+'.npz')
+    if sha(clip)!=row['sha256']:
+        raise ValueError('原始车速记录有变动。')
+    with np.load(clip,allow_pickle=False) as z:
+        for field in ('ids','times','speeds'):
+            if obs[field][-1] != z[DATASET_FIELDS[field]][-1]:
+                raise ValueError('截止帧与车速记录不匹配。')
+        age = float(obs['times'][-1]-z['history_speed_time_s'][-1])
+    if not 0 <= age <= .1:
+        raise ValueError('截止车速晚于输入帧或已超过 0.1 秒。')
+    return age
+
+
 def observations(source):
+    if isinstance(source,str) and source.startswith('ds-'):
+        return dataset(source[3:])
     if source in ('day','night','nuscenes'):
         p=RUN/'inputs'/f'{source}.npz'
         if sha(p)!=json.loads(p.with_suffix('.json').read_text())['input_sha256']:raise ValueError('input changed')
