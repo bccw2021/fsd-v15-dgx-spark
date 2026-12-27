@@ -27,16 +27,16 @@ def require(ok, reason):
 
 def extract():
     """Only used with the original local experiment bundle."""
-    sources, tables = {}, {}
+    sources, tables, lpips = {}, {}, {}
     for name, path in FILES.items():
         raw = (ROOT / path).read_bytes()
         sources[path] = hashlib.sha256(raw).hexdigest()
         report = json.loads(raw)
         windows = report["windows"]
-        if name == "repeat":
-            lpips = report["lpips"]
+        if name in ("repeat", "v3", "v4"):
+            lpips[name] = report["lpips"]
         if name in ("v3", "v4"):
-            require(report["lpips"] == lpips and not report["noncausal"], path)
+            require(not report["noncausal"], path)
         if name == "timing":
             require(report["paired_pass"] and report["checks"]["equivalent"], "Stream 等价核查失败")
         if name == "v4":
@@ -45,7 +45,8 @@ def extract():
         tables[name] = {w["key"]: w for w in rows}
         require(len(windows) == len(tables[name]) == 47, path)
     keys = tables["v3"]
-    require(all(t.keys() == keys.keys() for t in tables.values()), "四份记录的窗口不一致")
+    require(lpips["repeat"] == lpips["v3"] == lpips["v4"], "画质评分配置不一致")
+    require(all(t.keys() == keys.keys() for t in tables.values()), "原始记录的窗口不一致")
     trips, days, result = {}, {}, []
     road_index = count()
     for key in sorted(keys):
@@ -144,7 +145,10 @@ def summarize(rows):
             print(f"{scope} {arm}   八帧 {counts[0]}   后四帧 {counts[1]}   末帧 {counts[2]}   严格末帧 {strict}/{total}")
     for arm in ("v3", "v4"):
         lpips = [trip_mean(rows, lambda r: r[arm+"_lpips"][i]) for i in range(8)]
-        rates = [sum(r[arm+"_matches"][i] for r in rows)/sum(r["real"][i] for r in rows) for i in range(8)]
+        rates = [
+            sum(r[arm+"_matches"][i] for r in rows) / sum(r["real"][i] for r in rows)
+            for i in range(8)
+        ]
         print(arm, "逐帧 LPIPS", *(f"{x:.3f}" for x in lpips))
         print(arm, "逐帧匹配率", *(f"{x:.1%}" for x in rates))
     for mode in ("top1_m", "constant_m", "oracle_m"):
