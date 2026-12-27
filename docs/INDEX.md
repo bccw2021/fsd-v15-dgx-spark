@@ -42,10 +42,30 @@ V1 时期建立，被 V2 的在线生成链路继承。
 | [`V2-在线配置.html`](V2-在线配置.html) | 当前在线配置快照：4 帧历史 / 8 帧未来、端口、权重、采样与解码参数、编译开关、实测时延与接口约束 |
 | [`本轮工作记录.html`](本轮工作记录.html) | 本轮工作总结：延时 9.30 → 5.61 秒、短时域 0.84 秒、服务端两处修复、训练数据盘点与建议 |
 
+## V4
+
+| 入口 | 内容 |
+|---|---|
+| [V4 分批推理与缓存](../V4/stream/README.md) · [验收口径](../V4/stream/PLAN.md) · [同机实测](../runs/v4-stream-20261221/README.md) · [耗时图](../runs/v4-stream-20261221/timing.svg) | 47 窗逐像素相同，整段中位数降至 1.696 秒。未达实时，未上线 |
+| [V4 车辆恢复与加速](../V4/recover/README.md) · [本轮验收](../runs/v4-recover-20261214/README.md) · [同帧对照](../runs/v4-recover-20261214/viewer/index.html) | 横穿、刚入画车辆与转弯背景。驾驶冻结，47 窗离线验证 |
+| [固定门槛](../V4/recover/PLAN.md) · [背景对照](../V4/recover/second.md) · [计时与逐值检查](../runs/v4-recover-20261214/speed.md) | 区分画面变化和等价计算加速 |
+| [V4 自适应车辆保护](../V4/trace/README.md) · [自适应验收](../runs/v4-trace-20261214/README.md) · [同帧对照](../runs/v4-trace-20261214/viewer/index.html) | 末帧 7/14，开发指标通过，旧像素保护与时延未过 |
+| [验收口径](../V4/trace/PLAN.md) · [目标侧修正](../V4/trace/plans2.md) · [选择规则](../V4/trace/plans3.md) | 冻结权重，追踪历史投影、Wan 往返和生成阶段的车辆 |
+| [V4 分区域控制](../V4/region/README.md) · [同窗实测](../runs/v4-region-20261214/README.md) · [交互查看](../runs/v4-region-20261214/viewer/index.html) | 单独控制最后两步，跨帧车辆与地标监督 |
+| [分组与验收](../V4/region/PLAN.md) · [背景地标核验](../V4/region/LANDMARKS.md) | 隔离六个内部验证窗，保留原 47 窗和旧门槛 |
+| [V4 网络与训练](../V4/README.md) | 单前视历史、共享深度与特征、Wan 原始外观和目标侧控制 |
+| [首轮方案](../V4/PLAN.md) · [追加诊断](../V4/LATE.md) | 固定 47 窗，单独测试条件的生效时刻 |
+| [结果报告](../runs/v4-control-20261214/README.md) · [数据核验](../runs/v4-control-20261214/split.md) | 训练与回放的范围、车辆、画质、驾驶和时延 |
+| [逐帧对照](../runs/v4-control-20261214/viewer/index.html) · [仅最后一步](../runs/v4-control-20261214/late-view/index.html) | 本机回放图与失败样例 |
+
 ## V3
 
 | 文件 | 内容 |
 |---|---|
+| [官方 FlashRender 与 V3](../V3/official/README.md) | 对照官方重拍、相同步数的预测与 V3 后四帧试验 |
+| [官方模型同帧验收计划](../V3/official/PLAN.md) | 分开评估重拍与预测，保留旧门槛 |
+| [右转时的入画车辆](../V3/reentry/README.md) | 对照 daylight 与 anchor 的同帧结果和背景转角 |
+| [入画车辆验收计划](../V3/reentry/PLAN.md) | 固定 47 窗和局部遮挡的检查要求 |
 | [后四帧车辆运动与遮挡恢复](../V3/late/README.md) | 比较 stable 与新版的 47 窗、车辆召回和新露出区域 |
 | [遮挡与三维车辆运动](../V3/occlusion/README.md) | 比较 smooth、stable 与本轮候选 |
 | [大右转复核计划](../V3/occlusion/PLAN.md) | 末帧车辆、连续性、颜色与边缘要求 |
@@ -69,4 +89,4 @@ V1 时期建立，被 V2 的在线生成链路继承。
 
 ## 实验记录
 
-`runs/` 下 63 个目录，按版本和主题登记在 `versions/registry.json` 的 `experiments` 字段，用 `python3 -B scripts/check_versions.py --list` 查看统计。`runs/` 不进版本控制。
+`runs/` 下的实验目录按版本和主题登记在 `versions/registry.json` 的 `experiments` 字段，用 `python3 -B scripts/check_versions.py --list` 查看统计。`runs/` 不进版本控制。

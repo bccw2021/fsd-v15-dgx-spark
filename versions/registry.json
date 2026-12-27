@@ -9,7 +9,8 @@
       "paths": {
         "code": [
           "V3",
-          "V3/vendor"
+          "V3/vendor",
+          "V3/official"
         ],
         "training": [
           "V3/train.py",
@@ -41,7 +42,11 @@
           "V3/late/PLAN.md",
           "V3/late/README.md",
           "V3/occlusion/PLAN.md",
-          "V3/occlusion/README.md"
+          "V3/occlusion/README.md",
+          "V3/reentry/PLAN.md",
+          "V3/reentry/README.md",
+          "V3/official/PLAN.md",
+          "V3/official/README.md"
         ],
         "weights": [
           "V3/weights.json",
@@ -182,7 +187,60 @@
           "runs/v3-occlusion-20261214/vehicles/daylight-scores.json",
           "runs/v3-occlusion-20261214/evidence/daylight.json",
           "runs/v3-occlusion-20261214/evidence/availability.json",
-          "runs/v3-occlusion-20261214/tangent/verdict.json"
+          "runs/v3-occlusion-20261214/tangent/verdict.json",
+          "runs/v3-reentry-20261214/README.md",
+          "runs/v3-reentry-20261214/gpu.log",
+          "runs/v3-reentry-20261214/plan.sha256",
+          "runs/v3-reentry-20261214/anchor-complete.json",
+          "runs/v3-reentry-20261214/anchor/metrics.json",
+          "runs/v3-reentry-20261214/anchor/verdict.json",
+          "runs/v3-reentry-20261214/anchor/audit.json",
+          "runs/v3-reentry-20261214/anchor/sensitivity.json",
+          "runs/v3-reentry-20261214/anchor/trace.json",
+          "runs/v3-reentry-20261214/anchor/observed.png",
+          "runs/v3-reentry-20261214/anchor/viewer/index.html",
+          "runs/v3-reentry-20261214/anchor/viewer/comparison.png",
+          "runs/v3-reentry-20261214/anchor/viewer/comparison.mp4",
+          "runs/v3-reentry-20261214/vehicles/anchor-scores.json",
+          "runs/v3-reentry-20261214/identity/anchor.json",
+          "runs/v3-reentry-20261214/anchor-page.log",
+          "runs/v3-reentry-20261214/anchor-recheck.log",
+          "runs/v3-reentry-20261214/anchor-final-check.log",
+          "runs/v3-reentry-20261214/tests.log",
+          "runs/v3-reentry-20261214/regression.log",
+          "runs/v3-reentry-20261214/background/README.md",
+          "runs/v3-reentry-20261214/background/anchor.json",
+          "runs/v3-reentry-20261214/background/angles.svg",
+          "runs/v3-reentry-20261214/mining/index.json",
+          "runs/v3-reentry-20261214/mining/visibility.json",
+          "runs/v3-reentry-20261214/mining/visibility.png",
+          "runs/v3-official-20261214/README.md",
+          "runs/v3-official-20261214/upstream.json",
+          "runs/v3-official-20261214/loaded.json",
+          "runs/v3-official-20261214/gpu.log",
+          "runs/v3-official-20261214/audit.log",
+          "runs/v3-official-20261214/observed/templates.json",
+          "runs/v3-official-20261214/texture/README.md",
+          "runs/v3-official-20261214/texture/high.closure.json",
+          "runs/v3-official-20261214/paired7.json",
+          "runs/v3-official-20261214/steps.json",
+          "runs/v3-official-20261214/anchor/score47.json",
+          "runs/v3-official-20261214/draft/score47.json",
+          "runs/v3-official-20261214/matched/score47.json",
+          "runs/v3-official-20261214/bypass/score47.json",
+          "runs/v3-official-20261214/late/score47.json",
+          "runs/v3-official-20261214/compare-draft.json",
+          "runs/v3-official-20261214/compare-matched.json",
+          "runs/v3-official-20261214/compare-bypass.json",
+          "runs/v3-official-20261214/compare-late.json",
+          "runs/v3-official-20261214/frozen/late/verdict.json",
+          "runs/v3-official-20261214/viewer/index.html",
+          "runs/v3-official-20261214/viewer/comparison.mp4",
+          "runs/v3-official-20261214/viewer/comparison.png",
+          "runs/v3-official-20261214/viewer/retake.png",
+          "runs/v3-official-20261214/regular.png",
+          "runs/v3-official-20261214/lpips.png",
+          "runs/v3-official-20261214/SHA256SUMS"
         ],
         "runs": [
           "runs/v3-flashrender-20261213",
@@ -192,7 +250,9 @@
           "runs/v3-visibility-20261214",
           "runs/v3-continuity-20261214",
           "runs/v3-late-20261214",
-          "runs/v3-occlusion-20261214"
+          "runs/v3-occlusion-20261214",
+          "runs/v3-reentry-20261214",
+          "runs/v3-official-20261214"
         ]
       },
       "verify": "python3 -B V3/fetch.py --check",
@@ -421,6 +481,185 @@
       },
       "verify": "python3 -B -m pytest -q tests",
       "reproduce": "不适用；此处只放跨版本共用的出处、环境与接口说明"
+    },
+    "v4": {
+      "title": "V4 · 保留原始视频外观与目标侧几何控制",
+      "status": "Cruise 分批推理通过 47 窗等价与提速复核，未达实时，未上线",
+      "entry": "V4/README.md",
+      "paths": {
+        "code": [
+          "V4",
+          "V3/drive.py",
+          "V3/flash.py",
+          "V3/kernel.py",
+          "V3/codec.py",
+          "V4/region",
+          "V4/trace",
+          "V4/recover",
+          "V4/stream"
+        ],
+        "training": [
+          "V4/train.py",
+          "V4/control.py",
+          "V3/memory/loss.py",
+          "runs/v4-control-20261214/fit/config.json",
+          "runs/v4-control-20261214/fit/steps.json",
+          "runs/v4-control-20261214/fit/resume.pt",
+          "V4/region/train.py",
+          "V4/region/supervision.py",
+          "runs/v4-region-20261214/fit/config.json",
+          "runs/v4-region-20261214/fit/steps.json",
+          "runs/v4-region-20261214/fit/resume.pt"
+        ],
+        "docs": [
+          "V4/README.md",
+          "V4/PLAN.md",
+          "V4/LATE.md",
+          "runs/v4-control-20261214/README.md",
+          "runs/v4-control-20261214/split.md",
+          "runs/v4-control-20261214/viewer/index.html",
+          "runs/v4-control-20261214/late-view/index.html",
+          "V4/region/README.md",
+          "V4/region/PLAN.md",
+          "V4/region/LANDMARKS.md",
+          "runs/v4-region-20261214/README.md",
+          "runs/v4-region-20261214/viewer/index.html",
+          "V4/trace/README.md",
+          "V4/trace/PLAN.md",
+          "V4/trace/plans2.md",
+          "V4/trace/plans3.md",
+          "runs/v4-trace-20261214/README.md",
+          "runs/v4-trace-20261214/viewer/index.html",
+          "V4/recover/PLAN.md",
+          "V4/recover/second.md",
+          "V4/recover/README.md",
+          "runs/v4-recover-20261214/README.md",
+          "runs/v4-recover-20261214/speed.md",
+          "runs/v4-recover-20261214/viewer/index.html",
+          "V4/stream/PLAN.md",
+          "V4/stream/README.md",
+          "runs/v4-stream-20261221/README.md"
+        ],
+        "weights": [
+          "V4/weights.json",
+          "V3/weights.json",
+          "weights/FlashRender",
+          "Depth Pro 2/models/DepthPro2-S/model.safetensors",
+          "V1/weights/driver/last.pt",
+          "V2/training/driver/calibration.pt",
+          "runs/v2-joint-20261213/driver/best.pt",
+          "runs/v3-memory-20261213/fit/adapter.pt",
+          "runs/v3-visibility-20261214/trackfit/track.pt",
+          "runs/v3-flashrender-20261213/causal/adapter.pt",
+          "runs/v4-control-20261214/fit/control.pt",
+          "runs/v4-region-20261214/fit/control.pt",
+          "runs/v3-memory-20261213/readout/gate.pt"
+        ],
+        "data": [
+          "runs/v3-memory-20261213/data/index.json",
+          "runs/v2-camera-wide-20261213/wide/index.json",
+          "runs/v4-control-20261214/split.json",
+          "runs/v4-region-20261214/labels/index.json",
+          "runs/v4-region-20261214/states/index.json",
+          "runs/v4-recover-20261214/half-input/index.json",
+          "runs/v4-stream-20261221/overlap/index.json"
+        ],
+        "evidence": [
+          "V4/SHA256SUMS",
+          "runs/v4-control-20261214/README.md",
+          "runs/v4-control-20261214/split.md",
+          "runs/v4-control-20261214/audit.json",
+          "runs/v4-control-20261214/fit/summary.json",
+          "runs/v4-control-20261214/gpu.log",
+          "runs/v4-control-20261214/late.log",
+          "runs/v4-control-20261214/cold.log",
+          "runs/v4-control-20261214/verdict.json",
+          "runs/v4-control-20261214/late-compare.json",
+          "runs/v4-control-20261214/driving.json",
+          "runs/v4-control-20261214/regions.json",
+          "runs/v4-control-20261214/viewer/index.html",
+          "runs/v4-control-20261214/late-view/index.html",
+          "runs/v4-control-20261214/SHA256SUMS",
+          "V4/region/SHA256SUMS",
+          "runs/v4-region-20261214/SHA256SUMS",
+          "runs/v4-region-20261214/dev.json",
+          "runs/v4-region-20261214/audit.json",
+          "runs/v4-region-20261214/paired.json",
+          "runs/v4-region-20261214/verdict.json",
+          "runs/v4-region-20261214/stability.json",
+          "runs/v4-region-20261214/cars.json",
+          "runs/v4-region-20261214/landmarks.json",
+          "runs/v4-region-20261214/viewer/index.html",
+          "runs/v4-region-20261214/tests.log",
+          "runs/v4-region-20261214/gpu.log",
+          "runs/v4-region-20261214/region-47.json",
+          "runs/v4-region-20261214/fit/summary.json",
+          "V4/trace/SHA256SUMS",
+          "runs/v4-trace-20261214/README.md",
+          "runs/v4-trace-20261214/adaptive/verdict.json",
+          "runs/v4-trace-20261214/adaptive/audit.json",
+          "runs/v4-trace-20261214/adaptive/score47.json",
+          "runs/v4-trace-20261214/adaptive-47.json",
+          "runs/v4-trace-20261214/paired.json",
+          "runs/v4-trace-20261214/viewer/index.html",
+          "runs/v4-trace-20261214/viewer/comparison.png",
+          "runs/v4-trace-20261214/gpu-complete.log",
+          "runs/v4-trace-20261214/rescore.log",
+          "runs/v4-trace-20261214/motion_audit/summary.json",
+          "runs/v4-trace-20261214/SHA256SUMS",
+          "V4/recover/SHA256SUMS",
+          "runs/v4-recover-20261214/README.md",
+          "runs/v4-recover-20261214/speed.json",
+          "runs/v4-recover-20261214/diagnosis/summary.json",
+          "runs/v4-recover-20261214/diagnosis/flow_check.json",
+          "runs/v4-recover-20261214/cruise-47.json",
+          "runs/v4-recover-20261214/cruise/verdict.json",
+          "runs/v4-recover-20261214/cruise/score47.json",
+          "runs/v4-recover-20261214/cruise/audit.json",
+          "runs/v4-recover-20261214/viewer/index.html",
+          "runs/v4-recover-20261214/SHA256SUMS",
+          "runs/v4-recover-20261214/screen.json",
+          "runs/v4-recover-20261214/lock.sha256",
+          "runs/v4-recover-20261214/cruise/robust.json",
+          "runs/v4-recover-20261214/viewer/comparison.png",
+          "runs/v4-recover-20261214/viewer/comparison.mp4",
+          "runs/v4-recover-20261214/browser-complete.log",
+          "runs/v4-recover-20261214/rescore.log",
+          "runs/v4-recover-20261214/cold.log",
+          "runs/v4-recover-20261214/gpu-complete.log",
+          "V4/stream/SHA256SUMS",
+          "runs/v4-stream-20261221/README.md",
+          "runs/v4-stream-20261221/SHA256SUMS",
+          "runs/v4-stream-20261221/locked.sha256",
+          "runs/v4-stream-20261221/guarded.sha256",
+          "runs/v4-stream-20261221/base-47.json",
+          "runs/v4-stream-20261221/fast-47.json",
+          "runs/v4-stream-20261221/fast/audit.json",
+          "runs/v4-stream-20261221/timing.svg",
+          "runs/v4-stream-20261221/cache-audit.json",
+          "runs/v4-stream-20261221/guarded.json",
+          "runs/v4-stream-20261221/rolling.json",
+          "runs/v4-stream-20261221/prefix-pair.log",
+          "runs/v4-stream-20261221/previous-check.log",
+          "runs/v4-stream-20261221/cli-check.log",
+          "runs/v4-stream-20261221/tests.log",
+          "runs/v4-stream-20261221/gpu.log",
+          "runs/v4-stream-20261221/guarded.log",
+          "runs/v4-stream-20261221/wan.json",
+          "runs/v4-stream-20261221/uve.json",
+          "runs/v4-stream-20261221/probes.json",
+          "runs/v4-stream-20261221/extension.json"
+        ],
+        "runs": [
+          "runs/v4-control-20261214",
+          "runs/v4-region-20261214",
+          "runs/v4-trace-20261214",
+          "runs/v4-recover-20261214",
+          "runs/v4-stream-20261221"
+        ]
+      },
+      "verify": "python3 -B -m V4.stream.audit fast --check && python3 -B -m V4.stream.verify_cache --check",
+      "reproduce": "bash V4/stream/infer.sh tr2 curve-07 --verify --compare"
     }
   },
   "documents": {
@@ -765,6 +1004,216 @@
         "v3"
       ],
       "kind": "多车遮挡顺序、运动和纹理实测"
+    },
+    "V3/reentry/PLAN.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "入画车辆和六个局部遮挡估框验收"
+    },
+    "V3/reentry/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "入画车辆、遮挡与背景转角复核"
+    },
+    "runs/v3-reentry-20261214/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "V3 入画车辆复验记录"
+    },
+    "runs/v3-reentry-20261214/background/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "车区与背景转角独立对照"
+    },
+    "V3/official/PLAN.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "官方 FlashRender 与 V3 同帧比较计划"
+    },
+    "V3/official/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "官方重拍、前视预测和 V3 迁移对照"
+    },
+    "runs/v3-official-20261214/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "官方模型同帧实验记录和核验命令"
+    },
+    "runs/v3-official-20261214/texture/README.md": {
+      "versions": [
+        "v3"
+      ],
+      "kind": "官方高清重拍的转角与纹理复核"
+    },
+    "V4/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "版本入口与网络结构"
+    },
+    "V4/PLAN.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "训练与开发回放计划"
+    },
+    "V4/LATE.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "条件生效时刻诊断计划"
+    },
+    "runs/v4-control-20261214/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "结果与失败案例"
+    },
+    "runs/v4-control-20261214/split.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "训练配对与划分审计"
+    },
+    "runs/v4-control-20261214/viewer/index.html": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "网络与训练对照页"
+    },
+    "runs/v4-control-20261214/late-view/index.html": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "五组同帧对照页"
+    },
+    "V4/region/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "分区域控制入口"
+    },
+    "V4/region/PLAN.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "分区域训练与开发回放计划"
+    },
+    "V4/region/LANDMARKS.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "地标诊断口径"
+    },
+    "runs/v4-region-20261214/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "实测、限制与失败案例"
+    },
+    "runs/v4-region-20261214/viewer/index.html": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "分区域五列同帧对照"
+    },
+    "V4/trace/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "自适应保护、推理原理和复查方法"
+    },
+    "V4/trace/PLAN.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "车辆失配阶段与 47 窗固定口径"
+    },
+    "V4/trace/plans2.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "目标侧几何修正诊断"
+    },
+    "V4/trace/plans3.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "纹理与光轴位移的选择规则"
+    },
+    "runs/v4-trace-20261214/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "自适应版 47 窗验收及限制"
+    },
+    "runs/v4-trace-20261214/viewer/index.html": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "大右转六列逐帧对照"
+    },
+    "V4/recover/PLAN.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "车辆与时延固定验收口径"
+    },
+    "V4/recover/second.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "背景控制对照计划"
+    },
+    "V4/recover/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "历史车辆恢复与加速说明"
+    },
+    "runs/v4-recover-20261214/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "47 窗复核与限制"
+    },
+    "runs/v4-recover-20261214/speed.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "两窗交替计时与数值复核"
+    },
+    "runs/v4-recover-20261214/viewer/index.html": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "车辆逐帧对照"
+    },
+    "V4/stream/PLAN.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "V4 Cruise 等价加速验收计划"
+    },
+    "V4/stream/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "V4 分组复用、草稿加速和分批解码"
+    },
+    "runs/v4-stream-20261221/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "V4 单前视同机计时和跨窗复核"
     }
   },
   "experiments": {
@@ -1207,6 +1656,41 @@
       "version": "v3",
       "group": "单前视转弯后四帧和遮挡恢复",
       "note": "与 stable 同 47 个窗口。冻结驾驶和生成权重，复核末帧召回、后四帧画质和连续性。"
+    },
+    "runs/v3-reentry-20261214": {
+      "version": "v3",
+      "group": "入画与局部遮挡恢复",
+      "note": "47 窗复核。驾驶冻结。对比 stable、smooth 与 daylight。额外实拍候选不计分。"
+    },
+    "runs/v3-official-20261214": {
+      "version": "v3",
+      "group": "官方 FlashRender 重拍与同草稿预测",
+      "note": "47 窗对照，分离整段重拍、采样步数与视觉修正。冻结驾驶。late 转角未过本轮门槛，保留原版。"
+    },
+    "runs/v4-control-20261214": {
+      "version": "v4",
+      "group": "Wan 原始外观和可训练几何条件",
+      "note": "冻结驾驶。32 个真实弯道窗训练，47 窗对照。末步控制能恢复部分画面，未超过 V3。"
+    },
+    "runs/v4-region-20261214": {
+      "version": "v4",
+      "group": "V4 分区域两阶段速度控制",
+      "note": "26 窗训练，6 窗内部验证，47 窗开发回放。相对关控制的弯道五项通过，未追平 V3 的大右转车辆匹配，保留线上服务。"
+    },
+    "runs/v4-trace-20261214": {
+      "version": "v4",
+      "group": "车辆逐步定位与目标侧保护",
+      "note": "冻结权重，47 窗复跑。V4 开发检查 15/15，旧分项 27/27。末帧 7/14，旧像素保护 0/40，时限 0/47。未上线。"
+    },
+    "runs/v4-recover-20261214": {
+      "version": "v4",
+      "group": "横穿车辆与新入画车辆恢复、FlashRender 加速",
+      "note": "19 组七窗开发对照，冻结权重后完整复跑 47 窗。末帧 8/14，后四帧 35/60，严格末帧 5/14。旧像素保护与时限未过，未上线。"
+    },
+    "runs/v4-stream-20261221": {
+      "version": "v4",
+      "group": "分组复用、稀疏历史检索和 Wan 分批交付",
+      "note": "同机交替 47 窗，376 张未来图逐像素相同。整段中位数 1.956 降至 1.696 秒，按时 0/47。另核验 43 窗的 516 张重合历史图。未上线。"
     }
   },
   "pending_removal": [

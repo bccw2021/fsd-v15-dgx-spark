@@ -13,7 +13,8 @@ python3 -B scripts/check_versions.py
 | **V1** | `V1/code` `V1/configs` | `V1/docs` `docs/Depth-Pro-2-*.html` `docs/NavDP-适配.md` | `V1/weights` | `V1/data` | `V1/manifests` `V1/SHA256SUMS` `V1/evaluation` | 已封存，`sha256sum -c` 可复算 |
 | **MiniWorld 支线** | `scripts/miniworld_*.py` | `docs/miniworld-*.md` `docs/DepthPro2-UVE与MiniWorld结构详解.html` | `weights/miniworld` `weights/dinov3-vitl16` | 独立测试缓存 | `runs/miniworld-*`（7 个） | 已封存，被 V2 在线链路取代 |
 | **V2** | `V2/` `V2/atlas_views/` | `V2/README.md` `docs/V2-*.md` `docs/V2-网络结构详解.html` | `weights/miniworld` `weights/dinov3-vitl16` `weights/navdp` `Depth Pro 2/models` | `data/` `samples/` | `V2/SHA256SUMS` `runs/v2-*`（40 个） | 在线运行中，`atlas_views` 为当前路径 |
-| **V3** | `V3/` | [说明](V3/README.md) [数据](V3/DATA.md) [相机与权重对照](V3/revision/README.md) [转弯与检索](V3/turn/README.md) [三秒记忆](V3/memory/README.md) [车辆记忆](V3/visibility/README.md) [连续跟踪与提速](V3/continuity/README.md) [后四帧与遮挡](V3/late/README.md) [三维车辆与纹理](V3/occlusion/README.md) | `V3/weights.json` `weights/FlashRender` 与共用驾驶权重 | comma2k19 历史回放 | `runs/v3-flashrender-20261213` `runs/v3-control-20261213` `runs/v3-turn-20261213` `runs/v3-memory-20261213` `runs/v3-visibility-20261214` `runs/v3-continuity-20261214` `runs/v3-late-20261214` `runs/v3-occlusion-20261214` | 离线研究，保留 V2 服务 |
+| **V3** | `V3/` | [说明](V3/README.md) [数据](V3/DATA.md) [相机与权重对照](V3/revision/README.md) [转弯与检索](V3/turn/README.md) [三秒记忆](V3/memory/README.md) [车辆记忆](V3/visibility/README.md) [连续跟踪与提速](V3/continuity/README.md) [后四帧与遮挡](V3/late/README.md) [三维车辆与纹理](V3/occlusion/README.md) [入画与遮挡](V3/reentry/README.md) [官方 FlashRender 对照](V3/official/README.md) | `V3/weights.json` `weights/FlashRender` 与共用驾驶权重 | comma2k19 历史回放 | `runs/v3-flashrender-20261213` `runs/v3-control-20261213` `runs/v3-turn-20261213` `runs/v3-memory-20261213` `runs/v3-visibility-20261214` `runs/v3-continuity-20261214` `runs/v3-late-20261214` `runs/v3-occlusion-20261214` `runs/v3-reentry-20261214` `runs/v3-official-20261214` | 离线研究，保留 V2 服务 |
+| **V4** | `V4/` 复用冻结的 V3 与驾驶分支 | [网络与训练](V4/README.md) [首轮](runs/v4-control-20261214/README.md) [分区域控制](V4/region/README.md) [区域实测](runs/v4-region-20261214/README.md) [自适应保护](V4/trace/README.md) [自适应验收](runs/v4-trace-20261214/README.md) [车辆恢复和加速](V4/recover/README.md) [车辆验收](runs/v4-recover-20261214/README.md) [分批推理](V4/stream/README.md) [延迟复核](runs/v4-stream-20261221/README.md) | [依赖清单](V4/weights.json) 和 `fit/control.pt` | 单前视 comma2k19，首轮 32 窗，分区域 26 训、6 验，自适应冻结，47 个回放窗 | [逐帧对照](runs/v4-control-20261214/viewer/index.html) [附加对照](runs/v4-control-20261214/late-view/index.html) [区域对照](runs/v4-region-20261214/viewer/index.html) [车辆对照](runs/v4-trace-20261214/viewer/index.html) [新入画对照](runs/v4-recover-20261214/viewer/index.html) [47 窗耗时图](runs/v4-stream-20261221/timing.svg) | 离线研究，未替换在线服务 |
 | **共用** | `scripts/` `tests/` | `AGENTS.md` `README.md` `docs/DGX-SPARK.md` `docs/资料来源.md` `docs/FSD-V15-技术架构图解.html` | — | `data/README.md` | — | 随仓库维护 |
 
 `V1/` 是自包含目录，`V2/` 只含代码。这个不对称是历史形成的，不是设计。
@@ -29,7 +30,7 @@ python3 -B scripts/check_versions.py
 
 所以采用「**路径不动、注册表归类**」：文件原地保留，`versions/registry.json` 记录每个版本对应哪些路径、每个实验属于哪个版本。查询和校验靠脚本，不靠目录结构。
 
-从 V3 开始改为自包含：新建 `V3/` 目录，代码、配置、文档、权重清单都在里面，像今天的 `V1/` 一样。
+V3 和 V4 各自保留代码、说明和权重清单。两者都依赖本机权重与实验缓存。V4 还直接复用 V3 源码。仅复制版本目录无法单独运行。
 
 ## 三、注册表结构
 
@@ -58,7 +59,7 @@ python3 -B scripts/check_versions.py
 
 **改已有封存实验的代码**：不要动封存目录。新建一个增量目录（形如 `-fine-ablation`），在里面写 `CODE-CHANGE.md` 说明改了哪个源文件、旧哈希是什么、改动前后的副本在哪。本轮 `runs/v2-atlas-fine-ablation/CODE-CHANGE.md` 是范例。
 
-**新版本**：新建 `V3/` 自包含目录，`versions/registry.json` 里加一个 `v3` 条目，`VERSION_KINDS`（`scripts/check_versions.py` 顶部）里加 `"v3"`。
+**新版本**应新建同名目录。列明所需的旧版和外部文件。在 `versions/registry.json` 中登记小写版本名，并在 `scripts/check_versions.py` 的 `VERSION_KINDS` 中加入该名称。
 
 **新文档**：放 `docs/`，在 `documents` 里登记版本和类型，并在 `docs/INDEX.md` 的对应分组补一行。
 
