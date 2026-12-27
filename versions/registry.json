@@ -469,7 +469,8 @@
           "docs/fsd-v15-video-notes.html",
           "docs/拆解 FSD v15.html",
           "docs/DepthPro2",
-          "data/README.md"
+          "data/README.md",
+          "docs/spark-early-experiments.md"
         ],
         "data": [
           "data"
@@ -496,7 +497,8 @@
           "V4/region",
           "V4/trace",
           "V4/recover",
-          "V4/stream"
+          "V4/stream",
+          "scripts/check_v4_readme.py"
         ],
         "training": [
           "V4/train.py",
@@ -538,7 +540,15 @@
           "runs/v4-recover-20261214/viewer/index.html",
           "V4/stream/PLAN.md",
           "V4/stream/README.md",
-          "runs/v4-stream-20261221/README.md"
+          "runs/v4-stream-20261221/README.md",
+          "docs/figures/v4/replay.gif",
+          "docs/figures/v4/frame-08.png",
+          "docs/figures/v4/architecture.svg",
+          "docs/figures/v4/horizon.svg",
+          "docs/figures/v4/vehicles.png",
+          "docs/figures/v4/trajectories.svg",
+          "docs/figures/v4/training.png",
+          "docs/figures/v4/timing.svg"
         ],
         "weights": [
           "V4/weights.json",
@@ -648,7 +658,8 @@
           "runs/v4-stream-20261221/wan.json",
           "runs/v4-stream-20261221/uve.json",
           "runs/v4-stream-20261221/probes.json",
-          "runs/v4-stream-20261221/extension.json"
+          "runs/v4-stream-20261221/extension.json",
+          "docs/figures/v4/results.json"
         ],
         "runs": [
           "runs/v4-control-20261214",
@@ -1214,6 +1225,73 @@
         "v4"
       ],
       "kind": "V4 单前视同机计时和跨窗复核"
+    },
+    "docs/spark-early-experiments.md": {
+      "versions": [
+        "shared"
+      ],
+      "kind": "2026 年 12 月 1 至 4 日迁移验收与早期实验记录"
+    },
+    "README.md": {
+      "versions": [
+        "shared",
+        "v4"
+      ],
+      "kind": "单前视双分支复现首页与结果复算入口"
+    },
+    "docs/figures/v4/replay.gif": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "同窗预测与实拍慢放"
+    },
+    "docs/figures/v4/frame-08.png": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "末帧无损对照"
+    },
+    "docs/figures/v4/architecture.svg": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "当前双分支结构"
+    },
+    "docs/figures/v4/horizon.svg": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "画质与车辆匹配曲线"
+    },
+    "docs/figures/v4/vehicles.png": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "右转车辆局部案例"
+    },
+    "docs/figures/v4/trajectories.svg": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "轨迹及恒速对照"
+    },
+    "docs/figures/v4/training.png": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "分区域训练与内部验证"
+    },
+    "docs/figures/v4/timing.svg": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "加速对照与迟到量"
+    },
+    "docs/figures/v4/results.json": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "47 窗匿名实测数据与原始记录摘要"
     }
   },
   "experiments": {

@@ -2,6 +2,12 @@
 
 按版本分组，**文件仍在原位**（原因见 [`VERSIONS.md`](../VERSIONS.md) 第二节）。机器可读版本在 `versions/registry.json` 的 `documents` 字段，用 `python3 -B scripts/check_versions.py` 校验是否有遗漏。
 
+## 先看复现效果
+
+[项目首页](../README.md) · [同步回放](figures/v4/replay.gif) · [末帧无损图](figures/v4/frame-08.png) · [结构](figures/v4/architecture.svg) · [画质与车辆](figures/v4/horizon.svg) · [失败案例](figures/v4/vehicles.png) · [驾驶](figures/v4/trajectories.svg) · [训练](figures/v4/training.png) · [耗时](figures/v4/timing.svg)
+
+[47 窗数据摘录](figures/v4/results.json)和[复算脚本](../scripts/check_v4_readme.py)随 Git 仓库提供。下文指向 `runs/` 的链接仅在完整 Spark 实验包中可用。[早期实验与迁移说明](spark-early-experiments.md)保留原首页的安装与验收步骤。
+
 ## V1
 
 | 文件 | 内容 |

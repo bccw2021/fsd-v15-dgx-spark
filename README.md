@@ -1,102 +1,189 @@
-# 在 DGX Spark 上复现 FSD v15.0.1 的公开设计思路
+# 在 DGX Spark 上复现 Tesla FSD V15 的公开设计思路
 
-本目录可以整体复制。它包含多相机轨迹预测原型、苹果和 Meta 的本地权重、六路道路样图、nuScenes 的轨迹元数据、两份中文图解，以及可直接交给 Codex 的任务单。特斯拉公开了共享视觉特征供驾驶和画面生成使用的设计；这里实现的是独立的离线研究原型。包内没有特斯拉的量产源码或权重。二维场景显示原型已完成全量图像训练与离线回放，画面质量仍不足。
+**一台前视相机，两种预测。** 驾驶和画面生成共用同一次编码的视觉特征。驾驶分支预测未来 **4 秒**的轨迹。画面分支按预测的机位生成未来 **0.8 秒**的 **8 帧**录像。
 
-版本归属（V1、MiniWorld 单相机支线、V2、共用）以及每个实验目录属于哪个版本，见 [VERSIONS.md](VERSIONS.md)；文档按版本分组的入口见 [docs/INDEX.md](docs/INDEX.md)。两者由 `python3 -B scripts/check_versions.py` 校验，新增实验或文档后必须登记。
+**V4 Stream 在 47 个开发窗口上跑通了两条分支。** 驾驶首选轨迹的平均误差为 **1.47 米**，恒速直行为 **4.33 米**。到 +0.8 秒，预测画面只匹配到 **55/170** 个实拍车辆框。生成整段的耗时中位数为 **1.696 秒**，没有一组按时返回。
 
-> **GitHub 版本的文件范围：** 上述完整目录描述针对 Spark 本地实验包。GitHub 仓库保留代码、文档、随包样图和轨迹元数据；`.gitignore` 排除了本地环境、模型权重、`runs/` 下的训练产物和缓存，以及 `source/` 下独立克隆的上游仓库。下文指向 `runs/` 的链接对应本地实验记录，克隆 GitHub 仓库不会获得这些文件。`SHA256SUMS` 是原始完整迁移包的清单，不适用于精简后的 GitHub 检出目录。
->
-> 本地上游源码版本： [NavDP](https://github.com/Sage-PhysicalAI/NavDP) 为 `bff5eb8857f50e082243fb455d312409daabc3aa`；[InternNav](https://github.com/InternRobotics/InternNav) 为 `7a5c62400ac45b313d9b709c740b64191556a242`。需要相关分支时分别克隆到 `source/NavDP`、`source/InternNav` 并检出这些提交；模型权重与完整数据需另行按来源说明准备。
+![单前视 5 倍慢放。左列固定在截止帧，中列为 V4 预测，右列为目标时刻的实拍。上排直行，下排右转。](docs/figures/v4/replay.gif)
 
-2026-12-01 已在本机 NVIDIA GB10 上完成首轮 CUDA 验收，详细命令、环境和结果见 [Spark 实测记录](runs/acceptance-20261201/REPORT.md)。nuScenes 六相机数据的完整视觉训练/验证窗口仍为 0。
+**图 1　先对比中列和右列。** 上排看前车的位置。下排看右转时桥下的车辆。到最后一帧，预测右侧已经模糊，实拍还能看到远车。[打开 +0.8 秒无损对照](docs/figures/v4/frame-08.png)
 
-2026-12-02 已完成独立的 **comma2k19 单前视真实轨迹训练**：24 个训练行程、2,358 个窗口；8 个验证行程、865 个窗口；20 轮、740 次更新。最佳验证首选 ADE/FDE 为 2.216/5.242 米，同窗口过去 CAN 速度直线外推为 2.614/5.867 米。该结果使用相机原点，验证集同时用于选择检查点；不是六相机模型或 NavDP 扩散模型的训练结果。命令、检查点、数据范围和曲线见 [首轮真实训练记录](runs/comma-pilot-20261202/REPORT.md)。
+画面来自 [comma.ai 的 comma2k19](V1/licenses/comma2k19-model-card.md) 道路录像。上排 `tr2` 从原帧 640 开始，下排 `curve-05` 从原帧 220 开始。每格 448 × 256 像素。动图以 5 倍慢放展示，评分使用压缩前的 RGB。
 
-随后完成了 **comma2k19 全量缓存训练任务**：遍历 2,035 个视频片段，实际有效训练窗口 175,742 个、验证窗口 34,053 个，按录制日期/完整行程隔离。从试跑最佳权重续训 43 轮后按验证平台期停止，最佳检查点为累计第 38 轮。完整验证首选 ADE/FDE 为 1.184/2.831 米，同窗口 CAN 恒速基线为 2.429/5.248 米；在原来的 865 个验证窗口上为 1.634/3.848 米。详见 [全量结果](runs/comma-full-20261202/REPORT.md) 和 [任务状态及恢复方式](runs/comma-full-20261202/STATUS.md)。
+[网络结构](#网络结构) · [画面与车辆](#画面与车辆) · [驾驶轨迹](#驾驶轨迹) · [训练方法](#训练方法) · [推理耗时](#推理耗时) · [复查结果](#复查结果)
 
-本地 NavDP 源码与 Hugging Face 数据缓存已做初步核查，见 [NavDP 参考与接口适配](docs/NavDP-适配.md) 和 [数据核查记录](runs/data-audit-20261201/REPORT.md)。InternData-N1 的室内导航数据与 comma2k19 的单前视道路视频需要各自的数据适配，不能直接替代六相机 nuScenes 窗口。
+## 复现范围
 
-2026-12-02 已新增并启动 **InternData-N1 / NavDP RGB-D 扩散训练分支**：全部 49 个本地缓存场景、五种相机设置，按场景固定为 39/10 训练/验证。使用八帧历史 RGB、当前深度、十步 DDPM 和三候选评分，预测未来 24 个记录动作步。七项检查、真实样本整轮训练和断点恢复均已通过；正式后台任务先准备全量数据，再自动训练与完整验证。评分是示范匹配监督，尚无原版 ESDF 安全标签；不是六相机驾驶结果。实时阶段和准确范围见 [任务记录](runs/navdp-intern-full-20261202/STATUS.md) 与 [流水线状态](runs/navdp-intern-full-20261202/pipeline-status.json)。
+本项目按[资料索引](docs/资料来源.md)和[架构图解](docs/FSD-V15-技术架构图解.html)整理的共享视觉思路，搭建了一个本地研究原型。下文的网络、权重、训练配方和测量结果均来自本项目。仓库不含特斯拉的量产源码或权重。
 
-2026-12-03 已按用户选择接入 **Depth Pro 2-S UVE**，并启动新的串行实验队列。原 Depth Anything / NavDP 任务已保留第 221,500 步检查点后停止。新任务先用全部 175,742 个有效道路训练窗口训练 NavDP，再完成道路对照、49 个 InternData 场景重新编码、室内编码器对照及全量训练。UVE 使用官方本地权重、独立单帧 FP32 编码；第一阶段冻结 UVE。接口一致性、真实轨迹梯度、断点恢复和独立 NumPy 指标复算已通过。完整训练结果尚待生成，不能用检查阶段的误差宣称改善。详见 [任务状态与限制](runs/depthpro2-uve-20261203/STATUS.md)、[实时队列](runs/depthpro2-uve-20261203/pipeline-status.json)和[实验预算](runs/depthpro2-uve-20261203/experiment-plan.json)。
+| 问题 | 当前实现与证据 |
+|---|---|
+| 两个分支真的读了同一份特征吗？ | 是。中心图在截止帧只编码一次。两端核对调用编号、存储地址和特征摘要。宽图与历史检索仍需额外编码。 |
+| 驾驶结果能影响画面吗？ | 能。首选轨迹和预测朝向决定未来相机位置与方向，影响草稿投影和生成条件。 |
+| 两个分支一起训练吗？ | 没有。训练 V4 的画面控制器时，驾驶和视觉编码器都保持冻结。 |
+| 能实时驾驶或复现量产效果吗？ | 本项目只回放单路录像。未接入车辆控制，未验证量产数据规模、多相机效果或车载硬件时延。V4 保持离线，未替换 V2 演示。 |
 
-2026-12-03 已新增 **可训练的图像扩散与离线 Reality View**。图像生成与 NavDP 轨迹扩散使用独立网络，复用同一份 Depth Pro 2 特征。首版输出 64×48 像素，研究 InternData 已记录相机之间的当前视角。普通解码器、单帧扩散、时间条件扩散已完成小样本训练；当前生成画面仍模糊，不能作为可靠场景显示。全量 49 场景的数据准备和后续 CPU 训练队列已启动，原 GPU 队列保持运行。入口见 [真实模型回放](runs/reality-view-20261203/replay-smoke/index.html)、[实测报告与失败案例](runs/reality-view-20261203/report-smoke/index.html)、[运行状态与恢复命令](runs/reality-view-20261203/STATUS.md)。这项实验未实现任意车辆上方视角或未来画面预测。
+## 网络结构
 
-2026-12-04 已完成原 Depth Pro 2/NavDP 队列、三种图像模型、正式离线回放及独立的 8×8／14×14 网格对照。两组各训练一轮、24,092 步。14×14 的全画面 PSNR 为 16.475 dB，相对 8×8 提高 0.790 dB；SSIM 从 0.2746 提高到 0.3377，10 个验证场景的均值均改善。实际画面仍有模糊和结构错误。UVE 仍冻结，未新增深度监督。授权训练预算已完成。证据见 [最终网格核验与失败案例](runs/reality-grid-20261204/completion-review/index.html)、[原三模型核验](runs/reality-view-20261203/review-full-20261204/index.html)和[正式回放](runs/reality-view-20261203/replay-full/index.html)。回放保留原时序图像模型，共 136 帧；未替换为本次单帧模型。上方按日期描述的启动记录保留为历史。
+![V4 Stream 的中心图共享编码、驾驶轨迹、历史宽图、区域控制、FlashRender 和 Wan 编解码路径](docs/figures/v4/architecture.svg)
 
-## 搬到 Spark
+**图 2　沿绿色箭头看外观来源，沿橙色箭头看机位控制。** 驾驶分支告诉画面分支相机会移到哪里。历史录像提供道路、车辆和护栏的外观。
 
-在源机器的目录上一级执行以下命令。将用户名、主机名和目标目录替换为自己的值；也可用移动硬盘直接复制本文件夹。
+1. **提取共享特征。** [Depth Pro 2-S](Depth%20Pro%202/code/README.md) 充当通用视觉编码器。16 张历史中心图每 4 帧一组。驾驶分支读取四个组末特征。画面分支读取最近一组的特征和深度。
+2. **选出驾驶轨迹。** [RoadNavDP](V3/drive.py) 和[联合预测头](V2/atlas_views/joint.py)结合历史视觉、车速和方向盘角，给出 3 条候选轨迹与分数。程序选得分最高的一条，再生成从当前到 +0.8 秒的 9 个相机位姿。位姿表示相机的位置和朝向。
+3. **构建未来画面的草稿。** [历史检索](V4/draft.py)利用同一镜头的 832 × 256 宽图，结合深度和预测机位，把过去看见的内容移到预计位置。[车辆运动估计](V4/recover/motion.py)单独处理横穿车辆。7 个大弯窗口还补查截止前约 50 毫秒的原帧。
+4. **生成未来画面。** [Wan 2.1 编码器](V3/codec.py)把草稿压成视频特征。[FlashRender](V3/flash.py)使用相机条件和噪声生成目标画面。[分区域控制器](V4/region/control.py)在最后两步按位置调整去噪方向和幅度。程序把当前重建图单列，只将未来 8 帧分两批交付。
+
+**为什么有了 Depth Pro 2 还需要 Wan？** 前者提供几何与道路特征。后者把草稿中的颜色和纹理压成 FlashRender 能读取的视频表示。[官方模型对照](V3/official/README.md)还说明了两个任务的区别。换视角可以看到目标时刻的源视频，预测未来时只能看到截止帧及以前的录像。
+
+<details>
+<summary>核查一次真实编码调用和张量形状</summary>
+
+以 `curve-07` 为例。截止原帧为 410。驾驶分支读取原帧 380、390、400、410 的组末特征。两条路径都记录了第 1744 次中心编码。调用编号只在该次运行中有效。
+
+| 中间结果 | 形状或记录 |
+|---|---|
+| Depth Pro 2-S 第 12 块的截止特征 | 1 × 384 × 16 × 28，依次为批量、通道、高、宽 |
+| 共享记录 | `same_storage=true`，特征 SHA-256 以 `ff5c675445e0357c` 开头 |
+| Wan 草稿编码 | 1 × 16 × 3 × 32 × 56，三个时间位置对应当前、前四帧和后四帧 |
+| FlashRender | 30 层、12 个注意力头，使用 `onpolicy_epoch_5.safetensors` |
+| 未来输出 | 8 × 256 × 448 × 3，按时间、高、宽、RGB 通道排列 |
+
+代码见[驾驶侧核对](V3/drive.py)、[生成侧核对](V4/draft.py)和[逐窗复核](V4/stream/audit.py)。原始记录位于本机 `runs/v4-stream-20261221/fast/curve-07/` 下的 `driver.json` 和 `result.json`。
+
+</details>
+
+## 画面与车辆
+
+用 **23 个常规窗口和 24 个弯道窗口**进行同窗对照。每个窗口是一段固定历史和随后 8 帧实拍。共 24 趟行程、19 个录制日期、376 个未来时刻。两版使用相同的截止帧、驾驶结果、相机请求和种子 17。未来实拍只在预测结束后用于评分。
+
+| 同一批 47 窗 | 重复截止帧 | V3 anchor | V4 Cruise / Stream |
+|---|---:|---:|---:|
+| SSIM，结构相似度，越高越好 | 0.7392 | 0.7818 | **0.7838** |
+| LPIPS，视觉差异，越低越好 | **0.1663** | 0.1797 | 0.1676 |
+| PSNR，像素还原质量，越高越好 | 23.05 dB | 24.48 dB | **24.83 dB** |
+| 全八帧匹配的车辆框 | 未测 | 612 / 1,321 | **702 / 1,321** |
+| 后四帧匹配的车辆框 | 未测 | 224 / 683 | **277 / 683** |
+| 末帧匹配的车辆框 | 未测 | 45 / 170 | **55 / 170** |
+
+**只重复最后一张输入图，能得多少分？** 全部 47 窗中，重复截止帧的 LPIPS 甚至略低于 V4。只看 24 个弯道，V4 为 0.1962，重复截止帧为 0.1989。静止画面也可能得到较好的视觉分数，所以还要核对车辆位置和转角。
+
+来源为[逐窗数据](docs/figures/v4/results.json)。Stream 是 Cruise 的等价加速版，两版共用同一份画质评分。画质先在窗内平均，再在行程内平均，最后每趟行程等权。车辆按帧累计，同一辆车可以出现多次。YOLOv5s 分别检测实拍和预测中的汽车、公交车与卡车。置信度至少 0.35。两个框的交集面积除以并集面积称为交并比，达到 0.50 才能一对一匹配。检测器也会漏检。
+
+![逐帧感知差异和车辆框匹配率随预测时长的变化](docs/figures/v4/horizon.svg)
+
+**图 3　看右图绿线。** 从 +0.1 秒到 +0.8 秒，V4 的车辆框匹配率从 79.2% 降到 32.4%。整体画质提高，仍有大量车辆在远期预测中消失或偏离位置。
+
+![大右转同帧局部对照，分别展示两版草稿、生成结果与实拍，包含恢复和仍失配的车辆](docs/figures/v4/vehicles.png)
+
+**图 4　这张图比较 V4 内部的两版。** 第一行的横穿车辆在新草稿里就已移到更接近实拍的位置。第二行的远车仍然缺失。第三行白车的交并比为 0.581，若把门槛提高到 0.60，就不再匹配。
+
+5 个大右转窗口来自 4 趟行程。与 V4 上一版自适应保护相比，后四帧从 30/60 提高到 35/60。新增 5 个匹配框都来自同一趟行程。末帧从 7/14 提高到 8/14，严格门槛下两版都是 5/14。[查看车辆恢复方法和限制](V4/recover/README.md)
+
+- **转角跟随。** 24 个弯道中有 23 个能可靠跟踪画面转动。画面对请求朝向的平均误差为 0.155°，对融合定位记录的误差为 0.534°。两项衡量的是画面转动。
+- **新露出区域。** 23 个有效弯道窗口、15 趟行程中，后四帧平均绝对色差从 V3 的 12.54 降到 V4 的 11.54，颜色范围为 0～255。区域边界来自模型深度。独立深度精度未验证。
+
+## 驾驶轨迹
+
+![左转和右转在 4 秒内的首选轨迹、融合定位轨迹和恒速直行对照](docs/figures/v4/trajectories.svg)
+
+**图 5　看右图两条轨迹的终点。** 在 `curve-05` 中，模型预测对了右转方向，却低估了行驶距离。4 秒后首选轨迹与记录位置相差 13.24 米。这个例子与图 1 下排来自同一窗口。
+
+| 47 窗、24 趟行程等权 | 平均距离误差 ADE | 4 秒终点误差 FDE |
+|---|---:|---:|
+| 仅用过去车速恒速直行 | 4.334 米 | 10.015 米 |
+| 冻结驾驶分支的首选轨迹 | **1.473 米** | **4.198 米** |
+
+**候选覆盖诊断。** 如果事后用真实位置挑出平均误差最小的候选，平均误差为 1.415 米，同一条候选的终点误差为 3.984 米。预测时无法这样选。
+
+相机为原点，前方为 x 正方向，左方为 y 正方向。每 0.5 秒比较一个位置。ADE 平均 8 个点的距离误差，FDE 只看最后一个点。参考轨迹来自融合定位估计。模型按自身分数选轨迹。分数不能解释为碰撞概率。若事后按真实记录从三条候选中选择平均误差最小的一条，ADE 为 1.415 米。这只用于诊断候选覆盖能力。[评估实现](V3/evaluate.py) · [逐窗误差](docs/figures/v4/results.json)
+
+## 训练方法
+
+**V4 分区域控制器只训练了 10,802 个新参数。** 固定视觉编码器、驾驶分支、FlashRender 主干、原相机适配器和 Wan。训练时用历史构造条件，用未来 8 帧实拍提供监督。后续车辆恢复和分批加速没有重新训练。
+
+| 数据用途 | 窗口 | 行程 | 日期数 |
+|---|---:|---:|---:|
+| 分区域控制器训练 | 26 | 18 | 10 |
+| 控制器内部验证 | 6 | 3 | 2 |
+| 版本开发回放 | 47 | 24 | 19 |
+
+本轮控制器按完整行程、录制日期和视频摘要隔离数据。[历史数据核查](V3/DATA.md)显示，23 个常规窗口曾用于训练驾驶分支，24 个弯道窗口曾用于验证驾驶分支。**目前缺少两个分支共同独立的测试行程。** 这些结果只能说明开发集上的表现。
+
+![分区域控制器的 26 步训练损失、修正系数和 6 窗内部验证](docs/figures/v4/training.png)
+
+**图 6　重点看下方三行。** 对照关闭修正、只修正最后一步、修正最后两步。内部验证的 RGB 平均误差从 13.314 降至 12.923。训练每步使用不同窗口，曲线波动不能证明已经收敛。
+
+<details>
+<summary>展开训练配置、监督信号和检查点</summary>
+
+使用 AdamW 优化器。学习率 0.003，批量 1，随机种子 17。重新初始化分区域控制器，训练 1 轮共 26 步。采用第 26 步检查点。训练时根据历史车辆记录预测机位，回放时还读取视觉候选轨迹。
+
+| [损失项](V4/region/train.py) | 权重 | 约束目标 |
+|---|---:|---|
+| 颜色、空间梯度、视频特征 | 1.0、0.5、0.15 | 保留外观、边缘与视频特征 |
+| 背景运动 | 0.6 | 减少地标漂移 |
+| 车身颜色、车辆纹理 | 0.6、0.9 | 保留车辆和轮廓 |
+| 车辆跨帧对应、地标对应 | 0.3、0.3 | 区分正确位置与人为错开的图块 |
+
+[跨帧监督](V4/region/supervision.py)用前后两次光流跟踪筛选对应点。训练含 296 对车辆和 4,512 对地标。同一对象可能多次出现。没有人工标注的跨遮挡车辆身份。
+
+训练设备为 NVIDIA GB10。Python 3.12.3，PyTorch 2.10.0a0+b558c986e8.nv25.11，CUDA 13.0。完整实验包中，原训练命令为 `bash V4/region/run.sh cache fit dev predict`。需先完成[数据和监督准备](V4/region/README.md)，已有正式结果时不要重复写入。检查点、配置和训练日志位于本机 `runs/v4-region-20261214/fit/` 下的 `control.pt`、`config.json` 和 `steps.json`。
+
+</details>
+
+## 推理耗时
+
+**这里只比较 V4 Cruise 原版和 Stream 加速版。** 同一台 DGX Spark 上交替运行两版。47 个窗口全部提速，376 张未来图与 47 张当前重建图逐像素一致。驾驶候选、评分、首选轨迹和相机请求也一致。40 个窗口去噪两步，7 个大弯去噪四步。主对照没有使用上一请求的缓存。
+
+![同机交替测试各模块耗时、画面回到 CPU 的时间和逐帧迟到量](docs/figures/v4/timing.svg)
+
+**图 7　橙线标出时限。** 第 1～4 帧一起交付，第 5～8 帧等第二次解码。首帧迟到中位数为 1.388 秒，末帧为 0.896 秒。
+
+| 47 窗，按窗口计时 | Cruise 中位数 | Stream 中位数 | Stream P95 | 按时到达 |
+|---|---:|---:|---:|---:|
+| 首帧，时限 0.1 秒 | 1.956 秒 | 1.488 秒 | 2.393 秒 | 0/47 |
+| 前四帧，时限 0.4 秒 | 1.956 秒 | 1.488 秒 | 2.393 秒 | 0/47 |
+| 全八帧，时限 0.8 秒 | 1.956 秒 | **1.696 秒** | 2.602 秒 | 0/47 |
+
+P95 表示第 95 百分位，用来看较慢的请求。计时从读取整理后的观测开始，到无损画面回到 CPU 为止，计入归档的检测与关联耗时。不含首次加载、原视频从头解码、评分、网络和浏览器显示。线上发布时间未测。
+
+[加速实现](V4/stream/README.md)跳过未消费的历史深度，只在需要的边缘区域检索，并让 Wan 分批返回。整段中位耗时缩短 **13.3%**。另测的 43 个相邻窗口可复用 516 帧历史特征，历史准备从 147 毫秒降至 76 毫秒。该试验只预跑了上一窗的视觉编码，没有测试连续整链排队。
+
+## 复查结果
+
+**只下载 Git 仓库也可以复算汇总。** 在仓库根目录运行下列命令。脚本只用 Python 标准库，从[匿名逐窗数据](docs/figures/v4/results.json)计算表格。它不会重新运行模型或检测器。
 
 ```bash
-rsync -ah --partial --progress fsd-v15-dgx-spark/ USER@SPARK:~/fsd-v15-dgx-spark/
+python3 -B scripts/check_v4_readme.py
 ```
 
-在 Spark 上运行下列命令。校验会读取全部文件。文件夹首次传输后、安装依赖前执行即可。
+**完整回放需要本机实验包。** Git 仓库不包含 `runs/`、完整录像、模型权重、容器镜像和本地环境。版本文档中指向这些路径的链接只在完整实验包内有效。依赖见 [V4 权重清单](V4/weights.json)、[V3 依赖](V3/weights.json)、[Spark 环境](docs/DGX-SPARK.md)和[推理脚本](V4/stream/infer.sh)。
 
 ```bash
-cd ~/fsd-v15-dgx-spark
-sha256sum -c SHA256SUMS --quiet
+# 1. 对照五份原始记录及其 SHA-256
+python3 -B scripts/check_v4_readme.py --source
+
+# 2. 只读运行直行和大弯，切换两版并核对结果
+bash V4/stream/infer.sh tr2 curve-07 --verify --compare
+
+# 3. 核查 47 窗等价性和缓存记录
+python3 -B -m V4.stream.audit fast --check
+python3 -B -m V4.stream.verify_cache --check
+
+# 4. 检查完整实验包的版本登记
+python3 -B scripts/check_versions.py
 ```
 
-从这个目录打开 Codex，将 [Codex 任务单](prompts/CODEX-任务单.md) 的第一段发给它。需要手动操作时，按 [DGX Spark 环境指南](docs/DGX-SPARK.md) 启动 NVIDIA PyTorch 容器，在容器内建立 depth 环境。依赖安装需要网络或预备好的本地软件包，所有打包的模型权重可从磁盘读取。
+2026 年 12 月 14 日的画质和车辆记录位于 `runs/v4-recover-20261214/cruise/score47.json`。12 月 21 日的同机计时与等价检查位于 `runs/v4-stream-20261221/fast/audit.json`。独立测试、未见区域恢复和实时性仍是主要缺口。
 
-## 第一轮验收
+## 版本与资料
 
-以下命令在容器的包根目录执行，使用 depth 环境。先检查几何与时序，再在 GPU 上运行苹果编码器，最后运行一次真实深度监督和合成训练往返检查。
+| 版本 | 关键变化 |
+|---|---|
+| [V1](V1/README.md) | 两个分支使用相同的 Depth Pro 2-S 权重，各自计算视觉特征。 |
+| [V2](V2/README.md) | 驾驶和 MiniWorld 读取同一次中心编码。加入当前画面起点映射与相机轨迹控制。 |
+| [V3](V3/README.md) | 切换到 [FlashRender](https://github.com/byeongjun-park/FlashRender) 和 Wan 2.1，加入历史检索与车辆跟踪。 |
+| [V4](V4/README.md) | 保留草稿原始编码，加入[区域控制](V4/region/README.md)、[车辆恢复](V4/recover/README.md)和[分批推理](V4/stream/README.md)。 |
 
-```bash
-source .venvs/depth/bin/activate
-python scripts/check_environment.py --profile depth --device cuda
-python tests/check_geometry.py
-python scripts/check_real_views.py --device cuda
-python depth_bev_network.py --apple-encoder --full-size --device cuda
-front=$(find samples/surround -name '*__CAM_FRONT__*.jpg' -print -quit)
-python depth_bev_network.py --depth-pair "$front" samples/front_depth_m.npy --device cuda
-python tests/test_trajectory_pipeline.py
-```
-
-完整尺寸的输出为 4 个时刻，每个时刻给出 3 条候选轨迹、每条含 8 个二维位置。六张附带图片属于一个场景的首个时刻。完整训练输入需要 4 个时刻共 24 张图。单图深度更新和合成样本用来检验程序；真实轨迹误差需要独立场景上的模型评估。
-
-## 实际行程的训练与评估
-
-先读 [数据索引与缺图清单](data/README.md)。包内的位姿可以独立计算恒速基线。对于有视觉输入的训练，按清单补图，或者将对应版本的 nuScenes 数据根目录挂到容器内的 `/data/nuscenes`。保留原有的 `samples/CAM_*/…jpg` 层级。已有首帧的窗口补 18 张可检查图像对齐。该窗口有相机曝光晚于参考时刻，训练器会跳过它。最小的真实训练到评估示例需补 48 张图，来自两个独立场景。包内列出了[训练用 24 张](data/first_causal_train_missing_images.txt)和[验证用 24 张](data/first_causal_val_missing_images.txt)的精确相对路径。这两个窗口可用来核对程序流程；比较模型精度需增加独立场景。
-
-```bash
-python scripts/baseline_velocity.py --causal-only
-python scripts/train_trajectory.py inventory --image-root /data/nuscenes
-python scripts/train_trajectory.py train --image-root /data/nuscenes \
-  --checkpoint runs/apple/trajectory.pt --apple-encoder --device cuda --epochs 1
-python scripts/train_trajectory.py evaluate --image-root /data/nuscenes \
-  --checkpoint runs/apple/trajectory.pt --device cuda
-```
-
-恢复训练时，在原训练命令末尾加 `--resume`。比较轻量编码器时，去掉 `--apple-encoder` 并换用独立的检查点路径。当前真实训练入口优化轨迹位置和候选选择。深度监督另有单图示例，整段数据的联合损失和占用显示训练留作后续实验。没有完整图像的窗口会计入覆盖统计，不参与训练或模型评分。
-
-`inventory` 同时报告索引场景数、图像齐全场景数和满足曝光时间条件的齐图场景数。评估以模型分数选择的 `top1_ADE_m` / `top1_FDE_m` 为主；`oracle_minADE_m`、`oracle_FDE_at_minADE_m`、`oracle_minFDE_m` 仅用于诊断三条候选的覆盖能力。后两项分别使用最小 ADE 的候选和最小终点误差的候选，可能来自不同轨迹。运行日志和检查点保留设备、依赖、数据/代码哈希及恢复起点；检查点另存所用窗口 token 和各分支训练状态。
-
-需要检查 GPU 上的训练/恢复链路或完整尺寸资源开销时，在容器内运行：
-
-```bash
-FSD_TEST_DEVICE=cuda .venvs/depth/bin/python tests/test_trajectory_pipeline.py
-.venvs/depth/bin/python scripts/benchmark_trajectory.py --apple-encoder \
-  --output runs/benchmark-apple/metrics.json
-```
-
-这两项使用合成输入，只检查执行与资源开销，不代表真实驾驶精度。耗时统计排除模型加载、JPEG 解码和主机到 GPU 的传输。
-
-## 文件索引
-
-| 位置 | 用途 |
-| --- | --- |
-| [AGENTS.md](AGENTS.md) · [prompts/](prompts/) | Codex 接手、训练、对照实验和验收任务 |
-| [Depth Pro 2 网络设计](docs/Depth-Pro-2-多相机轨迹预测网络设计.html) · [FSD 架构图解](docs/FSD-V15-技术架构图解.html) | 可离线打开的中文图文报告 |
-| [depth_bev_network.py](depth_bev_network.py) | 可选苹果或轻量图像编码器、深度估计、空间投影、跨帧融合和两条输出分支 |
-| [depthpro2_reference_depth.py](depthpro2_reference_depth.py) · [samples/](samples/) | 从像素焦距生成以米计的光轴深度；附六路照片和前视参考数组 |
-| [Depth Pro 2/](Depth%20Pro%202/) | 苹果上游源码、许可证、S/B/L/H+ 与焦距权重。论文和中文材料位于 docs/DepthPro2/ |
-| [uve_reference.py](uve_reference.py) · [uve_dinov3_demo.py](uve_dinov3_demo.py) · [weights/](weights/) | 独立的共享视觉编码示例、Meta DINOv3 ViT-L/16 权重。切到 dino 环境后运行 `python uve_dinov3_demo.py --device cuda` |
-| [scripts/](scripts/) · [tests/](tests/) | 环境检查、数据和训练入口、几何与训练回归测试 |
-| [references/](references/) · [资料来源](docs/资料来源.md) | PETR 样例出处，DiffusionDriveV2 源码和已有检查点，其他相关论文与官方仓库入口 |
-| [validation/](validation/) | 打包时的验证记录。DGX Spark 自身的验收结果另存至 runs/ |
-
-打包针对 NVIDIA/Linux。原工作区保留了 macOS 虚拟环境与 Core ML 模型；本目录采用 PyTorch 权重。上游模型的许可随文件提供。未包含容器镜像、操作系统、Codex 安装程序或完整 nuScenes 图像集。
+[版本登记](VERSIONS.md) · [文档地图](docs/INDEX.md) · [早期六相机与室内实验、迁移和验收命令](docs/spark-early-experiments.md) · [nuScenes 数据说明](data/README.md) · [comma2k19 原始项目](https://github.com/commaai/comma2k19) · [FlashRender 权重来源](https://huggingface.co/byeongjun-park/FlashRender)

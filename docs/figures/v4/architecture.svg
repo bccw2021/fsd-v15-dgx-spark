@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="748" viewBox="0 0 1240 748" role="img" aria-labelledby="title desc">
+  <title id="title">V4 Stream 单前视推理的数据流</title>
+  <desc id="desc">Depth Pro 2-S 为驾驶和画面生成提供同一份中心图特征。驾驶给出位置与朝向。宽图与历史形成草稿。Wan 保留草稿编码。FlashRender 经区域控制后交给 Wan 解码。未来录像只用于事后评分。</desc>
+  <defs>
+    <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path fill="#94b1c5" d="M0 0L12 6L0 12Z"/></marker>
+    <marker id="green" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path fill="#79e1c2" d="M0 0L12 6L0 12Z"/></marker>
+    <marker id="amber" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path fill="#ffc17d" d="M0 0L12 6L0 12Z"/></marker>
+    <style>
+      text{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#edf5fc;font-size:25px;font-weight:700;text-anchor:middle}
+      .detail{font-size:20px;fill:#bfd1df;font-weight:400}.left{text-anchor:start}.tag{font-size:19px;fill:#9fb9cc;font-weight:500}
+      .block{fill:#152939;stroke:#355064;stroke-width:1.6}.source{fill:#10312f;stroke:#388775}.control{fill:#332a25;stroke:#a6794a}
+      .arrow{stroke:#94b1c5;stroke-width:3;fill:none;marker-end:url(#tip);stroke-linejoin:round}
+      .feat{stroke:#79e1c2;marker-end:url(#green)}.geo{stroke:#ffc17d;marker-end:url(#amber)}
+      .mint{fill:#79e1c2}.gold{fill:#ffc17d}
+    </style>
+  </defs>
+  <rect width="1240" height="748" rx="18" fill="#0c1925"/>
+  <text x="36" y="55" class="left" style="font-size:31px">V4 Stream　共享视觉特征，分开预测轨迹和画面</text>
+  <text x="1204" y="54" class="tag" style="text-anchor:end">单前视相机　/　离线推理</text>
+  <path d="M36 82H1204M36 662H1204" stroke="#2e4557" stroke-width="2"/>
+  <g class="arrow">
+    <path d="M366 166H446"/>
+    <path d="M794 166H873" class="feat"/>
+    <path d="M201 222V306"/>
+    <path d="M620 222V306" class="feat"/>
+    <path d="M948 222V256H736V306" class="geo"/>
+    <path d="M1066 222V306" class="geo"/>
+    <path d="M366 363H446"/>
+    <path d="M794 363H873" class="geo"/>
+    <path d="M535 420V467H201V518" class="feat"/>
+    <path d="M366 576H446" class="feat"/>
+    <path d="M1039 420V467H706V518" class="geo"/>
+    <path d="M794 576H873"/>
+  </g>
+  <text x="219" y="270" class="tag left">同一镜头</text>
+  <text x="601" y="270" class="tag mint" style="text-anchor:end">同一份特征与深度</text>
+  <text x="840" y="246" class="tag gold">预测机位</text>
+  <text x="353" y="455" class="tag mint">历史画面投影</text>
+  <text x="876" y="455" class="tag gold">局部修正</text>
+  <g transform="translate(36 110)">
+    <rect width="330" height="112" rx="12" class="block"/>
+    <text x="165" y="46">前视历史与车辆记录</text>
+    <text x="165" y="81" class="detail">16 帧 · 车速 · 方向盘角</text>
+  </g>
+  <g transform="translate(448 110)">
+    <rect width="344" height="112" rx="12" class="block source"/>
+    <text x="172" y="46" class="mint">Depth Pro 2-S</text>
+    <text x="172" y="81" class="detail">每 4 帧一组 · 共享截止帧特征</text>
+  </g>
+  <g transform="translate(874 110)">
+    <rect width="330" height="112" rx="12" class="block"/>
+    <text x="165" y="46">驾驶分支 · 未来 4 秒</text>
+    <text x="165" y="81" class="detail">3 条候选 → 首选轨迹与朝向</text>
+  </g>
+  <g transform="translate(36 308)">
+    <rect width="330" height="112" rx="12" class="block"/>
+    <text x="165" y="46">宽图与历史检索</text>
+    <text x="165" y="81" class="detail">单独编码宽图 · 跟踪车辆</text>
+  </g>
+  <g transform="translate(448 308)">
+    <rect width="344" height="112" rx="12" class="block"/>
+    <text x="172" y="46">构建草稿与几何条件</text>
+    <text x="172" y="81" class="detail">预测车辆位置 · 判断遮挡</text>
+  </g>
+  <g transform="translate(874 308)">
+    <rect width="330" height="112" rx="12" class="block control"/>
+    <text x="165" y="46" class="gold">分区域控制器</text>
+    <text x="165" y="81" class="detail">最后两步调整去噪方向和幅度</text>
+  </g>
+  <g transform="translate(36 520)">
+    <rect width="330" height="112" rx="12" class="block source"/>
+    <text x="165" y="46" class="mint">Wan 2.1 编码器</text>
+    <text x="165" y="81" class="detail">保留草稿的原始外观编码</text>
+  </g>
+  <g transform="translate(448 520)">
+    <rect width="344" height="112" rx="12" class="block"/>
+    <text x="172" y="46">FlashRender</text>
+    <text x="172" y="81" class="detail">依据机位生成 · 去噪 2 或 4 步</text>
+  </g>
+  <g transform="translate(874 520)">
+    <rect width="330" height="112" rx="12" class="block"/>
+    <text x="165" y="46">Wan 解码器 · 未来 0.8 秒</text>
+    <text x="165" y="81" class="detail">当前重建单列 · 未来 4 + 4 帧</text>
+  </g>
+  <text x="36" y="699" class="detail left">绿色表示共享特征或草稿外观，橙色表示机位与控制。控制器还读取草稿编码和当前去噪结果。</text>
+  <text x="36" y="728" class="tag left">来源　V3/drive.py、V4/draft.py、V4/region、V4/recover、V4/stream　　未来实拍只在推理结束后参与评分。</text>
+</svg>
