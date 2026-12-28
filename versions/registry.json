@@ -485,7 +485,7 @@
     },
     "v4": {
       "title": "V4 · 保留原始视频外观与目标侧几何控制",
-      "status": "Cruise 分批推理通过 47 窗等价与提速复核，未达实时，未上线",
+      "status": "V4.1-B 通过 47 窗运动分离开发验收，未达实时，未上线",
       "entry": "V4/README.md",
       "paths": {
         "code": [
@@ -499,7 +499,8 @@
           "V4/recover",
           "V4/stream",
           "V4/diagnose",
-          "scripts/check_v4_readme.py"
+          "scripts/check_v4_readme.py",
+          "V4/motion"
         ],
         "training": [
           "V4/train.py",
@@ -553,7 +554,13 @@
           "V4/diagnose/PLAN.md",
           "V4/diagnose/README.md",
           "runs/v41-diagnose-20261228/README.md",
-          "runs/v41-diagnose-20261228/viewer/index.html"
+          "runs/v41-diagnose-20261228/viewer/index.html",
+          "V4/motion/PLAN.md",
+          "V4/motion/README.md",
+          "runs/v41b-motion-20261228/README.md",
+          "runs/v41b-motion-20261228/viewer/index.html",
+          "V4/motion/figures/curve-14-boxes.png",
+          "V4/motion/figures/curve-15-boxes.png"
         ],
         "weights": [
           "V4/weights.json",
@@ -678,7 +685,22 @@
           "runs/v41-diagnose-20261228/soft/score.json",
           "runs/v41-diagnose-20261228/baseline/geometry.json",
           "runs/v41-diagnose-20261228/surface/geometry.json",
-          "runs/v41-diagnose-20261228/soft/geometry.json"
+          "runs/v41-diagnose-20261228/soft/geometry.json",
+          "V4/motion/results.json",
+          "runs/v41b-motion-20261228/SHA256SUMS",
+          "runs/v41b-motion-20261228/plan.sha256",
+          "runs/v41b-motion-20261228/code.sha256",
+          "runs/v41b-motion-20261228/gpu.log",
+          "runs/v41b-motion-20261228/viewer.log",
+          "runs/v41b-motion-20261228/tests.log",
+          "runs/v41b-motion-20261228/stabilize_wide-rescore.log",
+          "runs/v41b-motion-20261228/split/compare.json",
+          "runs/v41b-motion-20261228/refine/compare.json",
+          "runs/v41b-motion-20261228/stabilize_wide/score.json",
+          "runs/v41b-motion-20261228/stabilize_wide/compare.json",
+          "runs/v41b-motion-20261228/stabilize_wide/geometry.json",
+          "runs/v41b-motion-20261228/stabilize_wide/timing.json",
+          "runs/v41b-motion-20261228/stabilize_wide/decision.json"
         ],
         "runs": [
           "runs/v4-control-20261214",
@@ -686,7 +708,8 @@
           "runs/v4-trace-20261214",
           "runs/v4-recover-20261214",
           "runs/v4-stream-20261221",
-          "runs/v41-diagnose-20261228"
+          "runs/v41-diagnose-20261228",
+          "runs/v41b-motion-20261228"
         ]
       },
       "verify": "python3 -B -m V4.stream.audit fast --check && python3 -B -m V4.stream.verify_cache --check",
@@ -1336,6 +1359,42 @@
         "v4"
       ],
       "kind": "原版、融合前与各候选的 376 时刻无损逐帧对照"
+    },
+    "V4/motion/PLAN.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "V4.1-B 冻结驾驶后的开发验收口径"
+    },
+    "V4/motion/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "前视相机和车辆相对运动分离，47 窗对比及复核方法"
+    },
+    "runs/v41b-motion-20261228/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "V4.1-B 本机实测与复核索引"
+    },
+    "runs/v41b-motion-20261228/viewer/index.html": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "V4.1-B 同步逐窗草稿、Wan、成片与实拍"
+    },
+    "V4/motion/figures/curve-14-boxes.png": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "curve-14 末帧车辆位置对比"
+    },
+    "V4/motion/figures/curve-15-boxes.png": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "curve-15 末帧保留检查"
     }
   },
   "experiments": {
@@ -1818,6 +1877,11 @@
       "version": "v4",
       "group": "V4.1-A 历史投影、编解码和生成的阶段诊断",
       "note": "先 curve-15，再完整 47 个开发窗。冻结驾驶，逐时刻对比光流、外观保护与道路和车辆分区。未上线。"
+    },
+    "runs/v41b-motion-20261228": {
+      "version": "v4",
+      "group": "V4.1-B 相机与车辆运动分离",
+      "note": "原 47 个开发窗口。先检查 curve-14 并保护 curve-15。以 V4.1-A soft 为主对照，冻结驾驶。仅离线。"
     }
   },
   "pending_removal": [
