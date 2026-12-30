@@ -55,6 +55,7 @@ V1 时期建立，被 V2 的在线生成链路继承。
 | [V4 分批推理与缓存](../V4/stream/README.md) · [验收口径](../V4/stream/PLAN.md) · [同机实测](../runs/v4-stream-20261221/README.md) · [耗时图](../runs/v4-stream-20261221/timing.svg) | 47 窗逐像素相同，整段中位数降至 1.696 秒。未达实时，未上线 |
 | [V4.1-A 车辆与道路诊断](../V4/diagnose/README.md) · [验收计划](../V4/diagnose/PLAN.md) · [实测](../runs/v41-diagnose-20261228/README.md) · [逐帧对照](../runs/v41-diagnose-20261228/viewer/index.html) | 先看 curve-15，再对照 47 窗的草稿、Wan、FlashRender 与实拍。离线改进，未上线 |
 | [V4.1-B 运动分离](../V4/motion/README.md) · [验收计划](../V4/motion/PLAN.md) · [实测](../runs/v41b-motion-20261228/README.md) · [逐帧对照](../runs/v41b-motion-20261228/viewer/index.html) | 在原 47 窗复查 curve-14 车辆偏移与 curve-15 左侧近车。冻结驾驶，未上线 |
+| [V4.1-C 三维运动与路面](../V4/parallax/README.md) · [验收口径](../V4/parallax/PLAN.md) · [实测](../runs/v41c-depth-20261230/README.md) · [逐帧对照](../runs/v41c-depth-20261230/viewer/index.html) | 对照 B 和三轮 C。按 1、2、3 查看来车、近车、小车与道路。驾驶冻结，未上线 |
 | [V4 车辆恢复与加速](../V4/recover/README.md) · [本轮验收](../runs/v4-recover-20261214/README.md) · [同帧对照](../runs/v4-recover-20261214/viewer/index.html) | 横穿、刚入画车辆与转弯背景。驾驶冻结，47 窗离线验证 |
 | [固定门槛](../V4/recover/PLAN.md) · [背景对照](../V4/recover/second.md) · [计时与逐值检查](../runs/v4-recover-20261214/speed.md) | 区分画面变化和等价计算加速 |
 | [V4 自适应车辆保护](../V4/trace/README.md) · [自适应验收](../runs/v4-trace-20261214/README.md) · [同帧对照](../runs/v4-trace-20261214/viewer/index.html) | 末帧 7/14，开发指标通过，旧像素保护与时延未过 |

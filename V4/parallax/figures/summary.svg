@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="408" viewBox="0 0 1170 408">
+<rect width="1170" height="408" rx="18" fill="#f6f9fc"/>
+<g font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<text x="32" y="42" fill="#132b40" font-weight="700" font-size="20" text-anchor="start">车辆召回率随预测时间变化</text>
+<text x="616" y="42" fill="#132b40" font-weight="700" font-size="20" text-anchor="start">同机交替推理耗时中位数</text>
+<path d="M944 36 L965 36" stroke="#2265a5" stroke-width="5"/>
+<text x="971" y="42" fill="#2265a5" font-weight="400" font-size="15" text-anchor="start">V4.1-B</text>
+<path d="M1044 36 L1065 36" stroke="#087760" stroke-width="5"/>
+<text x="1071" y="42" fill="#087760" font-weight="400" font-size="15" text-anchor="start">V4.1-C</text>
+<path d="M589 25 L589 360" stroke="#d8e1e8" stroke-width="1"/>
+<text x="65" y="303.0" fill="#50677c" font-weight="400" font-size="14" text-anchor="end">50%</text>
+<path d="M76 298.0 L550 298.0" stroke="#d8e1e8" stroke-width="1"/>
+<text x="65" y="246.0" fill="#50677c" font-weight="400" font-size="14" text-anchor="end">60%</text>
+<path d="M76 241.0 L550 241.0" stroke="#d8e1e8" stroke-width="1"/>
+<text x="65" y="189.0" fill="#50677c" font-weight="400" font-size="14" text-anchor="end">70%</text>
+<path d="M76 184.0 L550 184.0" stroke="#d8e1e8" stroke-width="1"/>
+<text x="65" y="132.0" fill="#50677c" font-weight="400" font-size="14" text-anchor="end">80%</text>
+<path d="M76 127.0 L550 127.0" stroke="#d8e1e8" stroke-width="1"/>
+<text x="65" y="75.0" fill="#50677c" font-weight="400" font-size="14" text-anchor="end">90%</text>
+<path d="M76 70.0 L550 70.0" stroke="#d8e1e8" stroke-width="1"/>
+<text x="85" y="327" fill="#50677c" font-weight="400" font-size="14" text-anchor="middle">+0.1</text>
+<text x="149" y="327" fill="#50677c" font-weight="400" font-size="14" text-anchor="middle">+0.2</text>
+<text x="213" y="327" fill="#50677c" font-weight="400" font-size="14" text-anchor="middle">+0.3</text>
+<text x="277" y="327" fill="#50677c" font-weight="400" font-size="14" text-anchor="middle">+0.4</text>
+<text x="341" y="327" fill="#50677c" font-weight="400" font-size="14" text-anchor="middle">+0.5</text>
+<text x="405" y="327" fill="#50677c" font-weight="400" font-size="14" text-anchor="middle">+0.6</text>
+<text x="469" y="327" fill="#50677c" font-weight="400" font-size="14" text-anchor="middle">+0.7</text>
+<text x="533" y="327" fill="#50677c" font-weight="400" font-size="14" text-anchor="middle">+0.8</text>
+<text x="305" y="354" fill="#50677c" font-weight="400" font-size="15" text-anchor="middle">预测时长（秒）</text>
+<circle cx="85" cy="109.79245283018864" r="5" fill="#2265a5"/>
+<text x="85" y="132.79245283018864" fill="#2265a5" font-weight="600" font-size="14" text-anchor="middle">132</text>
+<path d="M85 109.79245283018864 L149 140.45341614906832" stroke="#2265a5" stroke-width="3"/>
+<circle cx="149" cy="140.45341614906832" r="5" fill="#2265a5"/>
+<text x="149" y="163.45341614906832" fill="#2265a5" font-weight="600" font-size="14" text-anchor="middle">125</text>
+<path d="M149 140.45341614906832 L213 142.87341772151893" stroke="#2265a5" stroke-width="3"/>
+<circle cx="213" cy="142.87341772151893" r="5" fill="#2265a5"/>
+<text x="213" y="165.87341772151893" fill="#2265a5" font-weight="600" font-size="14" text-anchor="middle">122</text>
+<path d="M213 142.87341772151893 L277 180.4375" stroke="#2265a5" stroke-width="3"/>
+<circle cx="277" cy="180.4375" r="5" fill="#2265a5"/>
+<text x="277" y="203.4375" fill="#2265a5" font-weight="600" font-size="14" text-anchor="middle">113</text>
+<path d="M277 180.4375 L341 216.33333333333337" stroke="#2265a5" stroke-width="3"/>
+<circle cx="341" cy="216.33333333333337" r="5" fill="#2265a5"/>
+<text x="341" y="239.33333333333337" fill="#2265a5" font-weight="600" font-size="14" text-anchor="middle">110</text>
+<path d="M341 216.33333333333337 L405 224.34831460674158" stroke="#2265a5" stroke-width="3"/>
+<circle cx="405" cy="224.34831460674158" r="5" fill="#2265a5"/>
+<text x="405" y="247.34831460674158" fill="#2265a5" font-weight="600" font-size="14" text-anchor="middle">112</text>
+<path d="M405 224.34831460674158 L469 238.91463414634146" stroke="#2265a5" stroke-width="3"/>
+<circle cx="469" cy="238.91463414634146" r="5" fill="#2265a5"/>
+<text x="469" y="261.9146341463414" fill="#2265a5" font-weight="600" font-size="14" text-anchor="middle">99</text>
+<path d="M469 238.91463414634146 L533 271.1764705882353" stroke="#2265a5" stroke-width="3"/>
+<circle cx="533" cy="271.1764705882353" r="5" fill="#2265a5"/>
+<text x="533" y="294.1764705882353" fill="#2265a5" font-weight="600" font-size="14" text-anchor="middle">93</text>
+<circle cx="85" cy="109.79245283018864" r="3.5" fill="#087760"/>
+<text x="85" y="97.79245283018864" fill="#087760" font-weight="600" font-size="14" text-anchor="middle">132</text>
+<path d="M85 109.79245283018864 L149 136.91304347826087" stroke="#087760" stroke-width="3"/>
+<circle cx="149" cy="136.91304347826087" r="3.5" fill="#087760"/>
+<text x="149" y="124.91304347826087" fill="#087760" font-weight="600" font-size="14" text-anchor="middle">126</text>
+<path d="M149 136.91304347826087 L213 139.2658227848101" stroke="#087760" stroke-width="3"/>
+<circle cx="213" cy="139.2658227848101" r="3.5" fill="#087760"/>
+<text x="213" y="127.2658227848101" fill="#087760" font-weight="600" font-size="14" text-anchor="middle">123</text>
+<path d="M213 139.2658227848101 L277 180.4375" stroke="#087760" stroke-width="3"/>
+<circle cx="277" cy="180.4375" r="3.5" fill="#087760"/>
+<text x="277" y="168.4375" fill="#087760" font-weight="600" font-size="14" text-anchor="middle">113</text>
+<path d="M277 180.4375 L341 213.0" stroke="#087760" stroke-width="3"/>
+<circle cx="341" cy="213.0" r="3.5" fill="#087760"/>
+<text x="341" y="201.0" fill="#087760" font-weight="600" font-size="14" text-anchor="middle">111</text>
+<path d="M341 213.0 L405 214.74157303370788" stroke="#087760" stroke-width="3"/>
+<circle cx="405" cy="214.74157303370788" r="3.5" fill="#087760"/>
+<text x="405" y="202.74157303370788" fill="#087760" font-weight="600" font-size="14" text-anchor="middle">115</text>
+<path d="M405 214.74157303370788 L469 225.0121951219512" stroke="#087760" stroke-width="3"/>
+<circle cx="469" cy="225.0121951219512" r="3.5" fill="#087760"/>
+<text x="469" y="213.0121951219512" fill="#087760" font-weight="600" font-size="14" text-anchor="middle">103</text>
+<path d="M469 225.0121951219512 L533 261.11764705882354" stroke="#087760" stroke-width="3"/>
+<circle cx="533" cy="261.11764705882354" r="3.5" fill="#087760"/>
+<text x="533" y="249.11764705882354" fill="#087760" font-weight="600" font-size="14" text-anchor="middle">96</text>
+<text x="618" y="105" fill="#132b40" font-weight="400" font-size="15" text-anchor="start">FlashRender</text>
+<path d="M736 93 L848.3681798459729 93" stroke="#2265a5" stroke-width="12"/>
+<text x="855.3681798459729" y="98" fill="#2265a5" font-weight="400" font-size="14" text-anchor="start">0.551</text>
+<path d="M736 112 L826.4959573402302 112" stroke="#087760" stroke-width="12"/>
+<text x="833.4959573402302" y="117" fill="#087760" font-weight="400" font-size="14" text-anchor="start">0.444</text>
+<text x="618" y="172" fill="#132b40" font-weight="400" font-size="15" text-anchor="start">Wan 解码</text>
+<path d="M736 160 L821.0311202628072 160" stroke="#2265a5" stroke-width="12"/>
+<text x="828.0311202628072" y="165" fill="#2265a5" font-weight="400" font-size="14" text-anchor="start">0.417</text>
+<path d="M736 179 L804.8949261043454 179" stroke="#087760" stroke-width="12"/>
+<text x="811.8949261043454" y="184" fill="#087760" font-weight="400" font-size="14" text-anchor="start">0.338</text>
+<text x="618" y="239" fill="#132b40" font-weight="400" font-size="15" text-anchor="start">前四帧</text>
+<path d="M736 227 L1022.3564189377939 227" stroke="#2265a5" stroke-width="12"/>
+<text x="1029.356418937794" y="232" fill="#2265a5" font-weight="400" font-size="14" text-anchor="start">1.404</text>
+<path d="M736 246 L982.4427089799428 246" stroke="#087760" stroke-width="12"/>
+<text x="989.4427089799428" y="251" fill="#087760" font-weight="400" font-size="14" text-anchor="start">1.208</text>
+<text x="618" y="306" fill="#132b40" font-weight="400" font-size="15" text-anchor="start">完整八帧</text>
+<path d="M736 294 L1059.8555110509042 294" stroke="#2265a5" stroke-width="12"/>
+<text x="1066.8555110509042" y="299" fill="#2265a5" font-weight="400" font-size="14" text-anchor="start">1.588</text>
+<path d="M736 313 L1011.955693755066 313" stroke="#087760" stroke-width="12"/>
+<text x="1018.955693755066" y="318" fill="#087760" font-weight="400" font-size="14" text-anchor="start">1.353</text>
+<text x="885" y="354" fill="#50677c" font-weight="400" font-size="15" text-anchor="middle">推理时间（秒）</text>
+<text x="32" y="389" fill="#50677c" font-weight="400" font-size="14" text-anchor="start">来源  comma2k19 · 47 个开发窗口 · 左图数字是各帧匹配框数 · 右图计入观测辅助耗时，终点为 CPU 收到图像</text>
+</g></svg>

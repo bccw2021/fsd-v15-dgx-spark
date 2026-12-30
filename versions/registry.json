@@ -485,7 +485,7 @@
     },
     "v4": {
       "title": "V4 · 保留原始视频外观与目标侧几何控制",
-      "status": "V4.1-B 通过 47 窗运动分离开发验收，未达实时，未上线",
+      "status": "V4.1-C 通过 47 窗相对 B 的开发验收，严格道路运动仍差，未达实时，未上线",
       "entry": "V4/README.md",
       "paths": {
         "code": [
@@ -500,7 +500,8 @@
           "V4/stream",
           "V4/diagnose",
           "scripts/check_v4_readme.py",
-          "V4/motion"
+          "V4/motion",
+          "V4/parallax"
         ],
         "training": [
           "V4/train.py",
@@ -560,7 +561,14 @@
           "runs/v41b-motion-20261228/README.md",
           "runs/v41b-motion-20261228/viewer/index.html",
           "V4/motion/figures/curve-14-boxes.png",
-          "V4/motion/figures/curve-15-boxes.png"
+          "V4/motion/figures/curve-15-boxes.png",
+          "V4/parallax/README.md",
+          "V4/parallax/PLAN.md",
+          "V4/parallax/figures/summary.svg",
+          "V4/parallax/figures/curve-14-boxes.png",
+          "V4/parallax/figures/curve-23-boxes.png",
+          "runs/v41c-depth-20261230/README.md",
+          "runs/v41c-depth-20261230/viewer/index.html"
         ],
         "weights": [
           "V4/weights.json",
@@ -700,7 +708,24 @@
           "runs/v41b-motion-20261228/stabilize_wide/compare.json",
           "runs/v41b-motion-20261228/stabilize_wide/geometry.json",
           "runs/v41b-motion-20261228/stabilize_wide/timing.json",
-          "runs/v41b-motion-20261228/stabilize_wide/decision.json"
+          "runs/v41b-motion-20261228/stabilize_wide/decision.json",
+          "V4/parallax/results.json",
+          "V4/parallax/variation.json",
+          "runs/v41c-depth-20261230/plan.sha256",
+          "runs/v41c-depth-20261230/pavement.sha256",
+          "runs/v41c-depth-20261230/code.sha256",
+          "runs/v41c-depth-20261230/SHA256SUMS",
+          "runs/v41c-depth-20261230/worker.log",
+          "runs/v41c-depth-20261230/tests.log",
+          "runs/v41c-depth-20261230/viewer.log",
+          "runs/v41c-depth-20261230/verification.json",
+          "runs/v41c-depth-20261230/pavement-rescore.log",
+          "runs/v41c-depth-20261230/steady_fleet_ascent/compare.json",
+          "runs/v41c-depth-20261230/steady_traffic_ascent/compare.json",
+          "runs/v41c-depth-20261230/pavement_ramp_ascent/compare.json",
+          "runs/v41c-depth-20261230/pavement_ramp_ascent/timing.json",
+          "runs/v41c-depth-20261230/pavement_ramp_ascent/geometry.json",
+          "runs/v41c-depth-20261230/pavement_ramp_ascent/score.json"
         ],
         "runs": [
           "runs/v4-control-20261214",
@@ -709,7 +734,9 @@
           "runs/v4-recover-20261214",
           "runs/v4-stream-20261221",
           "runs/v41-diagnose-20261228",
-          "runs/v41b-motion-20261228"
+          "runs/v41b-motion-20261228",
+          "runs/v41-paired-20261230",
+          "runs/v41c-depth-20261230"
         ]
       },
       "verify": "python3 -B -m V4.stream.audit fast --check && python3 -B -m V4.stream.verify_cache --check",
@@ -1395,6 +1422,48 @@
         "v4"
       ],
       "kind": "curve-15 末帧保留检查"
+    },
+    "V4/parallax/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "V4.1-C 深度约束车辆运动、路面视差和等值加速"
+    },
+    "V4/parallax/PLAN.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "V4.1-C 事前固定的验收口径"
+    },
+    "V4/parallax/figures/summary.svg": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "47 窗召回率与同机耗时"
+    },
+    "V4/parallax/figures/curve-14-boxes.png": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "左侧边缘来车对比"
+    },
+    "V4/parallax/figures/curve-23-boxes.png": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "两辆小车与近处道路对比"
+    },
+    "runs/v41c-depth-20261230/README.md": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "V4.1-C 实测、取舍和复核清单"
+    },
+    "runs/v41c-depth-20261230/viewer/index.html": {
+      "versions": [
+        "v4"
+      ],
+      "kind": "B 与三轮 C 方案逐帧对照"
     }
   },
   "experiments": {
@@ -1882,6 +1951,16 @@
       "version": "v4",
       "group": "V4.1-B 相机与车辆运动分离",
       "note": "原 47 个开发窗口。先检查 curve-14 并保护 curve-15。以 V4.1-A soft 为主对照，冻结驾驶。仅离线。"
+    },
+    "runs/v41-paired-20261230": {
+      "version": "v4",
+      "group": "V4.1-B 同窗两步与四步诊断",
+      "note": "本机已有的独立对照目录。只登记目录，未纳入 V4.1-C 的比较或验收。"
+    },
+    "runs/v41c-depth-20261230": {
+      "version": "v4",
+      "group": "V4.1-C 三维车辆运动、路面视差和等值加速",
+      "note": "保持驾驶、权重和去噪步数冻结。以 V4.1-B 为对照，47 个开发窗口，24 趟行程。未上线。"
     }
   },
   "pending_removal": [
